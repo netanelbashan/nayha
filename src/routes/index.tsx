@@ -9,7 +9,7 @@ import galileeImg from "@/assets/galilee.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "בית הזית — צימר בוטיק בכפר ורדים" },
+      { title: "נייחא — צימר בוטיק בכפר ורדים" },
       { name: "description", content: "צימר בוטיק בכפר ורדים עם נוף לרי הגליל, ג׳קוזי פרטי וארוחת בוקר גלילית." },
       { property: "og:image", content: heroImg },
     ],
@@ -84,8 +84,8 @@ function Header() {
     <header className="absolute top-0 inset-x-0 z-30">
       <div className="container-page flex items-center justify-between py-6">
         <a href="#" className="flex items-baseline gap-2 text-primary-foreground">
-          <span className="font-display text-2xl tracking-tight">בית הזית</span>
-          <span className="text-[11px] tracking-[0.3em] uppercase opacity-70">Beit Hazait</span>
+          <span className="font-display text-2xl tracking-tight">נייחא</span>
+          <span className="text-[11px] tracking-[0.3em] uppercase opacity-70">Nayha</span>
         </a>
         <nav className="hidden md:flex items-center gap-8 text-sm text-primary-foreground/85">
           {nav.map((n) => (
@@ -161,7 +161,7 @@ function About() {
         </div>
         <div className="md:col-span-6 md:col-start-7 space-y-5 text-base md:text-lg leading-loose text-foreground/80">
           <p>
-            את בית הזית הקמנו לפני יותר מעשור, באבן ירושלמית מקומית ובעצי זית שזרענו במו ידינו. הצימר יושב בקצה השקט של כפר ורדים, ומשקיף אל עמקי הגליל המערבי עד לאופק הים.
+            את נייחא הקמנו לפני יותר מעשור, באבן ירושלמית מקומית ובעצי זית שזרענו במו ידינו. הצימר יושב בקצה השקט של כפר ורדים, ומשקיף אל עמקי הגליל המערבי עד לאופק הים.
           </p>
           <p>
             רק שתי סוויטות. ארוחת בוקר שאנחנו מכינים בעצמנו בכל בוקר. שיחה ליד הקפה, המלצות על מסלולים נסתרים, ופרטיות מוחלטת כשרוצים אותה. כך אנחנו מארחים — כמו שהיינו רוצים שיארחו אותנו.
@@ -341,7 +341,7 @@ function Contact() {
           <dl className="mt-10 space-y-5 text-sm">
             <Info label="טלפון" value="04-9876543" />
             <Info label="וואטסאפ" value="052-123-4567" />
-            <Info label="דוא״ל" value="hello@beithazait.co.il" />
+            <Info label="דוא״ל" value="hello@nayha.co.il" />
             <Info label="כתובת" value="רחוב הזית 14, כפר ורדים" />
           </dl>
         </div>
@@ -415,15 +415,15 @@ function Footer() {
     <footer className="bg-primary text-primary-foreground py-14">
       <div className="container-page grid md:grid-cols-3 gap-10 items-start">
         <div>
-          <p className="font-display text-2xl">בית הזית</p>
+          <p className="font-display text-2xl">נייחא</p>
           <p className="mt-2 text-sm text-primary-foreground/70">צימר בוטיק · כפר ורדים</p>
         </div>
         <div className="text-sm text-primary-foreground/75 leading-loose">
           <p>רחוב הזית 14, כפר ורדים</p>
-          <p>04-9876543 · hello@beithazait.co.il</p>
+          <p>04-9876543 · hello@nayha.co.il</p>
         </div>
         <div className="text-xs text-primary-foreground/60 md:text-left">
-          © {new Date().getFullYear()} בית הזית. כל הזכויות שמורות.
+          © {new Date().getFullYear()} נייחא. כל הזכויות שמורות.
         </div>
       </div>
     </footer>
