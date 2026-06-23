@@ -80,10 +80,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "בית הזית — צימר בוטיק בכפר ורדים, גליל מערבי" },
       { name: "description", content: "צימר בוטיק יוקרתי בכפר ורדים עם נוף לרי הגליל, ג׳קוזי פרטי, ארוחת בוקר גלילית וגינה שקטה." },
       { name: "author", content: "בית הזית" },
-      { property: "og:title", content: "בית הזית — צימר בוטיק בכפר ורדים" },
-      { property: "og:description", content: "צימר בוטיק בלב הגליל המערבי. ג׳קוזי, נוף, ארוחת בוקר גלילית." },
+      { property: "og:title", content: "בית הזית — צימר בוטיק בכפר ורדים, גליל מערבי" },
+      { property: "og:description", content: "צימר בוטיק יוקרתי בכפר ורדים עם נוף לרי הגליל, ג׳קוזי פרטי, ארוחת בוקר גלילית וגינה שקטה." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "בית הזית — צימר בוטיק בכפר ורדים, גליל מערבי" },
+      { name: "twitter:description", content: "צימר בוטיק יוקרתי בכפר ורדים עם נוף לרי הגליל, ג׳קוזי פרטי, ארוחת בוקר גלילית וגינה שקטה." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4af49bde-46f7-4300-af52-6a8765590125/id-preview-1eaefa73--5019f0ac-4d64-490e-af19-667d37eba2e3.lovable.app-1782201642487.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4af49bde-46f7-4300-af52-6a8765590125/id-preview-1eaefa73--5019f0ac-4d64-490e-af19-667d37eba2e3.lovable.app-1782201642487.png" },
     ],
     links: [
       {
