@@ -77,14 +77,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "בית הזית — צימר בוטיק בכפר ורדים, גליל מערבי" },
+      { name: "description", content: "צימר בוטיק יוקרתי בכפר ורדים עם נוף לרי הגליל, ג׳קוזי פרטי, ארוחת בוקר גלילית וגינה שקטה." },
+      { name: "author", content: "בית הזית" },
+      { property: "og:title", content: "בית הזית — צימר בוטיק בכפר ורדים" },
+      { property: "og:description", content: "צימר בוטיק בלב הגליל המערבי. ג׳קוזי, נוף, ארוחת בוקר גלילית." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       {
@@ -101,7 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="he" dir="rtl">
       <head>
         <HeadContent />
       </head>
