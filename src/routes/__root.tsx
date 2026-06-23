@@ -77,7 +77,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "בית הזית — צימר בוטיק בכפר ורדים, גליל מערבי" },
+      { title: "נייחא — צימר בוטיק בכפר ורדים, גליל מערבי" },
       { name: "description", content: "צימר בוטיק יוקרתי בכפר ורדים עם נוף לרי הגליל, ג׳קוזי פרטי, ארוחת בוקר גלילית וגינה שקטה." },
       { name: "author", content: "בית הזית" },
       { property: "og:title", content: "בית הזית — צימר בוטיק בכפר ורדים, גליל מערבי" },
