@@ -415,7 +415,7 @@ function Footer() {
     <footer className="bg-primary text-primary-foreground py-14">
       <div className="container-page grid md:grid-cols-3 gap-10 items-start">
         <div>
-          <p className="font-display text-2xl">בית הזית</p>
+          <p className="font-display text-2xl">נייחא</p>
           <p className="mt-2 text-sm text-primary-foreground/70">צימר בוטיק · כפר ורדים</p>
         </div>
         <div className="text-sm text-primary-foreground/75 leading-loose">
