@@ -5,6 +5,8 @@ import room1 from "@/assets/room-1.jpg";
 import room2 from "@/assets/room-2.jpg";
 import breakfastImg from "@/assets/breakfast.jpg";
 import galileeImg from "@/assets/galilee.jpg";
+import poolVideo1 from "@/assets/pool-1.mp4.asset.json";
+import poolVideo2 from "@/assets/pool-2.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -334,21 +336,35 @@ function SuiteModal({ suite, onClose }: { suite: Suite; onClose: () => void }) {
 
 function Pool() {
   return (
-    <section id="pool" className="relative h-[80vh] min-h-[500px] w-full overflow-hidden bg-primary">
-      {/* Pool video placeholder — will be replaced when user provides the video */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        <img
-          src={galileeImg}
-          alt="הבריכה בנייחא"
-          className="absolute inset-0 h-full w-full object-cover opacity-60"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/40" />
-        <div className="relative text-center text-primary-foreground container-page">
-          <p className="eyebrow text-accent">הבריכה</p>
+    <section id="pool" className="bg-primary text-primary-foreground py-24 md:py-32">
+      <div className="container-page">
+        <div className="max-w-2xl mb-14">
+          <p className="eyebrow text-accent">הבריכה והחצר</p>
           <h2 className="mt-4 font-display text-4xl md:text-6xl leading-tight">
-            בריכה פרטית לאורחי נייחא.
+            בריכה פרטית, חצר שקטה — רק לאורחי נייחא.
           </h2>
-          <p className="mt-4 text-sm tracking-[0.2em] uppercase opacity-70">סרטון יתווסף בקרוב</p>
+          <p className="mt-5 text-primary-foreground/80 leading-relaxed">
+            בריכת שחייה מחוממת מוקפת עצי זית ולבנדר, עם פינות ישיבה צלולות לאורך כל היום.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-4 md:gap-6">
+          {[poolVideo1.url, poolVideo2.url].map((src, i) => (
+            <div key={src} className="relative overflow-hidden bg-black aspect-[9/16] md:aspect-[4/5]">
+              <video
+                src={src}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <span className="absolute top-4 right-4 bg-background/90 text-foreground text-[11px] tracking-[0.25em] uppercase px-3 py-1.5">
+                0{i + 1}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </section>
