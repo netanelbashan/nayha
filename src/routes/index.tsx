@@ -336,35 +336,48 @@ function SuiteModal({ suite, onClose }: { suite: Suite; onClose: () => void }) {
 
 function Pool() {
   return (
-    <section id="pool" className="bg-primary text-primary-foreground py-24 md:py-32">
-      <div className="container-page">
-        <div className="max-w-2xl mb-14">
-          <p className="eyebrow text-accent">הבריכה והחצר</p>
-          <h2 className="mt-4 font-display text-4xl md:text-6xl leading-tight">
-            בריכה פרטית, חצר שקטה — רק לאורחי נייחא.
-          </h2>
-          <p className="mt-5 text-primary-foreground/80 leading-relaxed">
-            בריכת שחייה מחוממת מוקפת עצי זית ולבנדר, עם פינות ישיבה צלולות לאורך כל היום.
-          </p>
-        </div>
+    <section id="pool" className="relative">
+      <div className="absolute inset-0 z-0">
+        <img
+          src={galileeImg}
+          alt="נוף הגליל"
+          className="h-full w-full object-cover"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-black/45" />
+      </div>
 
-        <div className="grid md:grid-cols-2 gap-4 md:gap-6">
-          {[poolVideo1.url, poolVideo2.url].map((src, i) => (
-            <div key={src} className="relative overflow-hidden bg-black aspect-[9/16] md:aspect-[4/5]">
-              <video
-                src={src}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-              <span className="absolute top-4 right-4 bg-background/90 text-foreground text-[11px] tracking-[0.25em] uppercase px-3 py-1.5">
-                0{i + 1}
-              </span>
-            </div>
-          ))}
+      <div className="relative z-10 h-screen flex flex-col items-center justify-center px-4 md:px-8">
+        <h2 className="font-display text-5xl md:text-7xl lg:text-8xl text-white drop-shadow-lg mb-6 md:mb-8">
+          חצר
+        </h2>
+        <div className="relative w-full max-w-sm md:max-w-md lg:max-w-lg aspect-[9/16] overflow-hidden shadow-2xl rounded-sm">
+          <video
+            src={poolVideo1.url}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </div>
+      </div>
+
+      <div className="relative z-10 h-screen flex flex-col items-center justify-center px-4 md:px-8">
+        <h2 className="font-display text-5xl md:text-7xl lg:text-8xl text-white drop-shadow-lg mb-6 md:mb-8">
+          בריכה
+        </h2>
+        <div className="relative w-full max-w-sm md:max-w-md lg:max-w-lg aspect-[9/16] overflow-hidden shadow-2xl rounded-sm">
+          <video
+            src={poolVideo2.url}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
         </div>
       </div>
     </section>
