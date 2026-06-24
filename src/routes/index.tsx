@@ -5,6 +5,8 @@ import room1 from "@/assets/room-1.jpg";
 import room2 from "@/assets/room-2.jpg";
 import breakfastImg from "@/assets/breakfast.jpg";
 import galileeImg from "@/assets/galilee.jpg";
+import poolVideo1 from "@/assets/pool-1.mp4.asset.json";
+import poolVideo2 from "@/assets/pool-2.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
