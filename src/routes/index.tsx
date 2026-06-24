@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import heroImg from "@/assets/hero.jpg";
+import { useState, useEffect } from "react";
+import heroAsset from "@/assets/hero-galilee.jpeg.asset.json";
 import room1 from "@/assets/room-1.jpg";
 import room2 from "@/assets/room-2.jpg";
 import breakfastImg from "@/assets/breakfast.jpg";
@@ -9,9 +9,9 @@ import galileeImg from "@/assets/galilee.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "נייחא — צימר בוטיק בכפר ורדים" },
-      { name: "description", content: "צימר בוטיק בכפר ורדים עם נוף לרי הגליל, ג׳קוזי פרטי וארוחת בוקר גלילית." },
-      { property: "og:image", content: heroImg },
+      { title: "נייחא — צימרים בכפר ורדים" },
+      { name: "description", content: "ארבעה צימרי בוטיק בכפר ורדים עם נוף לרי הגליל, בריכה פרטית וארוחת בוקר גלילית." },
+      { property: "og:image", content: heroAsset.url },
     ],
   }),
   component: Home,
@@ -19,27 +19,56 @@ export const Route = createFileRoute("/")({
 
 const nav = [
   { href: "#about", label: "הסיפור" },
-  { href: "#suites", label: "הסוויטות" },
+  { href: "#suites", label: "הצימרים" },
+  { href: "#pool", label: "הבריכה" },
   { href: "#experience", label: "החוויה" },
   { href: "#area", label: "הסביבה" },
   { href: "#reviews", label: "אורחים" },
   { href: "#contact", label: "יצירת קשר" },
 ];
 
-const suites = [
+type Suite = {
+  name: string;
+  tag: string;
+  desc: string;
+  img: string;
+  features: string[];
+  video?: string;
+  gallery: string[];
+};
+
+const suites: Suite[] = [
   {
-    name: "סוויטת הזית",
+    name: "צימר 1",
     tag: "סוויטה זוגית · עד 2 אורחים",
-    desc: "חדר אינטימי עם קירות אבן גלילית, אמבט עומד מול חלון פנורמי, מצעי פשתן רכים ומרפסת פרטית הפונה לעמק.",
+    desc: "צימר אינטימי עם נוף פתוח לעמק, ג׳קוזי פרטי ומרפסת שקטה בין הזיתים.",
     img: room1,
-    features: ["אמבט עומד", "נוף לעמק", "מצעי פשתן", "מכונת אספרסו"],
+    features: ["ג׳קוזי פרטי", "נוף לעמק", "מצעי פשתן", "מכונת אספרסו"],
+    gallery: [room1, room2],
   },
   {
-    name: "סוויטת הגפן",
+    name: "צימר 2",
     tag: "סוויטת גן · עד 2 אורחים",
-    desc: "סוויטה עם יציאה פרטית לגינה, ג׳קוזי עץ חיצוני בין עצי זית ולבנדר, ופינת ישיבה לאור פנסים בערב.",
+    desc: "סוויטה עם יציאה פרטית לגינה, ג׳קוזי עץ חיצוני ופינת ישיבה לאור פנסים.",
     img: room2,
     features: ["ג׳קוזי חיצוני", "גינה פרטית", "אח עצים", "מקלחת גשם"],
+    gallery: [room2, room1],
+  },
+  {
+    name: "צימר 3",
+    tag: "סוויטה משפחתית · עד 4 אורחים",
+    desc: "סוויטה מרווחת עם פינת ישיבה, מטבחון מאובזר ונוף לרי הגליל המערבי.",
+    img: room1,
+    features: ["מתאים למשפחות", "מטבחון מאובזר", "נוף פתוח", "ג׳קוזי פרטי"],
+    gallery: [room1, room2],
+  },
+  {
+    name: "צימר 4",
+    tag: "סוויטת פרימיום · עד 2 אורחים",
+    desc: "הסוויטה הגדולה ביותר, עם חלל פתוח, חלונות פנורמיים וגישה ישירה לבריכה.",
+    img: room2,
+    features: ["גישה לבריכה", "חלונות פנורמיים", "פינת ספא", "מצעי פשתן"],
+    gallery: [room2, room1],
   },
 ];
 
@@ -47,14 +76,21 @@ const amenities = [
   { t: "ארוחת בוקר גלילית", d: "מוגשת אישית למרפסת — שקשוקה, לבנה, אפייה ביתית ויין מהאזור." },
   { t: "ג׳קוזי פרטי", d: "ג׳קוזי עץ מחומם בכל סוויטה, מוקף עצי זית ולבנדר." },
   { t: "טיפולי ספא", d: "טיפולים בהזמנה מראש — עיסוי שוודי, רקמות עמוקות וטיפולי פנים." },
-  { t: "פינת בריכה", d: "בריכת שחייה מחוממת קטנה שמורה לאורחי הצימר בלבד." },
+  { t: "בריכה פרטית", d: "בריכת שחייה מחוממת שמורה לאורחי הצימר בלבד." },
 ];
 
-const places = [
-  { t: "מונפורט", d: "טיול קצר אל מצודת המונפורט והנחל הזורם למטה.", d2: "15 דקות נסיעה" },
-  { t: "ראש הנקרה", d: "מערות הים והרכבל אל הצוקים הלבנים מול הים התיכון.", d2: "30 דקות נסיעה" },
-  { t: "צפת העתיקה", d: "סמטאות האבן, גלריות האמנים והאווירה הקבלית.", d2: "40 דקות נסיעה" },
-  { t: "יקבי הגליל", d: "סיורים וטעימות ביקבי הבוטיק של הגליל המערבי.", d2: "10–25 דקות" },
+const areaGalilee = [
+  { t: "ים נהריה", d: "חוף ים שקט במרחק נסיעה קצרה.", d2: "25 דקות נסיעה" },
+  { t: "פקיעין", d: "כפר דרוזי ציורי עם מעיין, סמטאות ובתי קפה.", d2: "20 דקות נסיעה" },
+  { t: "נחל כזיב", d: "אחד המסלולים היפים בגליל — מים זורמים כל השנה.", d2: "15 דקות נסיעה" },
+  { t: "מירון", d: "הר מירון, ציון הרשב״י ויערות הגליל העליון.", d2: "35 דקות נסיעה" },
+];
+
+const areaVradim = [
+  { t: "הואדי הקסום", d: "מסלול ירוק בלב הכפר, בין מעיינות וצמחייה.", d2: "צמוד לצימר" },
+  { t: "הפארק האקולוגי", d: "ריאה ירוקה עם פינות ישיבה ומשחקים.", d2: "5 דקות הליכה" },
+  { t: "שבילי נורמן", d: "רשת שבילי הליכה מסומנים סביב הכפר.", d2: "מהדלת" },
+  { t: "חורשת בר־בת / כפר בוס", d: "חורשה שקטה לפיקניק ולטיולים קצרים.", d2: "10 דקות הליכה" },
 ];
 
 const reviews = [
@@ -64,17 +100,20 @@ const reviews = [
 ];
 
 function Home() {
+  const [openSuite, setOpenSuite] = useState<Suite | null>(null);
   return (
     <div className="min-h-screen bg-background">
       <Header />
       <Hero />
       <About />
-      <Suites />
+      <Suites onOpen={setOpenSuite} />
+      <Pool />
       <Experience />
       <Area />
       <Reviews />
       <Contact />
       <Footer />
+      {openSuite && <SuiteModal suite={openSuite} onClose={() => setOpenSuite(null)} />}
     </div>
   );
 }
@@ -109,8 +148,8 @@ function Hero() {
   return (
     <section className="relative h-[100svh] min-h-[680px] w-full overflow-hidden">
       <img
-        src={heroImg}
-        alt="מרפסת אבן עם נוף לרי הגליל בשעת השקיעה"
+        src={heroAsset.url}
+        alt="נוף הגליל המערבי מצימרי נייחא בכפר ורדים"
         className="absolute inset-0 h-full w-full object-cover"
         width={1920}
         height={1280}
@@ -126,14 +165,14 @@ function Hero() {
               אור של גליל.
             </h1>
             <p className="mt-6 max-w-xl text-base md:text-lg text-primary-foreground/85 leading-relaxed">
-              צימר בוטיק אינטימי על קצה הכפר, עם שתי סוויטות בלבד, ג׳קוזי פרטי בגן ונוף שנמשך עד הים.
+              ארבעה צימרי בוטיק על קצה הכפר, עם בריכה פרטית, ג׳קוזי בכל סוויטה ונוף שנמשך עד הים.
             </p>
             <div className="mt-10 flex flex-wrap gap-4 items-center">
               <a
                 href="#suites"
                 className="bg-accent text-accent-foreground text-sm tracking-[0.2em] uppercase px-7 py-4 hover:opacity-90 transition"
               >
-                לבחירת סוויטה
+                לבחירת צימר
               </a>
               <a
                 href="#about"
@@ -161,69 +200,155 @@ function About() {
         </div>
         <div className="md:col-span-6 md:col-start-7 space-y-5 text-base md:text-lg leading-loose text-foreground/80">
           <p>
-            את נייחא הקמנו לפני יותר מעשור, באבן ירושלמית מקומית ובעצי זית שזרענו במו ידינו. הצימר יושב בקצה השקט של כפר ורדים, ומשקיף אל עמקי הגליל המערבי עד לאופק הים.
+            את נייחא הקמנו לפני יותר מעשור, באבן ירושלמית מקומית ובעצי זית שזרענו במו ידינו. הצימרים יושבים בקצה השקט של כפר ורדים, ומשקיפים אל עמקי הגליל המערבי עד לאופק הים.
           </p>
           <p>
-            רק שתי סוויטות. ארוחת בוקר שאנחנו מכינים בעצמנו בכל בוקר. שיחה ליד הקפה, המלצות על מסלולים נסתרים, ופרטיות מוחלטת כשרוצים אותה. כך אנחנו מארחים — כמו שהיינו רוצים שיארחו אותנו.
+            ארבעה צימרים, בריכה פרטית, וארוחת בוקר שאנחנו מכינים בעצמנו בכל בוקר. שיחה ליד הקפה, המלצות על מסלולים נסתרים, ופרטיות מוחלטת כשרוצים אותה.
           </p>
-          <p className="text-foreground/60 italic font-display text-xl">— תמר ויונתן, מארחים</p>
+          <p className="text-foreground/60 italic font-display text-xl">— שחר ומעיין, מארחים</p>
         </div>
       </div>
     </section>
   );
 }
 
-function Suites() {
+function Suites({ onOpen }: { onOpen: (s: Suite) => void }) {
   return (
     <section id="suites" className="bg-secondary py-24 md:py-32">
       <div className="container-page">
         <div className="flex items-end justify-between flex-wrap gap-6 mb-16">
           <div>
-            <p className="eyebrow">הסוויטות</p>
-            <h2 className="mt-4 font-display text-4xl md:text-5xl leading-tight">שתי סוויטות. שני עולמות.</h2>
+            <p className="eyebrow">הצימרים</p>
+            <h2 className="mt-4 font-display text-4xl md:text-5xl leading-tight">ארבעה צימרים. ארבעה עולמות.</h2>
           </div>
           <p className="max-w-md text-foreground/70 leading-relaxed">
-            כל סוויטה תוכננה כיחידה עצמאית — כניסה פרטית, מרפסת משלה, ושקט מוחלט בין הזיתים.
+            לחצו על כל צימר כדי לצפות בסרטון ובגלריית התמונות.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {suites.map((s, i) => (
-            <article key={s.name} className="group bg-card border border-border">
-              <div className="relative aspect-[4/3] overflow-hidden">
+            <button
+              key={s.name}
+              onClick={() => onOpen(s)}
+              className="group bg-card border border-border text-right block focus:outline-none focus:ring-2 focus:ring-accent"
+            >
+              <div className="relative aspect-[4/5] overflow-hidden">
                 <img
                   src={s.img}
                   alt={s.name}
-                  width={1280}
-                  height={960}
+                  width={800}
+                  height={1000}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105"
                 />
-                <span className="absolute top-5 right-5 bg-background/95 text-foreground text-[11px] tracking-[0.25em] uppercase px-3 py-1.5">
+                <span className="absolute top-4 right-4 bg-background/95 text-foreground text-[11px] tracking-[0.25em] uppercase px-3 py-1.5">
                   0{i + 1}
                 </span>
+                <span className="absolute bottom-4 left-4 bg-accent text-accent-foreground text-[10px] tracking-[0.2em] uppercase px-3 py-1.5">
+                  צפייה
+                </span>
               </div>
-              <div className="p-8 md:p-10">
-                <p className="text-xs tracking-[0.25em] uppercase text-muted-foreground">{s.tag}</p>
-                <h3 className="mt-3 font-display text-3xl">{s.name}</h3>
-                <p className="mt-4 text-foreground/75 leading-relaxed">{s.desc}</p>
-                <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-foreground/70">
-                  {s.features.map((f) => (
-                    <li key={f} className="flex items-center gap-2">
-                      <span className="size-1 rounded-full bg-accent" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href="#contact"
-                  className="mt-8 inline-block text-sm tracking-[0.2em] uppercase border-b border-foreground/30 pb-1 hover:border-accent hover:text-accent transition-colors"
-                >
-                  בדיקת זמינות
-                </a>
+              <div className="p-6">
+                <p className="text-[11px] tracking-[0.25em] uppercase text-muted-foreground">{s.tag}</p>
+                <h3 className="mt-2 font-display text-2xl">{s.name}</h3>
+                <p className="mt-3 text-sm text-foreground/75 leading-relaxed">{s.desc}</p>
               </div>
-            </article>
+            </button>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SuiteModal({ suite, onClose }: { suite: Suite; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [onClose]);
+
+  return (
+    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 md:p-8" onClick={onClose}>
+      <div
+        className="bg-card max-w-5xl w-full max-h-[90vh] overflow-y-auto"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between p-6 border-b border-border">
+          <div>
+            <p className="text-[11px] tracking-[0.25em] uppercase text-muted-foreground">{suite.tag}</p>
+            <h3 className="mt-1 font-display text-3xl">{suite.name}</h3>
+          </div>
+          <button
+            onClick={onClose}
+            className="text-foreground/60 hover:text-foreground text-2xl leading-none px-3 py-1"
+            aria-label="סגירה"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div className="p-6 space-y-6">
+          <div className="aspect-video bg-secondary flex items-center justify-center text-muted-foreground">
+            {suite.video ? (
+              <video src={suite.video} controls className="w-full h-full object-cover" />
+            ) : (
+              <p className="text-sm tracking-[0.2em] uppercase">סרטון יתווסף בקרוב</p>
+            )}
+          </div>
+
+          <p className="text-foreground/80 leading-relaxed">{suite.desc}</p>
+
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-foreground/70">
+            {suite.features.map((f) => (
+              <li key={f} className="flex items-center gap-2">
+                <span className="size-1 rounded-full bg-accent" />
+                {f}
+              </li>
+            ))}
+          </ul>
+
+          <div className="grid sm:grid-cols-2 gap-4">
+            {suite.gallery.map((g, i) => (
+              <img key={i} src={g} alt={`${suite.name} - תמונה ${i + 1}`} className="w-full aspect-[4/3] object-cover" loading="lazy" />
+            ))}
+          </div>
+
+          <a
+            href="#contact"
+            onClick={onClose}
+            className="inline-block bg-primary text-primary-foreground text-sm tracking-[0.2em] uppercase px-7 py-4 hover:bg-accent transition-colors"
+          >
+            בדיקת זמינות
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Pool() {
+  return (
+    <section id="pool" className="relative h-[80vh] min-h-[500px] w-full overflow-hidden bg-primary">
+      {/* Pool video placeholder — will be replaced when user provides the video */}
+      <div className="absolute inset-0 flex items-center justify-center">
+        <img
+          src={galileeImg}
+          alt="הבריכה בנייחא"
+          className="absolute inset-0 h-full w-full object-cover opacity-60"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/40" />
+        <div className="relative text-center text-primary-foreground container-page">
+          <p className="eyebrow text-accent">הבריכה</p>
+          <h2 className="mt-4 font-display text-4xl md:text-6xl leading-tight">
+            בריכה פרטית לאורחי נייחא.
+          </h2>
+          <p className="mt-4 text-sm tracking-[0.2em] uppercase opacity-70">סרטון יתווסף בקרוב</p>
         </div>
       </div>
     </section>
@@ -274,25 +399,39 @@ function Area() {
         loading="lazy"
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 bg-primary/85" />
+      <div className="absolute inset-0 bg-primary/90" />
       <div className="container-page relative text-primary-foreground">
         <div className="max-w-2xl">
           <p className="eyebrow text-accent">הסביבה</p>
           <h2 className="mt-4 font-display text-4xl md:text-5xl leading-tight">
             הגליל המערבי, מרחק קצר מהדלת.
           </h2>
-          <p className="mt-5 text-primary-foreground/80 leading-relaxed text-lg">
-            מצודות צלבניות, מערות ים, יקבי בוטיק וסמטאות אבן — הכל בטווח של נסיעה קצרה.
-          </p>
         </div>
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-primary-foreground/15">
-          {places.map((p) => (
-            <div key={p.t} className="bg-primary p-7">
-              <p className="text-xs tracking-[0.25em] uppercase text-primary-foreground/60">{p.d2}</p>
-              <h3 className="mt-3 font-display text-2xl">{p.t}</h3>
-              <p className="mt-3 text-sm text-primary-foreground/80 leading-relaxed">{p.d}</p>
-            </div>
-          ))}
+
+        <div className="mt-14">
+          <h3 className="font-display text-2xl mb-6 text-accent">באזור</h3>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-primary-foreground/15">
+            {areaGalilee.map((p) => (
+              <div key={p.t} className="bg-primary p-7">
+                <p className="text-xs tracking-[0.25em] uppercase text-primary-foreground/60">{p.d2}</p>
+                <h4 className="mt-3 font-display text-2xl">{p.t}</h4>
+                <p className="mt-3 text-sm text-primary-foreground/80 leading-relaxed">{p.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-14">
+          <h3 className="font-display text-2xl mb-6 text-accent">בכפר ורדים</h3>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-primary-foreground/15">
+            {areaVradim.map((p) => (
+              <div key={p.t} className="bg-primary p-7">
+                <p className="text-xs tracking-[0.25em] uppercase text-primary-foreground/60">{p.d2}</p>
+                <h4 className="mt-3 font-display text-2xl">{p.t}</h4>
+                <p className="mt-3 text-sm text-primary-foreground/80 leading-relaxed">{p.d}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -336,13 +475,13 @@ function Contact() {
             רוצים להזמין שהות?
           </h2>
           <p className="mt-5 text-foreground/75 leading-relaxed">
-            השאירו פרטים ונחזור אליכם תוך 24 שעות עם זמינות והצעת מחיר. אפשר גם בטלפון או בוואטסאפ — אנחנו עונים בעצמנו.
+            השאירו פרטים ונחזור אליכם בהקדם עם זמינות והצעת מחיר. אפשר גם בטלפון או בוואטסאפ — אנחנו עונים בעצמנו.
           </p>
           <dl className="mt-10 space-y-5 text-sm">
-            <Info label="טלפון" value="04-9876543" />
-            <Info label="וואטסאפ" value="052-123-4567" />
-            <Info label="דוא״ל" value="hello@nayha.co.il" />
-            <Info label="כתובת" value="רחוב הזית 14, כפר ורדים" />
+            <Info label="מארחים" value="שחר ומעיין" />
+            <Info label="טלפון" value="053-533-7409" />
+            <Info label="וואטסאפ" value="053-533-7409" />
+            <Info label="כתובת" value="כפר ורדים, גליל מערבי" />
           </dl>
         </div>
 
@@ -356,10 +495,6 @@ function Contact() {
           <div className="grid sm:grid-cols-2 gap-6">
             <Field label="שם מלא" name="name" required />
             <Field label="טלפון" name="phone" type="tel" required />
-          </div>
-          <div className="grid sm:grid-cols-2 gap-6">
-            <Field label="תאריך הגעה" name="from" type="date" />
-            <Field label="תאריך עזיבה" name="to" type="date" />
           </div>
           <Field label="הערות ובקשות מיוחדות" name="notes" textarea />
           <button
@@ -416,11 +551,12 @@ function Footer() {
       <div className="container-page grid md:grid-cols-3 gap-10 items-start">
         <div>
           <p className="font-display text-2xl">נייחא</p>
-          <p className="mt-2 text-sm text-primary-foreground/70">צימר בוטיק · כפר ורדים</p>
+          <p className="mt-2 text-sm text-primary-foreground/70">צימרים · כפר ורדים</p>
         </div>
         <div className="text-sm text-primary-foreground/75 leading-loose">
-          <p>רחוב הזית 14, כפר ורדים</p>
-          <p>04-9876543 · hello@nayha.co.il</p>
+          <p>שחר ומעיין</p>
+          <p>053-533-7409</p>
+          <p>כפר ורדים, גליל מערבי</p>
         </div>
         <div className="text-xs text-primary-foreground/60 md:text-left">
           © {new Date().getFullYear()} נייחא. כל הזכויות שמורות.
