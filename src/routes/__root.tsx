@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -34,7 +35,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -86,8 +87,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "נייחא — צימר בוטיק בכפר ורדים, גליל מערבי" },
       { name: "twitter:description", content: "צימר בוטיק יוקרתי בכפר ורדים עם נוף לרי הגליל, ג׳קוזי פרטי, ארוחת בוקר גלילית וגינה שקטה." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4af49bde-46f7-4300-af52-6a8765590125/id-preview-1eaefa73--5019f0ac-4d64-490e-af19-667d37eba2e3.lovable.app-1782201642487.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4af49bde-46f7-4300-af52-6a8765590125/id-preview-1eaefa73--5019f0ac-4d64-490e-af19-667d37eba2e3.lovable.app-1782201642487.png" },
     ],
     links: [
       {

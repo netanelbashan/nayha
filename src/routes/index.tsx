@@ -5,15 +5,17 @@ import room1 from "@/assets/room-1.jpg";
 import room2 from "@/assets/room-2.jpg";
 import breakfastImg from "@/assets/breakfast.jpg";
 import galileeImg from "@/assets/galilee.jpg";
-import poolVideo1 from "@/assets/pool-1.mp4.asset.json";
-import poolVideo2 from "@/assets/pool-2.mp4.asset.json";
+import { OutdoorVideos } from "@/components/outdoor-videos";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "נייחא — צימרים בכפר ורדים" },
       { name: "description", content: "ארבעה צימרי בוטיק בכפר ורדים עם נוף לרי הגליל, בריכה פרטית וארוחת בוקר גלילית." },
-      { property: "og:image", content: heroAsset.url },
+      { property: "og:title", content: "נייחא — צימרים בכפר ורדים" },
+      { property: "og:description", content: "ארבעה צימרי בוטיק בכפר ורדים, עם נוף לגליל, חצר ירוקה ובריכה פרטית." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,
@@ -109,7 +111,7 @@ function Home() {
       <Hero />
       <About />
       <Suites onOpen={setOpenSuite} />
-      <Pool />
+      <OutdoorVideos />
       <Experience />
       <Area />
       <Reviews />
@@ -331,56 +333,6 @@ function SuiteModal({ suite, onClose }: { suite: Suite; onClose: () => void }) {
         </div>
       </div>
     </div>
-  );
-}
-
-function Pool() {
-  return (
-    <section id="pool" className="relative">
-      <div className="absolute inset-0 z-0">
-        <img
-          src={galileeImg}
-          alt="נוף הגליל"
-          className="h-full w-full object-cover"
-          loading="lazy"
-        />
-        <div className="absolute inset-0 bg-black/45" />
-      </div>
-
-      <div className="relative z-10 h-screen flex flex-col items-center justify-center px-4 md:px-8">
-        <h2 className="font-display text-5xl md:text-7xl lg:text-8xl text-white drop-shadow-lg mb-6 md:mb-8">
-          חצר
-        </h2>
-        <div className="relative w-full max-w-sm md:max-w-md lg:max-w-lg aspect-[9/16] overflow-hidden shadow-2xl rounded-sm">
-          <video
-            src={poolVideo1.url}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        </div>
-      </div>
-
-      <div className="relative z-10 h-screen flex flex-col items-center justify-center px-4 md:px-8">
-        <h2 className="font-display text-5xl md:text-7xl lg:text-8xl text-white drop-shadow-lg mb-6 md:mb-8">
-          בריכה
-        </h2>
-        <div className="relative w-full max-w-sm md:max-w-md lg:max-w-lg aspect-[9/16] overflow-hidden shadow-2xl rounded-sm">
-          <video
-            src={poolVideo2.url}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        </div>
-      </div>
-    </section>
   );
 }
 

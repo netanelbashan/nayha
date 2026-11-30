@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep courtyard and pool presentation in a dedicated browser-safe component; mount video elements only inside an open Radix dialog to avoid background playback and unnecessary downloads.

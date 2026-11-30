@@ -35,6 +35,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-media-backdrop: var(--media-backdrop);
+  --color-media-foreground: var(--media-foreground);
 }
 
 :root {
@@ -69,9 +71,16 @@
   --border: oklch(0.86 0.018 75);
   --input: oklch(0.86 0.018 75);
   --ring: oklch(0.45 0.06 125);
+  --media-backdrop: oklch(0.17 0.015 130);
+  --media-foreground: oklch(0.99 0.005 85);
+  --gradient-media: linear-gradient(to top, oklch(0.17 0.015 130 / 0.88), oklch(0.17 0.015 130 / 0.12) 75%);
 
   --shadow-soft: 0 20px 60px -20px oklch(0.3 0.05 60 / 0.25);
   --shadow-stone: 0 1px 0 0 oklch(0.86 0.022 75);
+}
+
+.media-preview-shade {
+  background: var(--gradient-media);
 }
 
 @layer base {
