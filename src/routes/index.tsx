@@ -4,7 +4,6 @@ import { Menu, X, Phone } from "lucide-react";
 import heroAsset from "@/assets/hero-galilee.jpeg.asset.json";
 import room1 from "@/assets/room-1.jpg";
 import room2 from "@/assets/room-2.jpg";
-import breakfastImg from "@/assets/breakfast.jpg";
 import galileeImg from "@/assets/galilee.jpg";
 import { OutdoorVideos } from "@/components/outdoor-videos";
 
@@ -23,12 +22,9 @@ export const Route = createFileRoute("/")({
 });
 
 const nav = [
-  { href: "#about", label: "הסיפור" },
   { href: "#suites", label: "הצימרים" },
   { href: "#pool", label: "הבריכה" },
-  { href: "#experience", label: "החוויה" },
   { href: "#area", label: "הסביבה" },
-  { href: "#reviews", label: "אורחים" },
   { href: "#contact", label: "יצירת קשר" },
 ];
 
@@ -77,13 +73,6 @@ const suites: Suite[] = [
   },
 ];
 
-const amenities = [
-  { t: "ארוחת בוקר גלילית", d: "מוגשת אישית למרפסת — שקשוקה, לבנה, אפייה ביתית ויין מהאזור." },
-  { t: "ג׳קוזי פרטי", d: "ג׳קוזי עץ מחומם בכל סוויטה, מוקף עצי זית ולבנדר." },
-  { t: "טיפולי ספא", d: "טיפולים בהזמנה מראש — עיסוי שוודי, רקמות עמוקות וטיפולי פנים." },
-  { t: "בריכה פרטית", d: "בריכת שחייה מחוממת שמורה לאורחי הצימר בלבד." },
-];
-
 const areaGalilee = [
   { t: "ים נהריה", d: "חוף ים שקט במרחק נסיעה קצרה.", d2: "25 דקות נסיעה" },
   { t: "פקיעין", d: "כפר דרוזי ציורי עם מעיין, סמטאות ובתי קפה.", d2: "20 דקות נסיעה" },
@@ -98,24 +87,15 @@ const areaVradim = [
   { t: "חורשת בר־בת / כפר בוס", d: "חורשה שקטה לפיקניק ולטיולים קצרים.", d2: "10 דקות הליכה" },
 ];
 
-const reviews = [
-  { q: "המקום הכי שקט והכי יפה שישנו בו השנה. ארוחת הבוקר היא הצגה בפני עצמה.", a: "נועה ותומר, תל אביב" },
-  { q: "הג׳קוזי בגינה מול הזריחה בגליל — בלתי נשכח. כבר הזמנו לסיבוב שני.", a: "מיכל ויואב, ירושלים" },
-  { q: "הכנסת אורחים אמיתית. כל פרט קטן חשוב והכל מושקע בטוב טעם.", a: "דנה, חיפה" },
-];
-
 function Home() {
   const [openSuite, setOpenSuite] = useState<Suite | null>(null);
   return (
     <div className="min-h-screen bg-background">
       <Header />
       <Hero />
-      <About />
       <Suites onOpen={setOpenSuite} />
       <OutdoorVideos />
-      <Experience />
       <Area />
-      <Reviews />
       <Contact />
       <Footer />
       <a href="tel:0535337409" className="fixed bottom-4 inset-x-4 z-40 flex items-center justify-center gap-2 bg-accent text-accent-foreground py-3.5 text-sm font-normal shadow-lg md:hidden">
@@ -204,38 +184,8 @@ function Hero() {
               >
                 לבחירת צימר
               </a>
-              <a
-                href="#about"
-                className="text-sm tracking-[0.2em] uppercase border-b border-primary-foreground/40 pb-1 hover:border-primary-foreground"
-              >
-                הסיפור שלנו
-              </a>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function About() {
-  return (
-    <section id="about" className="py-16 md:py-36">
-      <div className="container-page grid md:grid-cols-12 gap-6 md:gap-12 items-start">
-        <div className="md:col-span-5">
-          <p className="eyebrow">הסיפור</p>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl leading-tight">
-            בית פתוח על אם הדרך לגליל.
-          </h2>
-        </div>
-        <div className="md:col-span-6 md:col-start-7 space-y-5 text-base md:text-lg leading-relaxed md:leading-loose text-foreground/80">
-          <p>
-            את נייחא הקמנו לפני יותר מעשור, באבן ירושלמית מקומית ובעצי זית שזרענו במו ידינו. הצימרים יושבים בקצה השקט של כפר ורדים, ומשקיפים אל עמקי הגליל המערבי עד לאופק הים.
-          </p>
-          <p>
-            ארבעה צימרים, בריכה פרטית, וארוחת בוקר שאנחנו מכינים בעצמנו בכל בוקר. שיחה ליד הקפה, המלצות על מסלולים נסתרים, ופרטיות מוחלטת כשרוצים אותה.
-          </p>
-          <p className="text-foreground/60 italic font-display text-xl">— שחר ומעיין, מארחים</p>
         </div>
       </div>
     </section>
@@ -362,39 +312,6 @@ function SuiteModal({ suite, onClose }: { suite: Suite; onClose: () => void }) {
   );
 }
 
-function Experience() {
-  return (
-    <section id="experience" className="py-16 md:py-32">
-      <div className="container-page grid md:grid-cols-12 gap-8 md:gap-12 items-center">
-        <div className="md:col-span-6">
-          <img
-            src={breakfastImg}
-            alt="ארוחת בוקר גלילית"
-            width={1280}
-            height={960}
-            loading="lazy"
-            className="w-full aspect-[4/3] object-cover"
-          />
-        </div>
-        <div className="md:col-span-6">
-          <p className="eyebrow">החוויה</p>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl leading-tight">
-            הכל מבושל, מסודר ומוגש — בידיים שלנו.
-          </h2>
-          <div className="mt-8 md:mt-10 divide-y divide-border border-y border-border">
-            {amenities.map((a) => (
-              <div key={a.t} className="py-5 grid sm:grid-cols-[10rem_1fr] gap-1 sm:gap-6 items-baseline">
-                <h3 className="font-display text-xl text-primary">{a.t}</h3>
-                <p className="text-foreground/75 leading-relaxed">{a.d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Area() {
   return (
     <section id="area" className="relative py-16 md:py-32 overflow-hidden">
@@ -439,32 +356,6 @@ function Area() {
               </div>
             ))}
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Reviews() {
-  return (
-    <section id="reviews" className="bg-secondary py-16 md:py-32">
-      <div className="container-page">
-        <p className="eyebrow text-center">אורחים מספרים</p>
-        <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl leading-tight text-center max-w-3xl mx-auto">
-          ״הרגשנו בבית מהרגע הראשון.״
-        </h2>
-        <div className="mt-10 md:mt-16 grid md:grid-cols-3 gap-px bg-border">
-          {reviews.map((r) => (
-            <figure key={r.a} className="bg-secondary p-7 md:p-10">
-              <div className="text-accent font-display text-5xl leading-none">״</div>
-              <blockquote className="mt-4 font-display text-xl leading-relaxed text-foreground/85">
-                {r.q}
-              </blockquote>
-              <figcaption className="mt-6 text-xs tracking-[0.25em] uppercase text-muted-foreground">
-                {r.a}
-              </figcaption>
-            </figure>
-          ))}
         </div>
       </div>
     </section>
