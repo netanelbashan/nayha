@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep courtyard and pool presentation in a dedicated browser-safe component; mount video elements only inside an open Radix dialog to avoid background playback and unnecessary downloads.
+- Use the shared Radix dialog for accommodation galleries and mobile navigation so keyboard focus, Escape dismissal, and scroll locking stay consistent.

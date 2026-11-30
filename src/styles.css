@@ -37,43 +37,55 @@
   --color-ring: var(--ring);
   --color-media-backdrop: var(--media-backdrop);
   --color-media-foreground: var(--media-foreground);
+  --color-hero-shade: var(--hero-shade);
 }
 
 :root {
   --radius: 0.25rem;
 
   /* Warm cream paper */
-  --background: oklch(0.973 0.012 85);
-  --foreground: oklch(0.24 0.025 60);
+  --background: oklch(0.987 0.003 95);
+  --foreground: oklch(0.27 0.025 145);
 
-  --card: oklch(0.985 0.008 85);
-  --card-foreground: oklch(0.24 0.025 60);
+  --card: oklch(0.995 0.002 95);
+  --card-foreground: var(--foreground);
 
   /* Deep olive green = primary */
-  --primary: oklch(0.38 0.055 130);
-  --primary-foreground: oklch(0.97 0.012 85);
+  --primary: oklch(0.32 0.045 155);
+  --primary-foreground: oklch(0.987 0.003 95);
 
   /* Soft stone */
-  --secondary: oklch(0.92 0.015 80);
-  --secondary-foreground: oklch(0.28 0.03 70);
+  --secondary: oklch(0.95 0.008 110);
+  --secondary-foreground: var(--foreground);
 
-  --muted: oklch(0.93 0.012 80);
-  --muted-foreground: oklch(0.48 0.025 70);
+  --muted: oklch(0.95 0.008 110);
+  --muted-foreground: oklch(0.48 0.02 145);
 
   /* Terracotta accent */
-  --accent: oklch(0.62 0.13 45);
-  --accent-foreground: oklch(0.98 0.01 85);
+  --accent: oklch(0.43 0.075 15);
+  --accent-foreground: var(--primary-foreground);
 
   --terracotta: oklch(0.62 0.13 45);
   --olive: oklch(0.45 0.06 125);
   --stone-warm: oklch(0.86 0.022 75);
 
-  --border: oklch(0.86 0.018 75);
-  --input: oklch(0.86 0.018 75);
+  --border: oklch(0.85 0.012 110);
+  --input: var(--border);
   --ring: oklch(0.45 0.06 125);
   --media-backdrop: oklch(0.17 0.015 130);
   --media-foreground: oklch(0.99 0.005 85);
-  --gradient-media: linear-gradient(to top, oklch(0.17 0.015 130 / 0.88), oklch(0.17 0.015 130 / 0.12) 75%);
+  --hero-shade: oklch(0.18 0.025 145);
+  --gradient-hero: linear-gradient(
+    to top,
+    oklch(0.18 0.025 145 / 0.62),
+    oklch(0.18 0.025 145 / 0.08) 70%,
+    oklch(0.18 0.025 145 / 0.26)
+  );
+  --gradient-media: linear-gradient(
+    to top,
+    oklch(0.17 0.015 130 / 0.88),
+    oklch(0.17 0.015 130 / 0.12) 75%
+  );
 
   --shadow-soft: 0 20px 60px -20px oklch(0.3 0.05 60 / 0.25);
   --shadow-stone: 0 1px 0 0 oklch(0.86 0.022 75);
@@ -83,6 +95,33 @@
   background: var(--gradient-media);
 }
 
+.hero-shade {
+  background: var(--gradient-hero);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hero-copy {
+  animation: arrive 850ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -90,37 +129,47 @@
 
   html {
     direction: rtl;
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
   }
 
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-weight: 300;
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
   }
 
-  h1, h2, h3, h4, h5 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
     font-family: var(--font-display);
     font-weight: 500;
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
   }
 }
 
 @utility container-page {
-  max-width: 1240px;
+  max-width: 1360px;
   margin-inline: auto;
-  padding-inline: 1.5rem;
+  padding-inline: 1.25rem;
   @media (min-width: 768px) {
-    padding-inline: 2.5rem;
+    padding-inline: 3.5rem;
   }
 }
 
 @utility eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.28em;
+  letter-spacing: 0;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--accent);
 }

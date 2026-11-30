@@ -1,4 +1,4 @@
-# Video presentation
-- [x] Replace automatic videos with stacked, click-to-open previews.
-- [x] Verify playback, closing, and mobile layout.
-- [x] Apply required package update and save changes.
+# Hospitality redesign
+- [x] Transform typography, navigation, accommodation, outdoor previews, surroundings, contact, and footer.
+- [x] Preserve content, photographs, contact details, and click-to-play behavior.
+- [x] Verify desktop, tablet, mobile, galleries, menu, and video playback; save changes.
