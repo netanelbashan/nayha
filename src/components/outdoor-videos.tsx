@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import courtyardVideo from "@/assets/pool-1.mp4.asset.json";
 import poolVideo from "@/assets/pool-2.mp4.asset.json";
-import courtyardPreview from "@/assets/courtyard-preview.jpg.asset.json";
-import poolPreview from "@/assets/pool-preview.jpg.asset.json";
+import porchThumb from "@/assets/porch-thumb.jpg.asset.json";
+import poolThumb from "@/assets/pool-thumb.jpg.asset.json";
 
 const outdoorVideos = [
   {
@@ -13,8 +13,8 @@ const outdoorVideos = [
     subtitle: "פינה של שקט בין הירוק",
     text: "דשא רך, פרחים ועצים גבוהים — מקום לשבת עם קפה של בוקר ולהקשיב לגליל.",
     video: courtyardVideo.url,
-    poster: courtyardPreview.url,
-    alt: "הגינה הירוקה והפרחים בחצר נייחא",
+    poster: porchThumb.url,
+    alt: "מרפסת אבן מוצלת עם כורסאות נוחות, צמחים ופנסים בחצר נייחא",
     position: "object-center",
   },
   {
@@ -22,9 +22,9 @@ const outdoorVideos = [
     subtitle: "רגע לעצמכם, במים",
     text: "מים שקטים בפרטיות מלאה — לשחות לאט, לנוח, ולתת ליום לעבור בלי למהר.",
     video: poolVideo.url,
-    poster: poolPreview.url,
-    alt: "הבריכה המקורה בנייחא",
-    position: "object-bottom",
+    poster: poolThumb.url,
+    alt: "בריכה פרטית מוארת בין עצי זית ואבן בנייחא",
+    position: "object-center",
   },
 ];
 
