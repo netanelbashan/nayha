@@ -16,6 +16,7 @@ import room1 from "@/assets/room-1.jpg";
 import room2 from "@/assets/room-2.jpg";
 import galileeImg from "@/assets/galilee.jpg";
 import { OutdoorVideos } from "@/components/outdoor-videos";
+import { ScrollReveal } from "@/components/scroll-reveal";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -122,12 +123,17 @@ function Home() {
         <Contact />
       </main>
       <Footer />
-      <div className="fixed bottom-0 inset-x-0 z-40 border-t border-border bg-background px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
+      <div className="fixed bottom-0 inset-x-0 z-40 grid grid-cols-[1.2fr_1fr] gap-3 border-t border-border bg-background/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
         <Button asChild variant="hospitality" className="h-12 w-full font-normal">
           <a href="tel:0535337409">
             <Phone aria-hidden="true" />
-            התקשרו להזמנה <span className="text-primary-foreground/65">·</span>
-            <span dir="ltr">053-533-7409</span>
+            התקשרו להזמנה
+          </a>
+        </Button>
+        <Button asChild variant="whatsapp" className="h-12 w-full">
+          <a href="https://wa.me/972535337409" target="_blank" rel="noopener noreferrer">
+            <MessageCircle aria-hidden="true" />
+            וואטסאפ
           </a>
         </Button>
       </div>
@@ -153,36 +159,42 @@ function Home() {
 function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="absolute top-0 inset-x-0 z-30 text-media-foreground">
+    <header className="sticky top-0 z-30 border-b border-border bg-background/95 text-foreground backdrop-blur-md">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:bg-background focus:text-foreground focus:p-4"
       >
         דילוג לתוכן
       </a>
-      <div className="container-page flex min-h-24 items-center justify-between gap-6 border-b border-media-foreground/30 md:min-h-28">
+      <div className="container-page flex min-h-20 items-center justify-between gap-3 md:min-h-24 md:gap-6">
         <a href="#" aria-label="נייחא — לעמוד הראשי" className="flex flex-col items-center">
           <span className="font-display text-4xl leading-none">נייחא</span>
           <span className="mt-1 text-[10px] font-normal" lang="en">
             N A Y H A
           </span>
         </a>
-        <nav aria-label="תפריט ראשי" className="hidden items-center gap-9 text-sm lg:flex">
+        <nav aria-label="תפריט ראשי" className="hidden items-center gap-7 text-sm lg:flex">
           {nav.map((n) => (
             <a
               key={n.href}
               href={n.href}
-              className="border-b border-transparent py-2 transition-colors hover:border-media-foreground"
+              className="border-b border-transparent py-2 transition-colors hover:border-accent hover:text-accent"
             >
               {n.label}
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 md:gap-3">
+          <Button asChild variant="whatsapp" className="hidden h-11 px-4 xl:inline-flex">
+            <a href="https://wa.me/972535337409" target="_blank" rel="noopener noreferrer">
+              <MessageCircle aria-hidden="true" />
+              וואטסאפ
+            </a>
+          </Button>
           <Button
             asChild
-            variant="ghost"
-            className="hidden h-11 rounded-none border border-media-foreground/50 px-5 text-media-foreground hover:bg-media-foreground hover:text-primary sm:inline-flex"
+            variant="hospitality"
+            className="h-10 px-3 text-xs sm:h-11 sm:px-5 sm:text-sm"
           >
             <a href="#contact">
               לתיאום חופשה
@@ -194,7 +206,7 @@ function Header() {
             size="icon"
             aria-label="פתיחת תפריט"
             onClick={() => setOpen(true)}
-            className="size-11 text-media-foreground hover:bg-media-foreground/10 hover:text-media-foreground lg:hidden"
+            className="size-11 text-foreground hover:bg-secondary hover:text-primary lg:hidden"
           >
             <Menu className="!size-6" />
           </Button>
@@ -223,6 +235,13 @@ function Header() {
                 </a>
               ))}
             </nav>
+            <Button asChild variant="media" className="mb-6 h-12">
+              <a href="https://wa.me/972535337409" target="_blank" rel="noopener noreferrer">
+                <MessageCircle />
+                וואטסאפ
+                <ArrowUpLeft />
+              </a>
+            </Button>
             <a href="tel:0535337409" className="flex items-center gap-3 text-sm">
               <Phone className="size-4" />
               <span dir="ltr">053-533-7409</span>
@@ -237,7 +256,7 @@ function Header() {
 
 function Hero() {
   return (
-    <section className="relative flex h-[88svh] min-h-[620px] w-full items-end overflow-hidden md:min-h-[720px]">
+    <section className="relative flex min-h-[500px] h-[calc(80svh-5rem)] w-full items-end overflow-hidden md:h-[calc(80svh-6rem)] md:min-h-[520px]">
       <img
         src={heroAsset.url}
         alt="נוף הגליל המערבי מצימרי נייחא בכפר ורדים"
@@ -247,12 +266,12 @@ function Hero() {
         fetchPriority="high"
       />
       <div className="hero-shade absolute inset-0" />
-      <div className="hero-copy container-page relative w-full pb-14 text-media-foreground md:pb-16">
+      <div className="hero-copy container-page relative w-full pb-10 pt-28 text-media-foreground md:pb-12">
         <p className="mb-3 text-sm">
           כפר ורדים <span className="mx-2 text-media-foreground/50">/</span> גליל מערבי
         </p>
-        <h1 className="font-display text-[88px] font-normal leading-none md:text-[132px]">נייחא</h1>
-        <div className="mt-5 flex flex-col justify-between gap-7 md:flex-row md:items-end">
+        <h1 className="font-display text-[88px] font-normal leading-none md:text-[120px]">נייחא</h1>
+        <div className="mt-5 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-lg">
             <p className="font-display text-3xl leading-tight md:text-4xl">
               שקט של אבן, אור של גליל.
@@ -261,16 +280,30 @@ function Hero() {
               ארבעה צימרי בוטיק על קצה הכפר, עם בריכה פרטית, ג׳קוזי בכל סוויטה ונוף שנמשך עד הים.
             </p>
           </div>
-          <Button
-            asChild
-            variant="ghost"
-            className="h-12 self-start rounded-none border-b border-media-foreground/70 px-0 text-media-foreground hover:bg-transparent hover:text-media-foreground/80 md:self-auto"
-          >
-            <a href="#suites">
-              לגלות את הצימרים
-              <ArrowDown className="mr-6" aria-hidden="true" />
-            </a>
-          </Button>
+          <div className="flex flex-wrap items-center gap-3 lg:max-w-sm lg:justify-end">
+            <Button asChild variant="hospitality" className="h-12 px-6">
+              <a href="#contact">
+                לתיאום חופשה
+                <ArrowUpLeft aria-hidden="true" />
+              </a>
+            </Button>
+            <Button asChild variant="media" className="h-12 px-5">
+              <a href="https://wa.me/972535337409" target="_blank" rel="noopener noreferrer">
+                <MessageCircle aria-hidden="true" />
+                וואטסאפ
+              </a>
+            </Button>
+            <Button
+              asChild
+              variant="ghost"
+              className="h-11 px-0 text-media-foreground hover:bg-transparent hover:text-media-foreground/80 lg:mt-1"
+            >
+              <a href="#suites">
+                לגלות את הצימרים
+                <ArrowDown className="mr-3" aria-hidden="true" />
+              </a>
+            </Button>
+          </div>
         </div>
       </div>
     </section>
@@ -279,9 +312,9 @@ function Hero() {
 
 function Suites({ onOpen }: { onOpen: (suite: Suite, trigger: HTMLButtonElement) => void }) {
   return (
-    <section id="suites" className="py-14 md:py-24">
+    <section id="suites" className="pt-10 pb-16 md:pt-14 md:pb-28">
       <div className="container-page">
-        <div className="mb-10 flex flex-col justify-between gap-5 md:mb-16 md:flex-row md:items-end">
+        <ScrollReveal className="mb-10 flex flex-col justify-between gap-5 md:mb-16 md:flex-row md:items-end">
           <div>
             <p className="eyebrow">01 / הצימרים</p>
             <h2 className="mt-4 max-w-lg font-display text-4xl leading-tight md:text-5xl">
@@ -293,38 +326,40 @@ function Suites({ onOpen }: { onOpen: (suite: Suite, trigger: HTMLButtonElement)
           <p className="max-w-xs text-sm leading-7 text-muted-foreground">
             לחצו על כל צימר כדי לצפות בסרטון ובגלריית התמונות.
           </p>
-        </div>
-        <div className="grid grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-2 md:gap-y-16">
+        </ScrollReveal>
+        <div className="grid grid-cols-1 gap-x-10 gap-y-12 pb-0 md:grid-cols-2 md:gap-y-16 md:pb-16 lg:gap-x-20">
           {suites.map((suite, i) => (
-            <Button
-              key={suite.name}
-              variant="ghost"
-              onClick={(event) => onOpen(suite, event.currentTarget)}
-              className={`group block h-auto min-w-0 whitespace-normal rounded-none p-0 text-right font-normal hover:bg-transparent hover:text-foreground ${i % 2 === 1 ? "md:translate-y-16" : ""}`}
-            >
-              <div
-                className={`relative overflow-hidden ${i % 2 === 0 ? "aspect-[4/3]" : "aspect-[5/4]"}`}
+            <ScrollReveal key={suite.name} className={i % 2 === 1 ? "md:relative md:top-16" : ""}>
+              <Button
+                key={suite.name}
+                variant="ghost"
+                onClick={(event) => onOpen(suite, event.currentTarget)}
+                className="group block h-auto w-full min-w-0 whitespace-normal rounded-none p-0 text-right font-normal hover:bg-transparent hover:text-foreground"
               >
-                <img
-                  src={suite.img}
-                  alt={suite.name}
-                  width={1536}
-                  height={1024}
-                  loading="lazy"
-                  className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transform-none"
-                />
-                <span className="absolute bottom-4 left-4 flex size-11 items-center justify-center bg-background text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                  <ArrowUpLeft className="!size-5" aria-hidden="true" />
-                </span>
-              </div>
-              <div className="mt-5 flex items-baseline justify-between gap-4 border-b border-border pb-4">
-                <h3 className="font-display text-3xl">{suite.name}</h3>
-                <span className="text-xs text-muted-foreground">
-                  0{i + 1} / {suite.tag}
-                </span>
-              </div>
-              <p className="mt-3 max-w-md text-sm leading-7 text-muted-foreground">{suite.desc}</p>
-            </Button>
+                <div className="relative aspect-[5/4] overflow-hidden">
+                  <img
+                    src={suite.img}
+                    alt={suite.name}
+                    width={1536}
+                    height={1024}
+                    loading="lazy"
+                    className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transform-none"
+                  />
+                  <span className="absolute bottom-4 left-4 flex size-11 items-center justify-center bg-background text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                    <ArrowUpLeft className="!size-5" aria-hidden="true" />
+                  </span>
+                </div>
+                <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-b border-border pb-4">
+                  <h3 className="font-display text-3xl">{suite.name}</h3>
+                  <span className="text-xs text-muted-foreground">
+                    0{i + 1} / {suite.tag}
+                  </span>
+                </div>
+                <p className="mt-3 max-w-md text-sm leading-7 text-muted-foreground">
+                  {suite.desc}
+                </p>
+              </Button>
+            </ScrollReveal>
           ))}
         </div>
       </div>
@@ -352,7 +387,7 @@ function SuiteModal({
       }}
       className="max-h-[92svh] w-[calc(100%-1.5rem)] max-w-4xl gap-0 overflow-y-auto rounded-none p-0 sm:rounded-none"
     >
-      <div className="border-b border-border p-5 pr-12 sm:p-7 sm:pr-12">
+      <div className="sticky top-0 z-10 border-b border-border bg-background p-5 pr-12 sm:p-7 sm:pr-12">
         <DialogTitle className="font-display text-3xl font-normal">{suite.name}</DialogTitle>
         <DialogDescription className="mt-2 text-xs">{suite.tag}</DialogDescription>
       </div>
@@ -425,18 +460,18 @@ function SuiteModal({
 
 function Area() {
   return (
-    <section id="area" className="bg-secondary py-16 md:py-24">
+    <section id="area" className="border-t border-border bg-background py-16 md:py-28">
       <div className="container-page">
-        <div className="mb-12">
+        <ScrollReveal className="mb-12">
           <p className="eyebrow">03 / הסביבה</p>
           <h2 className="mt-4 max-w-xl font-display text-4xl leading-tight md:text-5xl">
             הגליל המערבי,
             <br />
             מרחק קצר מהדלת.
           </h2>
-        </div>
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <figure className="relative self-start lg:sticky lg:top-8">
+        </ScrollReveal>
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+          <figure className="relative self-start lg:sticky lg:top-32">
             <img
               src={galileeImg}
               alt="הרי הגליל בזריחה"
@@ -480,8 +515,8 @@ function Area() {
 function Contact() {
   const [sent, setSent] = useState(false);
   return (
-    <section id="contact" className="py-16 md:py-24">
-      <div className="container-page grid gap-12 md:grid-cols-2 md:gap-20">
+    <section id="contact" className="bg-secondary py-16 md:py-28">
+      <ScrollReveal className="container-page grid gap-12 md:grid-cols-2 md:gap-20">
         <div>
           <p className="eyebrow">04 / יצירת קשר</p>
           <h2 className="mt-4 font-display text-4xl leading-tight md:text-5xl">
@@ -491,14 +526,14 @@ function Contact() {
             השאירו פרטים ונחזור אליכם בהקדם עם זמינות והצעת מחיר. אפשר גם בטלפון או בוואטסאפ — אנחנו
             עונים בעצמנו.
           </p>
-          <div className="mt-8 flex flex-wrap gap-6">
-            <Button asChild variant="editorial" className="h-11 font-normal">
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild variant="hospitality" className="h-12 px-5 font-normal">
               <a href="tel:0535337409">
                 <Phone />
                 <span dir="ltr">053-533-7409</span>
               </a>
             </Button>
-            <Button asChild variant="editorial" className="h-11 font-normal">
+            <Button asChild variant="whatsapp" className="h-12 px-5 font-normal">
               <a href="https://wa.me/972535337409" target="_blank" rel="noopener noreferrer">
                 <MessageCircle />
                 וואטסאפ
@@ -537,7 +572,7 @@ function Contact() {
             {sent ? "נשלח — תודה!" : ""}
           </span>
         </form>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }
@@ -586,7 +621,7 @@ function Field({
 
 function Footer() {
   return (
-    <footer className="bg-primary pt-12 pb-28 text-primary-foreground md:pt-16 md:pb-8">
+    <footer className="bg-primary pt-16 pb-28 text-primary-foreground md:pt-20 md:pb-8">
       <div className="container-page">
         <div className="grid gap-10 pb-12 md:grid-cols-[1.2fr_1fr_1fr]">
           <div>

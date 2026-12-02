@@ -1,4 +1,4 @@
-# Hospitality redesign
-- [x] Transform typography, navigation, accommodation, outdoor previews, surroundings, contact, and footer.
-- [x] Preserve content, photographs, contact details, and click-to-play behavior.
-- [x] Verify desktop, tablet, mobile, galleries, menu, and video playback; save changes.
+# Boutique hospitality refinement
+- [x] Refine visual identity, navigation, accommodation, outdoor presentation, and contact layouts.
+- [x] Preserve existing content and media; emphasize booking and WhatsApp on desktop and mobile.
+- [x] Verify mobile and desktop layouts, galleries, navigation, and click-to-play videos; save changes.

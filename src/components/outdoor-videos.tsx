@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ScrollReveal as Reveal } from "@/components/scroll-reveal";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import courtyardVideo from "@/assets/pool-1.mp4.asset.json";
 import poolVideo from "@/assets/pool-2.mp4.asset.json";
@@ -30,37 +31,6 @@ const outdoorVideos = [
 
 type Item = (typeof outdoorVideos)[number];
 
-function Reveal({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [shown, setShown] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
-      setShown(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setShown(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.15 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <div
-      ref={ref}
-      className={`transition-all duration-1000 ease-out motion-reduce:transition-none motion-reduce:translate-y-0 motion-reduce:opacity-100 ${shown ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"} ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
-
 export function OutdoorVideos() {
   const [selected, setSelected] = useState<Item | null>(null);
   const [failed, setFailed] = useState(false);
@@ -68,7 +38,7 @@ export function OutdoorVideos() {
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   return (
-    <section id="pool" aria-label="החצר והבריכה" className="bg-background py-16 md:py-28">
+    <section id="pool" aria-label="החצר והבריכה" className="bg-secondary py-16 md:py-28">
       <div className="container-page">
         <Reveal className="mb-12 max-w-xl md:mb-20">
           <p className="eyebrow mb-4">חצר ובריכה</p>
@@ -81,15 +51,13 @@ export function OutdoorVideos() {
           {outdoorVideos.map((item, index) => {
             const flip = index % 2 === 1;
             return (
-              <div
-                key={item.title}
-                className="grid items-center gap-7 md:grid-cols-12 md:gap-10"
-              >
+              <div key={item.title} className="grid items-center gap-7 md:grid-cols-12 md:gap-10">
                 <Reveal
                   className={`md:col-span-8 ${flip ? "md:order-2 md:col-start-5 md:row-start-1" : "md:order-1"}`}
                 >
-                  <button
+                  <Button
                     type="button"
+                    variant="ghost"
                     aria-label={`צפייה בסרטון ${item.title}`}
                     aria-haspopup="dialog"
                     onClick={(event) => {
@@ -98,7 +66,7 @@ export function OutdoorVideos() {
                       setAttempt(0);
                       setSelected(item);
                     }}
-                    className="group relative block aspect-[4/5] w-full overflow-hidden bg-muted text-media-foreground outline-hidden focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-accent sm:aspect-[4/3] md:aspect-[16/11]"
+                    className="group relative block h-auto aspect-[5/4] w-full overflow-hidden rounded-none bg-muted p-0 text-media-foreground hover:text-media-foreground outline-hidden focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-accent sm:aspect-[4/3] md:aspect-[16/10]"
                   >
                     <img
                       src={item.poster}
@@ -109,11 +77,14 @@ export function OutdoorVideos() {
                     <span className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-media-backdrop/45 to-transparent" />
                     <span className="absolute bottom-5 right-5 flex items-center gap-3 md:bottom-8 md:right-8">
                       <span className="flex size-12 items-center justify-center rounded-full border border-media-foreground/70 backdrop-blur-[2px] transition-colors duration-500 group-hover:border-media-foreground group-hover:bg-media-foreground group-hover:text-foreground md:size-14">
-                        <Play aria-hidden="true" className="size-4 translate-x-[-1px] fill-current" />
+                        <Play
+                          aria-hidden="true"
+                          className="size-4 translate-x-[-1px] fill-current"
+                        />
                       </span>
                       <span className="text-sm tracking-wide">לצפייה</span>
                     </span>
-                  </button>
+                  </Button>
                 </Reveal>
 
                 <Reveal
@@ -127,19 +98,20 @@ export function OutdoorVideos() {
                     <p className="mt-5 max-w-sm text-base leading-relaxed text-muted-foreground">
                       {item.text}
                     </p>
-                    <button
+                    <Button
                       type="button"
+                      variant="editorial"
                       onClick={(event) => {
                         triggerRef.current = event.currentTarget;
                         setFailed(false);
                         setAttempt(0);
                         setSelected(item);
                       }}
-                      className="mt-7 inline-flex items-center gap-2 border-b border-foreground/30 pb-1 text-sm transition-colors hover:border-accent hover:text-accent"
+                      className="mt-7 h-11 gap-3 border-foreground/30 text-sm font-normal hover:border-accent"
                     >
                       הצגת הסרטון
                       <span aria-hidden="true">←</span>
-                    </button>
+                    </Button>
                   </div>
                 </Reveal>
               </div>
