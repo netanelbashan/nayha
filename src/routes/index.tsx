@@ -17,6 +17,7 @@ import room2 from "@/assets/room-2.jpg";
 import galileeImg from "@/assets/galilee.jpg";
 import { OutdoorVideos } from "@/components/outdoor-videos";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { buildWhatsAppInquiryUrl } from "@/lib/whatsapp-inquiry";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -513,7 +514,6 @@ function Area() {
 }
 
 function Contact() {
-  const [sent, setSent] = useState(false);
   return (
     <section id="contact" className="bg-secondary py-16 md:py-28">
       <ScrollReveal className="container-page grid gap-12 md:grid-cols-2 md:gap-20">
@@ -552,7 +552,12 @@ function Contact() {
           className="space-y-7 self-center border-t border-border pt-8 md:pt-10"
           onSubmit={(event) => {
             event.preventDefault();
-            setSent(true);
+            const data = new FormData(event.currentTarget);
+            window.location.assign(buildWhatsAppInquiryUrl({
+              name: String(data.get("name") ?? ""),
+              phone: String(data.get("phone") ?? ""),
+              notes: String(data.get("notes") ?? ""),
+            }));
           }}
         >
           <div className="grid gap-7 sm:grid-cols-2">
@@ -562,15 +567,13 @@ function Contact() {
           <Field label="הערות ובקשות מיוחדות" name="notes" textarea />
           <Button
             type="submit"
-            variant="hospitality"
+            variant="whatsapp"
             className="h-12 w-full px-7 font-normal sm:w-auto"
           >
-            {sent ? "נשלח — תודה!" : "שליחת בקשה"}
+            <MessageCircle aria-hidden="true" />
+            שליחת בקשה בוואטסאפ
             <ArrowUpLeft aria-hidden="true" />
           </Button>
-          <span role="status" className="sr-only">
-            {sent ? "נשלח — תודה!" : ""}
-          </span>
         </form>
       </ScrollReveal>
     </section>

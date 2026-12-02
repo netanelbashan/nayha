@@ -12,3 +12,4 @@
 - Keep courtyard and pool presentation in a dedicated browser-safe component; mount inline videos only after a click, preserve fixed media dimensions, and pause the other outdoor video when playback starts to avoid competing audio and unnecessary downloads.
 - Use the shared Radix dialog for accommodation galleries and mobile navigation so keyboard focus, Escape dismissal, and scroll locking stay consistent.
 - Share viewport reveal behavior through the browser-safe ScrollReveal component, respecting reduced-motion preferences to keep section transitions consistent.
+- Build contact inquiry WhatsApp links with the browser-safe inquiry helper; hand off to WhatsApp for user-confirmed sending rather than claiming automatic delivery.
