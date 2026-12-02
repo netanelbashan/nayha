@@ -47,6 +47,7 @@ function OutdoorScene({
   onActivate: () => void;
 }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const replayTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [started, setStarted] = useState(false);
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -63,7 +64,15 @@ function OutdoorScene({
     if (!active) videoRef.current?.pause();
   }, [active]);
 
+  useEffect(
+    () => () => {
+      if (replayTimer.current) clearTimeout(replayTimer.current);
+    },
+    [],
+  );
+
   const play = () => {
+    if (replayTimer.current) clearTimeout(replayTimer.current);
     onActivate();
     if (failed) {
       setFailed(false);
@@ -92,7 +101,7 @@ function OutdoorScene({
         className={`md:col-span-8 ${flip ? "md:order-2 md:col-start-5 md:row-start-1" : "md:order-1"}`}
       >
         <div
-          className="outdoor-scene group relative isolate aspect-[5/4] w-full sm:aspect-[4/3] md:aspect-[16/10]"
+          className="outdoor-scene group relative isolate mx-auto aspect-[9/16] w-full max-w-[380px]"
           data-playing={playing}
           data-ready={ready}
         >
@@ -101,11 +110,11 @@ function OutdoorScene({
               src={item.poster}
               alt={item.alt}
               loading="lazy"
-              className={`outdoor-poster absolute inset-0 size-full object-cover ${item.position}`}
+              className={`outdoor-poster absolute top-1/2 left-0 h-auto max-h-full w-full -translate-y-1/2 object-contain ${item.position} ${ready ? "opacity-0" : "opacity-100"}`}
             />
             {started && !failed && (
               <div
-                className={`outdoor-film absolute inset-0 bg-secondary ${ready ? "opacity-100" : "opacity-0"}`}
+                className={`outdoor-film absolute inset-0 ${ready ? "opacity-100" : "opacity-0"}`}
               >
                 <video
                   id={id}
@@ -123,6 +132,7 @@ function OutdoorScene({
                   onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
                   onLoadedData={() => setReady(true)}
                   onPlaying={() => {
+                    setReady(true);
                     setPlaying(true);
                     setWaiting(false);
                   }}
@@ -135,6 +145,12 @@ function OutdoorScene({
                   onEnded={() => {
                     setPlaying(false);
                     setWaiting(false);
+                    setReady(false);
+                    replayTimer.current = setTimeout(() => {
+                      const video = videoRef.current;
+                      if (video) video.currentTime = 0;
+                      setTime(0);
+                    }, 700);
                   }}
                   onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
                   onError={() => {
@@ -145,9 +161,6 @@ function OutdoorScene({
                 />
               </div>
             )}
-            <div
-              className={`outdoor-light absolute inset-0 pointer-events-none ${ready ? "opacity-0" : "opacity-100"}`}
-            />
           </div>
 
           {!ready && !failed && (
@@ -159,8 +172,8 @@ function OutdoorScene({
               disabled={waiting}
               className="outdoor-preview absolute inset-0 z-10 size-full rounded-none p-0 text-media-foreground hover:bg-transparent hover:text-media-foreground focus-visible:ring-inset"
             >
-              <span className="absolute bottom-[12%] right-[10%] flex items-center gap-4">
-                <span className="outdoor-play flex size-14 items-center justify-center rounded-full border border-media-foreground/75 md:size-16">
+              <span className="flex flex-col items-center gap-4">
+                <span className="outdoor-play flex size-14 items-center justify-center rounded-full md:size-16">
                   {waiting ? (
                     <LoaderCircle
                       aria-hidden="true"
@@ -170,14 +183,14 @@ function OutdoorScene({
                     <Play aria-hidden="true" className="!size-5 fill-current" />
                   )}
                 </span>
-                <span className="text-sm font-normal">לצפייה</span>
+                <span className="text-sm font-normal text-media-foreground">לצפייה</span>
               </span>
             </Button>
           )}
 
           {ready && !failed && (
             <div
-              className="outdoor-controls absolute inset-x-[8%] bottom-[8%] z-20 flex items-center gap-2 rounded-sm bg-media-backdrop/85 px-3 py-2 text-media-foreground"
+              className="outdoor-controls absolute inset-x-[8%] bottom-[6%] z-20 flex min-w-0 items-center gap-1 bg-media-backdrop/85 px-2 py-2 text-media-foreground"
               dir="ltr"
               role="group"
               aria-label={`בקרות סרטון ${item.title}`}
@@ -218,9 +231,6 @@ function OutdoorScene({
                 }}
                 className="outdoor-scrubber min-w-0 flex-1"
               />
-              <span className="hidden min-w-8 text-[11px] tabular-nums sm:block">
-                {formatTime(duration)}
-              </span>
               <Button
                 variant="ghost"
                 size="icon"

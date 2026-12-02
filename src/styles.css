@@ -110,11 +110,6 @@
     var(--media-foreground) 98%,
     transparent
   );
-  --gradient-outdoor-light: linear-gradient(
-    to top,
-    color-mix(in oklab, var(--media-backdrop) 45%, transparent),
-    transparent 55%
-  );
 }
 
 .outdoor-feather {
@@ -124,23 +119,17 @@
   -webkit-mask-composite: source-in;
 }
 .outdoor-poster {
+  mask-image: var(--mask-outdoor-edge), var(--mask-outdoor-depth);
+  mask-composite: intersect;
+  -webkit-mask-image: var(--mask-outdoor-edge), var(--mask-outdoor-depth);
+  -webkit-mask-composite: source-in;
   transition:
+    opacity 650ms ease,
     transform 1400ms cubic-bezier(0.2, 0.65, 0.3, 1),
     filter 900ms ease;
 }
 .outdoor-scene:not([data-ready="true"]):hover .outdoor-poster {
-  transform: scale(1.025);
   filter: brightness(1.04);
-}
-.outdoor-light {
-  background: var(--gradient-outdoor-light);
-  transition: opacity 700ms ease;
-}
-.outdoor-scene:hover .outdoor-light {
-  opacity: 0.7;
-}
-.outdoor-scene[data-ready="true"] .outdoor-light {
-  opacity: 0;
 }
 .outdoor-film {
   transition: opacity 650ms ease;
@@ -149,11 +138,31 @@
   mask-image: var(--mask-outdoor-film);
 }
 .outdoor-play {
-  background: color-mix(in oklab, var(--media-backdrop) 18%, transparent);
+  background: color-mix(in oklab, var(--media-backdrop) 65%, transparent);
+  animation: outdoor-play-arrive 700ms ease both;
   transition:
     transform 700ms ease,
     background 700ms ease,
     color 700ms ease;
+}
+@keyframes outdoor-play-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.outdoor-poster {
+  transform: scale(0.975);
+}
+.outdoor-scene:not([data-ready="true"]):hover .outdoor-poster {
+  transform: scale(1);
+}
+.outdoor-play {
+  color: var(--media-foreground);
 }
 .outdoor-preview:hover .outdoor-play,
 .outdoor-preview:focus-visible .outdoor-play {
@@ -175,13 +184,15 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .outdoor-poster,
-  .outdoor-light,
   .outdoor-film,
   .outdoor-play {
     transition: none;
     transform: none !important;
   }
   .outdoor-controls {
+    animation: none;
+  }
+  .outdoor-play {
     animation: none;
   }
 }

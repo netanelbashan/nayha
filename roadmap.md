@@ -1,4 +1,5 @@
-# Cinematic outdoor videos
-- [x] Replace courtyard and pool dialogs with inline playback, preserving media positions and content.
-- [x] Add feathered edges, subtle hover lighting, refined play controls, and stable preview-to-video transitions.
-- [x] Verify desktop and mobile playback, seeking, pause, sound, retry, and unchanged accommodation dialogs; save changes.
+# Portrait outdoor videos
+
+- [x] Keep both media positions with matching 9:16 frames, uncropped previews, feathered edges, and centered play buttons.
+- [x] Restore previews after playback ends with a smooth fade and reset for replay.
+- [x] Verify mobile and desktop dimensions, contained controls, playback, pause, sound, seeking, ending and replay; save changes.
