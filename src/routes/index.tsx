@@ -8,10 +8,11 @@ import {
   ArrowRight,
   ArrowLeft,
   MessageCircle,
+  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import heroAsset from "@/assets/hero-galilee.jpeg.asset.json";
+import heroImage from "@/assets/hero.jpg";
 import room1 from "@/assets/room-1.jpg";
 import room2 from "@/assets/room-2.jpg";
 import galileeImg from "@/assets/galilee.jpg";
@@ -160,7 +161,7 @@ function Home() {
 function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background/95 text-foreground backdrop-blur-md">
+    <header className="site-header sticky top-0 z-30 border-b border-border/70 bg-background/90 text-foreground backdrop-blur-xl">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:bg-background focus:text-foreground focus:p-4"
@@ -257,54 +258,70 @@ function Header() {
 
 function Hero() {
   return (
-    <section className="relative flex min-h-[500px] h-[calc(80svh-5rem)] w-full items-end overflow-hidden md:h-[calc(80svh-6rem)] md:min-h-[520px]">
-      <img
-        src={heroAsset.url}
-        alt="נוף הגליל המערבי מצימרי נייחא בכפר ורדים"
-        className="absolute inset-0 size-full object-cover object-[center_60%]"
-        width={1279}
-        height={1920}
-        fetchPriority="high"
-      />
-      <div className="hero-shade absolute inset-0" />
-      <div className="hero-copy container-page relative w-full pb-10 pt-28 text-media-foreground md:pb-12">
-        <p className="mb-3 text-sm">
-          כפר ורדים <span className="mx-2 text-media-foreground/50">/</span> גליל מערבי
-        </p>
-        <h1 className="font-display text-[88px] font-normal leading-none md:text-[120px]">נייחא</h1>
-        <div className="mt-5 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-lg">
-            <p className="font-display text-3xl leading-tight md:text-4xl">
-              שקט של אבן, אור של גליל.
-            </p>
-            <p className="mt-4 max-w-md text-sm leading-7 text-media-foreground/90 md:text-base">
-              ארבעה צימרי בוטיק על קצה הכפר, עם בריכה פרטית, ג׳קוזי בכל סוויטה ונוף שנמשך עד הים.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3 lg:max-w-sm lg:justify-end">
+    <section className="hero-section relative isolate overflow-hidden">
+      <div className="hero-orbit hero-orbit-one" aria-hidden="true" />
+      <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
+      <div className="container-page relative grid min-h-[min(760px,calc(100svh-6rem))] items-center gap-10 py-12 md:grid-cols-[0.95fr_1.05fr] md:gap-16 md:py-16">
+        <div className="hero-copy relative z-10 py-4 md:py-12">
+          <p className="eyebrow mb-6 flex items-center gap-2">
+            <Sparkles aria-hidden="true" className="size-3.5" />
+            כפר ורדים <span className="text-border">/</span> גליל מערבי
+          </p>
+          <h1 className="font-display text-[clamp(5.5rem,12vw,10rem)] font-normal leading-[0.82] tracking-[-0.06em] text-primary">
+            נייחא
+          </h1>
+          <p className="mt-8 max-w-lg font-display text-3xl leading-[1.25] text-foreground md:mt-10 md:text-4xl">
+            שקט של אבן,
+            <br />
+            <span className="text-accent">אור של גליל.</span>
+          </p>
+          <p className="mt-5 max-w-md text-base leading-8 text-muted-foreground md:text-lg">
+            ארבעה צימרי בוטיק על קצה הכפר, עם בריכה פרטית, ג׳קוזי בכל סוויטה ונוף שנמשך עד הים.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button asChild variant="hospitality" className="h-12 px-6">
               <a href="#contact">
                 לתיאום חופשה
                 <ArrowUpLeft aria-hidden="true" />
               </a>
             </Button>
-            <Button asChild variant="media" className="h-12 px-5">
-              <a href="https://wa.me/972535337409" target="_blank" rel="noopener noreferrer">
-                <MessageCircle aria-hidden="true" />
-                וואטסאפ
-              </a>
-            </Button>
             <Button
               asChild
               variant="ghost"
-              className="h-11 px-0 text-media-foreground hover:bg-transparent hover:text-media-foreground/80 lg:mt-1"
+              className="h-12 px-3 text-foreground hover:bg-transparent hover:text-accent"
             >
               <a href="#suites">
                 לגלות את הצימרים
-                <ArrowDown className="mr-3" aria-hidden="true" />
+                <ArrowDown className="mr-2 size-4" aria-hidden="true" />
               </a>
             </Button>
           </div>
+          <div className="mt-12 flex items-center gap-4 text-xs text-muted-foreground">
+            <span className="hero-rule" aria-hidden="true" />
+            מקום להאט, לנשום, ולהיות יחד
+          </div>
+        </div>
+        <div className="hero-art relative mx-auto w-full max-w-[620px]">
+          <div className="hero-image-frame relative overflow-hidden">
+            <img
+              src={heroImage}
+              alt="מרפסת אבן מול נוף גלילי באור שקיעה"
+              width={1536}
+              height={1024}
+              fetchPriority="high"
+              className="size-full object-cover"
+            />
+            <div className="hero-image-wash" aria-hidden="true" />
+            <p className="absolute bottom-5 right-5 z-10 font-display text-xl text-white md:bottom-8 md:right-8 md:text-2xl">
+              בין ההר לרגע
+            </p>
+          </div>
+          <div className="hero-seal" aria-hidden="true">
+            <span>נייחא</span>
+            <span className="hero-seal-dot">✳</span>
+            <span>גליל מערבי</span>
+          </div>
+          <span className="hero-art-caption" aria-hidden="true">01 — להתמסר לשקט</span>
         </div>
       </div>
     </section>
@@ -315,13 +332,13 @@ function Suites({ onOpen }: { onOpen: (suite: Suite, trigger: HTMLButtonElement)
   return (
     <section id="suites" className="pt-10 pb-16 md:pt-14 md:pb-28">
       <div className="container-page">
-        <ScrollReveal className="mb-10 flex flex-col justify-between gap-5 md:mb-16 md:flex-row md:items-end">
+        <ScrollReveal className="suite-intro mb-10 flex flex-col justify-between gap-5 md:mb-16 md:flex-row md:items-end">
           <div>
             <p className="eyebrow">01 / הצימרים</p>
-            <h2 className="mt-4 max-w-lg font-display text-4xl leading-tight md:text-5xl">
+            <h2 className="mt-4 max-w-lg font-display text-4xl leading-[1.15] md:text-6xl">
               ארבעה צימרים.
               <br />
-              ארבעה עולמות.
+              <span className="text-accent">ארבעה עולמות.</span>
             </h2>
           </div>
           <p className="max-w-xs text-sm leading-7 text-muted-foreground">
@@ -337,20 +354,20 @@ function Suites({ onOpen }: { onOpen: (suite: Suite, trigger: HTMLButtonElement)
                 onClick={(event) => onOpen(suite, event.currentTarget)}
                 className="group block h-auto w-full min-w-0 whitespace-normal rounded-none p-0 text-right font-normal hover:bg-transparent hover:text-foreground"
               >
-                <div className="relative aspect-[5/4] overflow-hidden">
+                <div className={`suite-visual suite-visual-${i + 1} relative aspect-[5/4] overflow-hidden`}>
                   <img
                     src={suite.img}
                     alt={suite.name}
                     width={1536}
                     height={1024}
                     loading="lazy"
-                    className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transform-none"
+                    className="size-full object-cover transition-transform duration-1000 group-hover:scale-[1.045] motion-reduce:transform-none"
                   />
-                  <span className="absolute bottom-4 left-4 flex size-11 items-center justify-center bg-background text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                  <span className="suite-open absolute bottom-4 left-4 flex size-11 items-center justify-center bg-background text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                     <ArrowUpLeft className="!size-5" aria-hidden="true" />
                   </span>
                 </div>
-                <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-b border-border pb-4">
+                <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-b border-border/80 pb-4">
                   <h3 className="font-display text-3xl">{suite.name}</h3>
                   <span className="text-xs text-muted-foreground">
                     0{i + 1} / {suite.tag}
@@ -461,7 +478,7 @@ function SuiteModal({
 
 function Area() {
   return (
-    <section id="area" className="border-t border-border bg-background py-16 md:py-28">
+    <section id="area" className="area-section border-t border-border/70 bg-background py-16 md:py-28">
       <div className="container-page">
         <ScrollReveal className="mb-12">
           <p className="eyebrow">03 / הסביבה</p>
@@ -472,14 +489,14 @@ function Area() {
           </h2>
         </ScrollReveal>
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-          <figure className="relative self-start lg:sticky lg:top-32">
+          <figure className="area-figure relative self-start lg:sticky lg:top-32">
             <img
               src={galileeImg}
               alt="הרי הגליל בזריחה"
               loading="lazy"
               width={1600}
               height={1000}
-              className="aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
+              className="area-image aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
             />
             <figcaption className="mt-3 flex justify-between text-xs text-muted-foreground">
               <span>נוף של גליל</span>
@@ -515,25 +532,26 @@ function Area() {
 
 function Contact() {
   return (
-    <section id="contact" className="bg-secondary py-16 md:py-28">
+    <section id="contact" className="contact-section relative isolate overflow-hidden py-16 md:py-28">
       <ScrollReveal className="container-page grid gap-12 md:grid-cols-2 md:gap-20">
         <div>
-          <p className="eyebrow">04 / יצירת קשר</p>
-          <h2 className="mt-4 font-display text-4xl leading-tight md:text-5xl">
+          <p className="eyebrow text-stone-warm">04 / יצירת קשר</p>
+          <h2 className="mt-4 max-w-lg font-display text-5xl leading-[1.15] text-primary-foreground md:text-7xl">
             רוצים להזמין שהות?
+            <span className="contact-title-accent mt-3 block text-3xl md:text-4xl">אולי הגיע זמן לנוח.</span>
           </h2>
-          <p className="mt-5 max-w-md text-sm leading-7 text-muted-foreground">
+          <p className="mt-5 max-w-md text-base leading-8 text-primary-foreground/75">
             השאירו פרטים ונחזור אליכם בהקדם עם זמינות והצעת מחיר. אפשר גם בטלפון או בוואטסאפ — אנחנו
             עונים בעצמנו.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild variant="hospitality" className="h-12 px-5 font-normal">
+            <Button asChild variant="media" className="h-12 px-5 font-normal">
               <a href="tel:0535337409">
                 <Phone />
                 <span dir="ltr">053-533-7409</span>
               </a>
             </Button>
-            <Button asChild variant="whatsapp" className="h-12 px-5 font-normal">
+            <Button asChild variant="media" className="h-12 px-5 font-normal">
               <a href="https://wa.me/972535337409" target="_blank" rel="noopener noreferrer">
                 <MessageCircle />
                 וואטסאפ
@@ -541,7 +559,7 @@ function Contact() {
               </a>
             </Button>
           </div>
-          <dl className="mt-8 space-y-4 text-sm">
+          <dl className="contact-details mt-8 space-y-4 text-sm">
             <Info label="מארחים" value="שחר ומעיין" />
             <Info label="טלפון" value="053-533-7409" />
             <Info label="וואטסאפ" value="053-533-7409" />
@@ -549,7 +567,7 @@ function Contact() {
           </dl>
         </div>
         <form
-          className="space-y-7 self-center border-t border-border pt-8 md:pt-10"
+          className="contact-form space-y-7 self-center border-t border-primary-foreground/20 pt-8 md:pt-10"
           onSubmit={(event) => {
             event.preventDefault();
             const data = new FormData(event.currentTarget);
@@ -567,7 +585,7 @@ function Contact() {
           <Field label="הערות ובקשות מיוחדות" name="notes" textarea />
           <Button
             type="submit"
-            variant="whatsapp"
+            variant="media"
             className="h-12 w-full px-7 font-normal sm:w-auto"
           >
             <MessageCircle aria-hidden="true" />
