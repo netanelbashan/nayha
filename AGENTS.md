@@ -9,6 +9,6 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Keep courtyard and pool presentation in a dedicated browser-safe component; mount video elements only inside an open Radix dialog to avoid background playback and unnecessary downloads.
+- Keep courtyard and pool presentation in a dedicated browser-safe component; mount inline videos only after a click, preserve fixed media dimensions, and pause the other outdoor video when playback starts to avoid competing audio and unnecessary downloads.
 - Use the shared Radix dialog for accommodation galleries and mobile navigation so keyboard focus, Escape dismissal, and scroll locking stay consistent.
 - Share viewport reveal behavior through the browser-safe ScrollReveal component, respecting reduced-motion preferences to keep section transitions consistent.

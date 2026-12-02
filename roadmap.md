@@ -1,4 +1,4 @@
-# Boutique hospitality refinement
-- [x] Refine visual identity, navigation, accommodation, outdoor presentation, and contact layouts.
-- [x] Preserve existing content and media; emphasize booking and WhatsApp on desktop and mobile.
-- [x] Verify mobile and desktop layouts, galleries, navigation, and click-to-play videos; save changes.
+# Cinematic outdoor videos
+- [x] Replace courtyard and pool dialogs with inline playback, preserving media positions and content.
+- [x] Add feathered edges, subtle hover lighting, refined play controls, and stable preview-to-video transitions.
+- [x] Verify desktop and mobile playback, seeking, pause, sound, retry, and unchanged accommodation dialogs; save changes.

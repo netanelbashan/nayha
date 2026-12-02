@@ -1,8 +1,7 @@
-import { useRef, useState } from "react";
-import { Play, RotateCcw } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { LoaderCircle, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal as Reveal } from "@/components/scroll-reveal";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import courtyardVideo from "@/assets/pool-1.mp4.asset.json";
 import poolVideo from "@/assets/pool-2.mp4.asset.json";
 import porchThumb from "@/assets/porch-thumb.jpg.asset.json";
@@ -31,12 +30,260 @@ const outdoorVideos = [
 
 type Item = (typeof outdoorVideos)[number];
 
-export function OutdoorVideos() {
-  const [selected, setSelected] = useState<Item | null>(null);
-  const [failed, setFailed] = useState(false);
-  const [attempt, setAttempt] = useState(0);
-  const triggerRef = useRef<HTMLButtonElement | null>(null);
+function formatTime(seconds: number) {
+  const value = Number.isFinite(seconds) ? Math.floor(seconds) : 0;
+  return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, "0")}`;
+}
 
+function OutdoorScene({
+  item,
+  index,
+  active,
+  onActivate,
+}: {
+  item: Item;
+  index: number;
+  active: boolean;
+  onActivate: () => void;
+}) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [started, setStarted] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [waiting, setWaiting] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const [time, setTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [attempt, setAttempt] = useState(0);
+  const flip = index % 2 === 1;
+  const id = `outdoor-film-${index}`;
+
+  useEffect(() => {
+    if (!active) videoRef.current?.pause();
+  }, [active]);
+
+  const play = () => {
+    onActivate();
+    if (failed) {
+      setFailed(false);
+      setReady(false);
+      setAttempt((value) => value + 1);
+      setWaiting(true);
+      return;
+    }
+    if (!started) {
+      setStarted(true);
+      setWaiting(true);
+      return;
+    }
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.ended) video.currentTime = 0;
+    void video.play().catch(() => {
+      setPlaying(false);
+      setWaiting(false);
+    });
+  };
+
+  return (
+    <div className="grid items-center gap-7 md:grid-cols-12 md:gap-10">
+      <Reveal
+        className={`md:col-span-8 ${flip ? "md:order-2 md:col-start-5 md:row-start-1" : "md:order-1"}`}
+      >
+        <div
+          className="outdoor-scene group relative isolate aspect-[5/4] w-full sm:aspect-[4/3] md:aspect-[16/10]"
+          data-playing={playing}
+          data-ready={ready}
+        >
+          <div className="outdoor-feather absolute inset-0 overflow-hidden">
+            <img
+              src={item.poster}
+              alt={item.alt}
+              loading="lazy"
+              className={`outdoor-poster absolute inset-0 size-full object-cover ${item.position}`}
+            />
+            {started && !failed && (
+              <div
+                className={`outdoor-film absolute inset-0 bg-secondary ${ready ? "opacity-100" : "opacity-0"}`}
+              >
+                <video
+                  id={id}
+                  key={attempt}
+                  ref={videoRef}
+                  src={item.video}
+                  autoPlay
+                  muted={muted}
+                  playsInline
+                  preload="none"
+                  disablePictureInPicture
+                  controlsList="nodownload nofullscreen noremoteplayback"
+                  aria-label={`סרטון ${item.title}`}
+                  className="outdoor-video size-full object-contain"
+                  onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
+                  onLoadedData={() => setReady(true)}
+                  onPlaying={() => {
+                    setPlaying(true);
+                    setWaiting(false);
+                  }}
+                  onPlay={onActivate}
+                  onPause={() => {
+                    setPlaying(false);
+                    setWaiting(false);
+                  }}
+                  onWaiting={() => setWaiting(true)}
+                  onEnded={() => {
+                    setPlaying(false);
+                    setWaiting(false);
+                  }}
+                  onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
+                  onError={() => {
+                    setFailed(true);
+                    setPlaying(false);
+                    setWaiting(false);
+                  }}
+                />
+              </div>
+            )}
+            <div
+              className={`outdoor-light absolute inset-0 pointer-events-none ${ready ? "opacity-0" : "opacity-100"}`}
+            />
+          </div>
+
+          {!ready && !failed && (
+            <Button
+              variant="ghost"
+              onClick={play}
+              aria-label={`צפייה בסרטון ${item.title}`}
+              aria-controls={started ? id : undefined}
+              disabled={waiting}
+              className="outdoor-preview absolute inset-0 z-10 size-full rounded-none p-0 text-media-foreground hover:bg-transparent hover:text-media-foreground focus-visible:ring-inset"
+            >
+              <span className="absolute bottom-[12%] right-[10%] flex items-center gap-4">
+                <span className="outdoor-play flex size-14 items-center justify-center rounded-full border border-media-foreground/75 md:size-16">
+                  {waiting ? (
+                    <LoaderCircle
+                      aria-hidden="true"
+                      className="!size-5 animate-spin motion-reduce:animate-none"
+                    />
+                  ) : (
+                    <Play aria-hidden="true" className="!size-5 fill-current" />
+                  )}
+                </span>
+                <span className="text-sm font-normal">לצפייה</span>
+              </span>
+            </Button>
+          )}
+
+          {ready && !failed && (
+            <div
+              className="outdoor-controls absolute inset-x-[8%] bottom-[8%] z-20 flex items-center gap-2 rounded-sm bg-media-backdrop/85 px-3 py-2 text-media-foreground"
+              dir="ltr"
+              role="group"
+              aria-label={`בקרות סרטון ${item.title}`}
+            >
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label={`${playing ? "השהיית" : "הפעלת"} סרטון ${item.title}`}
+                title={playing ? "השהיה" : "הפעלה"}
+                onClick={() => {
+                  if (playing) videoRef.current?.pause();
+                  else play();
+                }}
+                className="size-10 shrink-0 text-media-foreground hover:bg-media-foreground/15 hover:text-media-foreground"
+              >
+                {waiting ? (
+                  <LoaderCircle className="animate-spin motion-reduce:animate-none" />
+                ) : playing ? (
+                  <Pause />
+                ) : (
+                  <Play />
+                )}
+              </Button>
+              <span className="min-w-8 text-[11px] tabular-nums">{formatTime(time)}</span>
+              <input
+                type="range"
+                aria-label={`מיקום בסרטון ${item.title}`}
+                min={0}
+                max={duration || 1}
+                step={0.1}
+                value={Math.min(time, duration || 1)}
+                onChange={(event) => {
+                  const video = videoRef.current;
+                  if (video) {
+                    video.currentTime = Number(event.target.value);
+                    setTime(video.currentTime);
+                  }
+                }}
+                className="outdoor-scrubber min-w-0 flex-1"
+              />
+              <span className="hidden min-w-8 text-[11px] tabular-nums sm:block">
+                {formatTime(duration)}
+              </span>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label={`${muted ? "הפעלת" : "השתקת"} קול ${item.title}`}
+                title={muted ? "הפעלת קול" : "השתקה"}
+                onClick={() => {
+                  const video = videoRef.current;
+                  if (video) {
+                    video.muted = !muted;
+                    setMuted(video.muted);
+                  }
+                }}
+                className="size-10 shrink-0 text-media-foreground hover:bg-media-foreground/15 hover:text-media-foreground"
+              >
+                {muted ? <VolumeX /> : <Volume2 />}
+              </Button>
+            </div>
+          )}
+
+          {failed && (
+            <div
+              role="alert"
+              className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-secondary/90 p-6 text-center"
+            >
+              <p className="text-sm text-muted-foreground">לא ניתן להפעיל את הסרטון כרגע.</p>
+              <Button variant="whatsapp" onClick={play}>
+                <RotateCcw />
+                ניסיון נוסף
+              </Button>
+            </div>
+          )}
+          <span role="status" className="sr-only">
+            {waiting ? "טוען סרטון" : ""}
+          </span>
+        </div>
+      </Reveal>
+
+      <Reveal
+        className={`md:col-span-4 ${flip ? "md:order-1 md:col-start-1 md:row-start-1" : "md:order-2"}`}
+      >
+        <div className="px-2 md:px-0">
+          <p className="mb-4 text-sm text-muted-foreground">{item.subtitle}</p>
+          <h3 className="font-display text-5xl font-normal leading-none md:text-7xl">
+            {item.title}
+          </h3>
+          <p className="mt-6 max-w-sm text-base leading-8 text-muted-foreground">{item.text}</p>
+          <Button
+            type="button"
+            variant="editorial"
+            onClick={play}
+            aria-controls={started ? id : undefined}
+            className="mt-7 h-11 gap-3 border-foreground/30 text-sm font-normal hover:border-accent"
+          >
+            הצגת הסרטון<span aria-hidden="true">←</span>
+          </Button>
+        </div>
+      </Reveal>
+    </div>
+  );
+}
+
+export function OutdoorVideos() {
+  const [active, setActive] = useState<string | null>(null);
   return (
     <section id="pool" aria-label="החצר והבריכה" className="bg-secondary py-16 md:py-28">
       <div className="container-page">
@@ -46,135 +293,18 @@ export function OutdoorVideos() {
             מרחב פתוח, שקט ופרטי
           </h2>
         </Reveal>
-
         <div className="space-y-16 md:space-y-32">
-          {outdoorVideos.map((item, index) => {
-            const flip = index % 2 === 1;
-            return (
-              <div key={item.title} className="grid items-center gap-7 md:grid-cols-12 md:gap-10">
-                <Reveal
-                  className={`md:col-span-8 ${flip ? "md:order-2 md:col-start-5 md:row-start-1" : "md:order-1"}`}
-                >
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    aria-label={`צפייה בסרטון ${item.title}`}
-                    aria-haspopup="dialog"
-                    onClick={(event) => {
-                      triggerRef.current = event.currentTarget;
-                      setFailed(false);
-                      setAttempt(0);
-                      setSelected(item);
-                    }}
-                    className="group relative block h-auto aspect-[5/4] w-full overflow-hidden rounded-none bg-muted p-0 text-media-foreground hover:text-media-foreground outline-hidden focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-accent sm:aspect-[4/3] md:aspect-[16/10]"
-                  >
-                    <img
-                      src={item.poster}
-                      alt={item.alt}
-                      loading="lazy"
-                      className={`absolute inset-0 size-full object-cover ${item.position} transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
-                    />
-                    <span className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-media-backdrop/45 to-transparent" />
-                    <span className="absolute bottom-5 right-5 flex items-center gap-3 md:bottom-8 md:right-8">
-                      <span className="flex size-12 items-center justify-center rounded-full border border-media-foreground/70 backdrop-blur-[2px] transition-colors duration-500 group-hover:border-media-foreground group-hover:bg-media-foreground group-hover:text-foreground md:size-14">
-                        <Play
-                          aria-hidden="true"
-                          className="size-4 translate-x-[-1px] fill-current"
-                        />
-                      </span>
-                      <span className="text-sm tracking-wide">לצפייה</span>
-                    </span>
-                  </Button>
-                </Reveal>
-
-                <Reveal
-                  className={`md:col-span-4 ${flip ? "md:order-1 md:col-start-1 md:row-start-1" : "md:order-2"}`}
-                >
-                  <div className="border-r border-border pr-5 md:border-r-0 md:pr-0">
-                    <p className="mb-3 text-sm text-muted-foreground">{item.subtitle}</p>
-                    <h3 className="font-display text-5xl font-normal leading-none md:text-7xl">
-                      {item.title}
-                    </h3>
-                    <p className="mt-5 max-w-sm text-base leading-relaxed text-muted-foreground">
-                      {item.text}
-                    </p>
-                    <Button
-                      type="button"
-                      variant="editorial"
-                      onClick={(event) => {
-                        triggerRef.current = event.currentTarget;
-                        setFailed(false);
-                        setAttempt(0);
-                        setSelected(item);
-                      }}
-                      className="mt-7 h-11 gap-3 border-foreground/30 text-sm font-normal hover:border-accent"
-                    >
-                      הצגת הסרטון
-                      <span aria-hidden="true">←</span>
-                    </Button>
-                  </div>
-                </Reveal>
-              </div>
-            );
-          })}
+          {outdoorVideos.map((item, index) => (
+            <OutdoorScene
+              key={item.title}
+              item={item}
+              index={index}
+              active={active === item.title}
+              onActivate={() => setActive(item.title)}
+            />
+          ))}
         </div>
       </div>
-
-      <Dialog
-        open={selected !== null}
-        onOpenChange={(open) => {
-          if (!open) setSelected(null);
-        }}
-      >
-        {selected && (
-          <DialogContent
-            dir="rtl"
-            onCloseAutoFocus={(event) => {
-              event.preventDefault();
-              triggerRef.current?.focus({ preventScroll: true });
-            }}
-            className="w-[calc(100%-2rem)] max-w-[460px] gap-0 overflow-hidden rounded-none border-border p-0 sm:rounded-none motion-reduce:animate-none"
-          >
-            <div className="border-b border-border px-6 py-4 pr-12">
-              <DialogTitle className="font-display text-2xl font-medium tracking-normal">
-                {selected.title}
-              </DialogTitle>
-              <DialogDescription className="mt-1 text-xs">{selected.subtitle}</DialogDescription>
-            </div>
-            {failed ? (
-              <div
-                role="alert"
-                className="flex min-h-64 flex-col items-center justify-center gap-5 p-6 text-center"
-              >
-                <p className="text-sm text-muted-foreground">לא ניתן להפעיל את הסרטון כרגע.</p>
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    setFailed(false);
-                    setAttempt((value) => value + 1);
-                  }}
-                >
-                  <RotateCcw />
-                  ניסיון נוסף
-                </Button>
-              </div>
-            ) : (
-              <video
-                key={`${selected.video}-${attempt}`}
-                src={selected.video}
-                poster={selected.poster}
-                controls
-                autoPlay
-                playsInline
-                preload="metadata"
-                aria-label={`סרטון ${selected.title}`}
-                onError={() => setFailed(true)}
-                className="block max-h-[calc(90svh-90px)] w-full aspect-[9/16] bg-media-backdrop object-contain"
-              />
-            )}
-          </DialogContent>
-        )}
-      </Dialog>
     </section>
   );
 }
