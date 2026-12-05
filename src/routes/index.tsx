@@ -16,6 +16,7 @@ import heroImage from "@/assets/hero.jpg";
 import room1 from "@/assets/room-1.jpg";
 import room2 from "@/assets/room-2.jpg";
 import galileeImg from "@/assets/galilee.jpg";
+import logoBadge from "@/assets/logo-nayha.jpg.asset.json";
 import { OutdoorVideos } from "@/components/outdoor-videos";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { buildWhatsAppInquiryUrl } from "@/lib/whatsapp-inquiry";
@@ -169,10 +170,17 @@ function Header() {
         דילוג לתוכן
       </a>
       <div className="container-page flex min-h-20 items-center justify-between gap-3 md:min-h-24 md:gap-6">
-        <a href="#" aria-label="נייחא — לעמוד הראשי" className="flex flex-col items-center">
-          <span className="font-display text-4xl leading-none">נייחא</span>
-          <span className="mt-1 text-[10px] font-normal" lang="en">
-            N A Y H A
+        <a href="#" aria-label="נייחא — לעמוד הראשי" className="flex items-center gap-3">
+          <img
+            src={logoBadge.url}
+            alt="סמל נייחא"
+            className="size-12 shrink-0 rounded-full object-cover ring-1 ring-border md:size-14"
+          />
+          <span className="flex flex-col items-center">
+            <span className="font-display text-2xl leading-none md:text-3xl">נייחא</span>
+            <span className="mt-1 text-[10px] font-normal" lang="en">
+              N A Y H A
+            </span>
           </span>
         </a>
         <nav aria-label="תפריט ראשי" className="hidden items-center gap-7 text-sm lg:flex">
@@ -220,7 +228,12 @@ function Header() {
           className="h-[100svh] w-full max-w-none gap-0 overflow-y-auto rounded-none border-0 bg-primary px-7 py-12 text-primary-foreground sm:rounded-none [&>button]:text-primary-foreground"
         >
           <div className="flex h-full flex-col">
-            <DialogTitle className="font-display text-5xl font-normal">נייחא</DialogTitle>
+            <img
+              src={logoBadge.url}
+              alt="סמל נייחא"
+              className="size-16 shrink-0 rounded-full object-cover ring-1 ring-primary-foreground/25"
+            />
+            <DialogTitle className="mt-4 font-display text-5xl font-normal">נייחא</DialogTitle>
             <DialogDescription className="mt-3 text-primary-foreground/70">
               צימרים · כפר ורדים
             </DialogDescription>
@@ -646,7 +659,12 @@ function Footer() {
       <div className="container-page">
         <div className="grid gap-10 pb-12 md:grid-cols-[1.2fr_1fr_1fr]">
           <div>
-            <p className="font-display text-7xl leading-none">נייחא</p>
+            <img
+              src={logoBadge.url}
+              alt="סמל נייחא"
+              className="size-16 rounded-full object-cover ring-1 ring-primary-foreground/25"
+            />
+            <p className="mt-4 font-display text-7xl leading-none">נייחא</p>
             <p className="mt-4 text-xs text-primary-foreground/70">צימרים · כפר ורדים</p>
           </div>
           <nav
