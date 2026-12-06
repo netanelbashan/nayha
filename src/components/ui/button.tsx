@@ -22,6 +22,8 @@ const buttonVariants = cva(
           "rounded-sm border border-forest/40 bg-transparent text-forest hover:border-forest hover:bg-secondary",
         media:
           "rounded-sm border border-media-foreground/60 bg-transparent text-media-foreground hover:bg-media-foreground hover:text-primary",
+        contact:
+          "rounded-sm border border-gold/70 bg-transparent text-forest-foreground hover:border-gold hover:bg-gold hover:text-forest",
         editorial:
           "rounded-none border-b border-current bg-transparent px-0 text-foreground hover:text-accent",
       },

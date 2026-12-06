@@ -101,7 +101,7 @@ function OutdoorScene({
         className={`md:col-span-7 ${flip ? "md:order-2 md:col-start-6 md:row-start-1" : "md:order-1"}`}
       >
         <div
-          className="outdoor-scene group relative isolate mx-auto aspect-[9/16] w-full max-w-[500px]"
+          className="outdoor-scene group relative isolate mx-auto aspect-[9/16] w-full max-w-[300px] sm:max-w-[360px] md:max-w-[400px]"
           data-playing={playing}
           data-ready={ready}
         >
@@ -295,15 +295,15 @@ function OutdoorScene({
 export function OutdoorVideos() {
   const [active, setActive] = useState<string | null>(null);
   return (
-    <section id="pool" aria-label="החצר והבריכה" className="outdoor-section py-14 md:py-20">
+    <section id="pool" aria-label="החצר והבריכה" className="outdoor-section py-10 md:py-12">
       <div className="container-page">
-        <Reveal className="mb-10 max-w-2xl md:mb-14">
+        <Reveal className="mb-8 max-w-2xl md:mb-10">
           <p className="eyebrow mb-4">חצר ובריכה</p>
           <h2 className="font-display text-4xl font-normal leading-[1.1] md:text-6xl">
             מרחב פתוח, שקט ופרטי
           </h2>
         </Reveal>
-        <div className="space-y-10 md:space-y-12">
+        <div className="space-y-8 md:space-y-10">
           {outdoorVideos.map((item, index) => (
             <OutdoorScene
               key={item.title}

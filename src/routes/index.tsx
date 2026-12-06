@@ -16,6 +16,7 @@ import {
   Droplets,
   Flame,
   Leaf,
+  MapPin,
   Mountain,
   PanelTop,
   Trees,
@@ -392,9 +393,9 @@ function Hero() {
 
 function Suites({ onOpen }: { onOpen: (suite: Suite, trigger: HTMLButtonElement) => void }) {
   return (
-    <section id="suites" className="pt-10 pb-16 md:pt-14 md:pb-28">
+    <section id="suites" className="pt-10 pb-10 md:pt-12 md:pb-16">
       <div className="container-page">
-        <ScrollReveal className="suite-intro mb-10 flex flex-col justify-between gap-5 md:mb-14 md:flex-row md:items-end">
+        <ScrollReveal className="suite-intro mb-8 flex flex-col justify-between gap-5 md:mb-10 md:flex-row md:items-end">
           <div>
             <p className="eyebrow">01 / הצימרים</p>
             <h2 className="mt-4 max-w-lg font-display text-4xl leading-[1.15] md:text-6xl">
@@ -407,7 +408,7 @@ function Suites({ onOpen }: { onOpen: (suite: Suite, trigger: HTMLButtonElement)
             לחצו על כל צימר כדי לצפות בסרטון ובגלריית התמונות.
           </p>
         </ScrollReveal>
-        <div className="grid grid-cols-1 gap-x-10 gap-y-14 pb-0 md:grid-cols-2 md:gap-x-14 md:gap-y-16 md:pb-10 lg:gap-x-20">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-2 md:gap-x-14 md:gap-y-12 lg:gap-x-20">
           {suites.map((suite, i) => (
             <ScrollReveal key={suite.name}>
               <Button
@@ -431,7 +432,7 @@ function Suites({ onOpen }: { onOpen: (suite: Suite, trigger: HTMLButtonElement)
                     <ArrowUpLeft className="!size-5" aria-hidden="true" />
                   </span>
                 </div>
-                <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-b border-border/80 pb-4">
+                <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
                   <h3 className="font-display text-4xl">{suite.name}</h3>
                   <span className="text-sm text-muted-foreground">
                     0{i + 1} / {suite.tag}
@@ -557,20 +558,17 @@ function SuiteModal({
 
 function Area() {
   return (
-    <section
-      id="area"
-      className="area-section border-t border-border/70 bg-background py-16 md:py-28"
-    >
+    <section id="area" className="area-section py-12 md:py-16">
       <div className="container-page">
-        <ScrollReveal className="mb-12">
+        <ScrollReveal className="mb-10">
           <p className="eyebrow">03 / הסביבה</p>
-          <h2 className="mt-4 max-w-xl font-display text-4xl leading-tight md:text-5xl">
+          <h2 className="mt-4 max-w-xl font-display text-4xl leading-tight md:text-6xl">
             הגליל המערבי,
             <br />
             מרחק קצר מהדלת.
           </h2>
         </ScrollReveal>
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+        <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
           <figure className="area-figure relative self-start lg:sticky lg:top-32">
             <img
               src={galileeImg}
@@ -580,26 +578,32 @@ function Area() {
               height={1000}
               className="area-image aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
             />
-            <figcaption className="mt-3 flex justify-between text-xs text-muted-foreground">
+            <figcaption className="mt-4 flex justify-between gap-4 text-sm text-muted-foreground">
               <span>נוף של גליל</span>
               <span>כפר ורדים והסביבה</span>
             </figcaption>
           </figure>
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-1">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-1">
             {[
               { title: "באזור", places: areaGalilee },
               { title: "בכפר ורדים", places: areaVradim },
             ].map((group) => (
               <div key={group.title}>
-                <h3 className="mb-4 font-display text-3xl text-forest">{group.title}</h3>
+                <h3 className="mb-2 font-display text-4xl text-forest">{group.title}</h3>
                 <div>
                   {group.places.map((place) => (
-                    <div key={place.t} className="border-b border-border py-4">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h4 className="font-display text-2xl">{place.t}</h4>
-                        <span className="text-sm text-accent">{place.d2}</span>
+                    <div key={place.t} className="flex gap-4 py-5">
+                      <MapPin
+                        aria-hidden="true"
+                        className="area-place-icon mt-1.5 size-5 shrink-0"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                          <h4 className="font-display text-2xl md:text-3xl">{place.t}</h4>
+                          <span className="text-sm text-accent md:text-base">{place.d2}</span>
+                        </div>
+                        <p className="mt-2 text-lg leading-8 text-muted-foreground">{place.d}</p>
                       </div>
-                      <p className="mt-2 text-base leading-7 text-muted-foreground">{place.d}</p>
                     </div>
                   ))}
                 </div>
@@ -616,29 +620,29 @@ function Contact() {
   return (
     <section
       id="contact"
-      className="contact-section relative isolate overflow-hidden py-16 md:py-28"
+      className="contact-section relative isolate overflow-hidden pt-16 pb-14 md:pt-20 md:pb-16"
     >
-      <ScrollReveal className="container-page grid gap-12 md:grid-cols-2 md:gap-20">
+      <ScrollReveal className="container-page grid gap-10 md:grid-cols-2 md:gap-16">
         <div>
           <p className="eyebrow text-stone-warm">04 / יצירת קשר</p>
-          <h2 className="mt-4 max-w-lg font-display text-5xl leading-[1.15] text-forest-foreground md:text-7xl">
+          <h2 className="mt-4 max-w-lg font-display text-5xl leading-[1.15] text-forest-foreground md:text-6xl">
             רוצים להזמין שהות?
             <span className="contact-title-accent mt-3 block text-3xl md:text-4xl">
               אולי הגיע זמן לנוח.
             </span>
           </h2>
-          <p className="mt-5 max-w-md text-base leading-8 text-forest-foreground/75">
+          <p className="mt-5 max-w-md text-lg leading-8 text-forest-foreground/80">
             השאירו פרטים ונחזור אליכם בהקדם עם זמינות והצעת מחיר. אפשר גם בטלפון או בוואטסאפ — אנחנו
             עונים בעצמנו.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild variant="media" className="h-12 px-5 font-normal">
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Button asChild variant="contact" className="h-13 px-5 text-base font-normal">
               <a href="tel:0535337409">
                 <Phone />
                 <span dir="ltr">053-533-7409</span>
               </a>
             </Button>
-            <Button asChild variant="media" className="h-12 px-5 font-normal">
+            <Button asChild variant="hospitality" className="h-13 px-5 text-base font-normal">
               <a href="https://wa.me/972535337409" target="_blank" rel="noopener noreferrer">
                 <MessageCircle />
                 וואטסאפ
@@ -646,7 +650,7 @@ function Contact() {
               </a>
             </Button>
           </div>
-          <dl className="contact-details mt-8 space-y-4 text-base">
+          <dl className="contact-details mt-7 space-y-4 text-base">
             <Info label="מארחים" value="שחר ומעיין" />
             <Info label="טלפון" value="053-533-7409" />
             <Info label="וואטסאפ" value="053-533-7409" />
@@ -654,7 +658,7 @@ function Contact() {
           </dl>
         </div>
         <form
-          className="contact-form space-y-7 self-center border-t border-forest-foreground/20 pt-8 md:pt-10"
+          className="contact-form self-center space-y-6"
           onSubmit={(event) => {
             event.preventDefault();
             const data = new FormData(event.currentTarget);
@@ -667,12 +671,16 @@ function Contact() {
             );
           }}
         >
-          <div className="grid gap-7 sm:grid-cols-2">
+          <div className="grid gap-6 sm:grid-cols-2">
             <Field label="שם מלא" name="name" required />
             <Field label="טלפון" name="phone" type="tel" required />
           </div>
           <Field label="הערות ובקשות מיוחדות" name="notes" textarea />
-          <Button type="submit" variant="media" className="h-12 w-full px-7 font-normal sm:w-auto">
+          <Button
+            type="submit"
+            variant="hospitality"
+            className="h-14 w-full px-7 text-base font-normal sm:w-auto"
+          >
             <MessageCircle aria-hidden="true" />
             שליחת בקשה בוואטסאפ
             <ArrowUpLeft aria-hidden="true" />
@@ -706,10 +714,10 @@ function Field({
   textarea?: boolean;
 }) {
   const cls =
-    "mt-2 min-h-12 w-full rounded-none border-b border-input bg-transparent py-3 text-base text-foreground outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary";
+    "mt-2 min-h-14 w-full rounded-none border-b border-input bg-transparent py-3 text-lg text-foreground outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary";
   return (
     <label className="block">
-      <span className="text-sm text-muted-foreground">{label}</span>
+      <span className="text-base text-muted-foreground">{label}</span>
       {textarea ? (
         <textarea name={name} rows={4} className={`${cls} resize-y`} />
       ) : (
@@ -727,39 +735,36 @@ function Field({
 
 function Footer() {
   return (
-    <footer className="border-t border-border bg-background pt-16 pb-28 text-foreground md:pt-20 md:pb-8">
+    <footer className="footer-section pt-10 pb-28 md:pt-12 md:pb-8">
       <div className="container-page">
-        <div className="grid gap-10 pb-12 md:grid-cols-[1.2fr_1fr_1fr]">
+        <div className="grid items-start gap-8 pb-10 md:grid-cols-[1.2fr_1fr_1fr] md:gap-12">
           <div>
             <img
               src={logoBadge.url}
               alt="סמל נייחא"
-              className="size-16 rounded-full object-cover ring-1 ring-foreground/25"
+              className="size-24 rounded-full object-cover ring-1 ring-gold/50 md:size-28"
             />
-            <p className="mt-4 font-display text-7xl leading-none">נייחא</p>
-            <p className="mt-4 text-xs text-foreground/70">צימרים · כפר ורדים</p>
+            <p className="mt-5 font-display text-6xl leading-none md:text-7xl">נייחא</p>
+            <p className="mt-3 text-sm text-forest-foreground/70">צימרים · כפר ורדים</p>
           </div>
-          <nav
-            aria-label="ניווט תחתון"
-            className="grid grid-cols-2 gap-x-7 gap-y-4 self-center text-sm"
-          >
+          <nav aria-label="ניווט תחתון" className="grid grid-cols-2 gap-x-7 gap-y-4 pt-2 text-base">
             {nav.map((item) => (
               <a key={item.href} href={item.href} className="hover:underline underline-offset-4">
                 {item.label}
               </a>
             ))}
           </nav>
-          <div className="self-center text-sm leading-8">
+          <div className="pt-2 text-base leading-8">
             <p>שחר ומעיין</p>
             <a href="tel:0535337409" dir="ltr" className="inline-block hover:underline">
               053-533-7409
             </a>
-            <p className="text-foreground/70">כפר ורדים, גליל מערבי</p>
+            <p className="text-forest-foreground/70">כפר ורדים, גליל מערבי</p>
           </div>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-5 border-t border-foreground/20 pt-6 text-xs text-foreground/60">
+        <div className="flex flex-wrap items-center justify-between gap-5 pt-2 text-xs text-forest-foreground/60">
           <p>© {new Date().getFullYear()} נייחא. כל הזכויות שמורות.</p>
-          <a href="#" className="flex items-center gap-3 hover:text-foreground">
+          <a href="#" className="flex items-center gap-3 hover:text-forest-foreground">
             בחזרה למעלה
             <ArrowDown className="size-3 rotate-180" />
           </a>
