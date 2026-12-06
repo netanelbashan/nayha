@@ -1,5 +1,5 @@
-# Portrait outdoor videos
+# Logo-inspired boutique refinement
 
-- [x] Keep both media positions with matching 9:16 frames, uncropped previews, feathered edges, and centered play buttons.
-- [x] Restore previews after playback ends with a smooth fade and reset for replay.
-- [x] Verify mobile and desktop dimensions, contained controls, playback, pause, sound, seeking, ending and replay; save changes.
+- [x] Apply the requested palette and language-specific typography through shared styling.
+- [x] Refine photography, navigation, room layouts, outdoor sections, and contact styling without new animations.
+- [x] Verify mobile and desktop layouts, galleries, inline video playback, and WhatsApp inquiries; save changes.

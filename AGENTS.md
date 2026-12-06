@@ -15,3 +15,5 @@
 - Use the shared Radix dialog for accommodation galleries and mobile navigation so keyboard focus, Escape dismissal, and scroll locking stay consistent.
 - Share viewport reveal behavior through the browser-safe ScrollReveal component, respecting reduced-motion preferences to keep section transitions consistent.
 - Build contact inquiry WhatsApp links with the browser-safe inquiry helper; hand off to WhatsApp for user-confirmed sending rather than claiming automatic delivery.
+
+- Express the hospitality palette through shared semantic CSS tokens and apply heading fonts by content language; this keeps all sections and controls visually consistent.

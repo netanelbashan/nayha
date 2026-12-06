@@ -17,9 +17,9 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         hospitality:
-          "rounded-sm border border-primary bg-primary text-primary-foreground hover:bg-primary/90",
+          "rounded-sm border border-primary bg-primary text-primary-foreground hover:bg-forest hover:border-forest",
         whatsapp:
-          "rounded-sm border border-primary/30 bg-transparent text-primary hover:border-primary hover:bg-secondary",
+          "rounded-sm border border-forest/40 bg-transparent text-forest hover:border-forest hover:bg-secondary",
         media:
           "rounded-sm border border-media-foreground/60 bg-transparent text-media-foreground hover:bg-media-foreground hover:text-primary",
         editorial:
