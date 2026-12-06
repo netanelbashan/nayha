@@ -50,13 +50,13 @@
 :root {
   --radius: 0.5rem;
 
-  --background: oklch(0.97652 0.0098 87.4704);
+  --background: #faf7f0;
   --foreground: oklch(0.330645 0.014705 196.4619);
   --card: var(--background);
   --card-foreground: var(--foreground);
   --primary: oklch(0.578453 0.082208 79.0685);
   --primary-foreground: var(--background);
-  --sky: oklch(0.887595 0.030878 222.9163);
+  --sky: #c5dfe9;
   --secondary: var(--sky);
   --secondary-foreground: var(--foreground);
   --muted: var(--secondary);
@@ -90,7 +90,15 @@
 }
 
 .outdoor-feather {
-  border-radius: 48% 48% 1.5rem 1.5rem / 22% 22% 1.5rem 1.5rem;
+  border-radius: inherit;
+  mask-image:
+    linear-gradient(to right, transparent, #000 1.5%, #000 98.5%, transparent),
+    linear-gradient(to bottom, transparent, #000 1.25%, #000 98.75%, transparent);
+  mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 1.5%, #000 98.5%, transparent),
+    linear-gradient(to bottom, transparent, #000 1.25%, #000 98.75%, transparent);
+  -webkit-mask-composite: source-in;
 }
 .outdoor-poster {
   border-radius: inherit;
@@ -106,15 +114,16 @@
   transition: opacity 650ms ease;
 }
 .outdoor-scene {
-  border: 1px solid color-mix(in oklab, var(--gold) 55%, transparent);
+  overflow: hidden;
   border-radius: 48% 48% 1.5rem 1.5rem / 22% 22% 1.5rem 1.5rem;
-  background: var(--secondary);
+  background: transparent;
 }
 .outdoor-video {
   border-radius: inherit;
 }
 .outdoor-play {
-  background: color-mix(in oklab, var(--media-backdrop) 65%, transparent);
+  border: 1px solid color-mix(in oklab, var(--background) 30%, transparent);
+  background: color-mix(in oklab, var(--forest) 68%, transparent);
   animation: outdoor-play-arrive 700ms ease both;
   transition:
     transform 700ms ease,
@@ -143,8 +152,8 @@
 .outdoor-preview:hover .outdoor-play,
 .outdoor-preview:focus-visible .outdoor-play {
   transform: scale(1.08);
-  background: var(--media-foreground);
-  color: var(--primary);
+  background: color-mix(in oklab, var(--forest) 88%, transparent);
+  color: var(--background);
 }
 .outdoor-controls {
   animation: arrive 450ms ease both;
@@ -179,6 +188,16 @@
 
 .hero-shade {
   background: var(--gradient-hero);
+}
+
+.outdoor-section {
+  background: linear-gradient(
+    to bottom,
+    var(--background) 0%,
+    var(--sky) 22%,
+    var(--sky) 78%,
+    var(--background) 100%
+  );
 }
 
 .site-header {

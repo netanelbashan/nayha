@@ -96,12 +96,12 @@ function OutdoorScene({
   };
 
   return (
-    <div className="grid items-center gap-7 md:grid-cols-12 md:gap-12">
+    <div className="grid items-center gap-7 md:grid-cols-12 md:gap-10">
       <Reveal
         className={`md:col-span-7 ${flip ? "md:order-2 md:col-start-6 md:row-start-1" : "md:order-1"}`}
       >
         <div
-          className="outdoor-scene group relative isolate mx-auto aspect-[9/16] w-full max-w-[440px]"
+          className="outdoor-scene group relative isolate mx-auto aspect-[9/16] w-full max-w-[500px]"
           data-playing={playing}
           data-ready={ready}
         >
@@ -173,14 +173,14 @@ function OutdoorScene({
               className="outdoor-preview absolute inset-0 z-10 size-full rounded-none p-0 text-media-foreground hover:bg-transparent hover:text-media-foreground focus-visible:ring-inset"
             >
               <span className="flex flex-col items-center gap-4">
-                <span className="outdoor-play flex size-14 items-center justify-center rounded-full md:size-16">
+                <span className="outdoor-play flex size-16 items-center justify-center rounded-full md:size-[4.5rem]">
                   {waiting ? (
                     <LoaderCircle
                       aria-hidden="true"
                       className="!size-5 animate-spin motion-reduce:animate-none"
                     />
                   ) : (
-                    <Play aria-hidden="true" className="!size-5 fill-current" />
+                    <Play aria-hidden="true" className="!size-6 fill-current" />
                   )}
                 </span>
                 <span className="text-sm font-normal text-media-foreground">לצפייה</span>
@@ -190,7 +190,7 @@ function OutdoorScene({
 
           {ready && !failed && (
             <div
-              className="outdoor-controls absolute inset-x-[8%] bottom-[6%] z-20 flex min-w-0 items-center gap-1 bg-media-backdrop/85 px-2 py-2 text-media-foreground"
+              className="outdoor-controls absolute inset-x-[8%] bottom-[6%] z-20 flex min-w-0 items-center gap-1 rounded-full bg-media-backdrop/75 px-2 py-1.5 text-media-foreground backdrop-blur-sm"
               dir="ltr"
               role="group"
               aria-label={`בקרות סרטון ${item.title}`}
@@ -295,7 +295,7 @@ function OutdoorScene({
 export function OutdoorVideos() {
   const [active, setActive] = useState<string | null>(null);
   return (
-    <section id="pool" aria-label="החצר והבריכה" className="bg-secondary py-16 md:py-24">
+    <section id="pool" aria-label="החצר והבריכה" className="outdoor-section py-14 md:py-20">
       <div className="container-page">
         <Reveal className="mb-10 max-w-2xl md:mb-14">
           <p className="eyebrow mb-4">חצר ובריכה</p>
@@ -303,7 +303,7 @@ export function OutdoorVideos() {
             מרחב פתוח, שקט ופרטי
           </h2>
         </Reveal>
-        <div className="space-y-12 md:space-y-16">
+        <div className="space-y-10 md:space-y-12">
           {outdoorVideos.map((item, index) => (
             <OutdoorScene
               key={item.title}
