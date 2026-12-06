@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { LoaderCircle, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal as Reveal } from "@/components/scroll-reveal";
+import { type Language } from "@/lib/translations";
 import courtyardVideo from "@/assets/pool-1.mp4.asset.json";
 import poolVideo from "@/assets/pool-2.mp4.asset.json";
 import porchThumb from "@/assets/porch-thumb.jpg.asset.json";
@@ -30,6 +31,64 @@ const outdoorVideos = [
 
 type Item = (typeof outdoorVideos)[number];
 
+const outdoorTranslations = {
+  he: {
+    cards: outdoorVideos,
+    eyebrow: "חצר ובריכה",
+    heading: "מרחב פתוח, שקט ופרטי",
+    sectionLabel: "החצר והבריכה",
+    watch: "לצפייה",
+    showVideo: "הצגת הסרטון",
+    controls: "בקרות סרטון",
+    play: "הפעלת",
+    pause: "השהיית",
+    mute: "השתקת",
+    unmute: "הפעלת קול",
+    muteTitle: "השתקה",
+    playTitle: "הפעלה",
+    pauseTitle: "השהיה",
+    position: "מיקום בסרטון",
+    error: "לא ניתן להפעיל את הסרטון כרגע.",
+    retry: "ניסיון נוסף",
+    loading: "טוען סרטון",
+  },
+  en: {
+    cards: [
+      {
+        ...outdoorVideos[0],
+        title: "Garden",
+        subtitle: "A quiet corner among the greenery",
+        text: "Soft lawns, flowers, and mature trees — settle in with your morning coffee and the sounds of the Galilee.",
+        alt: "Shaded stone terrace with comfortable chairs, plants, and lanterns in Nayha’s garden",
+      },
+      {
+        ...outdoorVideos[1],
+        title: "Pool",
+        subtitle: "A moment to yourself, in the water",
+        text: "A tranquil pool, all to yourself. Swim at your own pace, unwind, and let the day unfold.",
+        alt: "Private pool framed by olive trees and stone at Nayha",
+      },
+    ],
+    eyebrow: "GARDEN & POOL",
+    heading: "Room to breathe, in complete privacy",
+    sectionLabel: "The garden and pool",
+    watch: "Watch",
+    showVideo: "Watch the film",
+    controls: "video controls",
+    play: "Play",
+    pause: "Pause",
+    mute: "Mute",
+    unmute: "Turn sound on",
+    muteTitle: "Mute",
+    playTitle: "Play",
+    pauseTitle: "Pause",
+    position: "Video position",
+    error: "This video can’t be played right now.",
+    retry: "Try again",
+    loading: "Loading video",
+  },
+} as const;
+
 function formatTime(seconds: number) {
   const value = Number.isFinite(seconds) ? Math.floor(seconds) : 0;
   return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, "0")}`;
@@ -40,12 +99,15 @@ function OutdoorScene({
   index,
   active,
   onActivate,
+  language,
 }: {
   item: Item;
   index: number;
   active: boolean;
   onActivate: () => void;
+  language: Language;
 }) {
+  const c = outdoorTranslations[language];
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const replayTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [started, setStarted] = useState(false);
@@ -127,7 +189,7 @@ function OutdoorScene({
                   preload="none"
                   disablePictureInPicture
                   controlsList="nodownload nofullscreen noremoteplayback"
-                  aria-label={`סרטון ${item.title}`}
+                  aria-label={`${language === "he" ? "סרטון" : "Video"} ${item.title}`}
                   className="outdoor-video size-full object-contain"
                   onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
                   onLoadedData={() => setReady(true)}
@@ -167,7 +229,7 @@ function OutdoorScene({
             <Button
               variant="ghost"
               onClick={play}
-              aria-label={`צפייה בסרטון ${item.title}`}
+              aria-label={`${language === "he" ? "צפייה בסרטון" : "Watch video"} ${item.title}`}
               aria-controls={started ? id : undefined}
               disabled={waiting}
               className="outdoor-preview absolute inset-0 z-10 size-full rounded-none p-0 text-media-foreground hover:bg-transparent hover:text-media-foreground focus-visible:ring-inset"
@@ -183,7 +245,7 @@ function OutdoorScene({
                     <Play aria-hidden="true" className="!size-6 fill-current" />
                   )}
                 </span>
-                <span className="text-sm font-normal text-media-foreground">לצפייה</span>
+                <span className="text-sm font-normal text-media-foreground">{c.watch}</span>
               </span>
             </Button>
           )}
@@ -193,13 +255,13 @@ function OutdoorScene({
               className="outdoor-controls absolute inset-x-[8%] bottom-[6%] z-20 flex min-w-0 items-center gap-1 rounded-full bg-media-backdrop/75 px-2 py-1.5 text-media-foreground backdrop-blur-sm"
               dir="ltr"
               role="group"
-              aria-label={`בקרות סרטון ${item.title}`}
+              aria-label={`${c.controls} ${item.title}`}
             >
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label={`${playing ? "השהיית" : "הפעלת"} סרטון ${item.title}`}
-                title={playing ? "השהיה" : "הפעלה"}
+                aria-label={`${playing ? c.pause : c.play} ${language === "he" ? "סרטון" : "video"} ${item.title}`}
+                title={playing ? c.pauseTitle : c.playTitle}
                 onClick={() => {
                   if (playing) videoRef.current?.pause();
                   else play();
@@ -217,7 +279,7 @@ function OutdoorScene({
               <span className="min-w-8 text-xs tabular-nums">{formatTime(time)}</span>
               <input
                 type="range"
-                aria-label={`מיקום בסרטון ${item.title}`}
+                aria-label={`${c.position} ${item.title}`}
                 min={0}
                 max={duration || 1}
                 step={0.1}
@@ -234,8 +296,8 @@ function OutdoorScene({
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label={`${muted ? "הפעלת" : "השתקת"} קול ${item.title}`}
-                title={muted ? "הפעלת קול" : "השתקה"}
+                aria-label={`${muted ? c.unmute : c.mute} ${language === "he" ? "קול" : "sound"} ${item.title}`}
+                title={muted ? c.unmute : c.muteTitle}
                 onClick={() => {
                   const video = videoRef.current;
                   if (video) {
@@ -255,15 +317,15 @@ function OutdoorScene({
               role="alert"
               className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-secondary/90 p-6 text-center"
             >
-              <p className="text-sm text-muted-foreground">לא ניתן להפעיל את הסרטון כרגע.</p>
+              <p className="text-sm text-muted-foreground">{c.error}</p>
               <Button variant="whatsapp" onClick={play}>
                 <RotateCcw />
-                ניסיון נוסף
+                {c.retry}
               </Button>
             </div>
           )}
           <span role="status" className="sr-only">
-            {waiting ? "טוען סרטון" : ""}
+            {waiting ? c.loading : ""}
           </span>
         </div>
       </Reveal>
@@ -284,7 +346,8 @@ function OutdoorScene({
             aria-controls={started ? id : undefined}
             className="mt-7 h-11 gap-3 border-foreground/30 text-sm font-normal hover:border-accent"
           >
-            הצגת הסרטון<span aria-hidden="true">←</span>
+            {c.showVideo}
+            <span aria-hidden="true">{language === "he" ? "←" : "→"}</span>
           </Button>
         </div>
       </Reveal>
@@ -292,23 +355,25 @@ function OutdoorScene({
   );
 }
 
-export function OutdoorVideos() {
+export function OutdoorVideos({ language }: { language: Language }) {
+  const c = outdoorTranslations[language];
   const [active, setActive] = useState<string | null>(null);
   return (
-    <section id="pool" aria-label="החצר והבריכה" className="outdoor-section py-10 md:py-12">
+    <section id="pool" aria-label={c.sectionLabel} className="outdoor-section py-10 md:py-12">
       <div className="container-page">
         <Reveal className="mb-8 max-w-2xl md:mb-10">
-          <p className="eyebrow mb-4">חצר ובריכה</p>
+          <p className="eyebrow mb-4">{c.eyebrow}</p>
           <h2 className="font-display text-4xl font-normal leading-[1.1] md:text-6xl">
-            מרחב פתוח, שקט ופרטי
+            {c.heading}
           </h2>
         </Reveal>
         <div className="space-y-8 md:space-y-10">
-          {outdoorVideos.map((item, index) => (
+          {c.cards.map((item, index) => (
             <OutdoorScene
               key={item.title}
               item={item}
               index={index}
+              language={language}
               active={active === item.title}
               onActivate={() => setActive(item.title)}
             />
