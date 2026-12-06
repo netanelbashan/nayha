@@ -96,12 +96,12 @@ function OutdoorScene({
   };
 
   return (
-    <div className="grid items-center gap-7 md:grid-cols-12 md:gap-10">
+    <div className="grid items-center gap-7 md:grid-cols-12 md:gap-12">
       <Reveal
-        className={`md:col-span-8 ${flip ? "md:order-2 md:col-start-5 md:row-start-1" : "md:order-1"}`}
+        className={`md:col-span-7 ${flip ? "md:order-2 md:col-start-6 md:row-start-1" : "md:order-1"}`}
       >
         <div
-          className="outdoor-scene group relative isolate mx-auto aspect-[9/16] w-full max-w-[380px]"
+          className="outdoor-scene group relative isolate mx-auto aspect-[9/16] w-full max-w-[440px]"
           data-playing={playing}
           data-ready={ready}
         >
@@ -214,7 +214,7 @@ function OutdoorScene({
                   <Play />
                 )}
               </Button>
-              <span className="min-w-8 text-[11px] tabular-nums">{formatTime(time)}</span>
+              <span className="min-w-8 text-xs tabular-nums">{formatTime(time)}</span>
               <input
                 type="range"
                 aria-label={`מיקום בסרטון ${item.title}`}
@@ -269,14 +269,14 @@ function OutdoorScene({
       </Reveal>
 
       <Reveal
-        className={`md:col-span-4 ${flip ? "md:order-1 md:col-start-1 md:row-start-1" : "md:order-2"}`}
+        className={`md:col-span-5 ${flip ? "md:order-1 md:col-start-1 md:row-start-1" : "md:order-2"}`}
       >
         <div className="px-2 md:px-0">
-          <p className="mb-4 text-sm text-muted-foreground">{item.subtitle}</p>
+          <p className="mb-4 text-base text-muted-foreground">{item.subtitle}</p>
           <h3 className="font-display text-5xl font-normal leading-none md:text-7xl">
             {item.title}
           </h3>
-          <p className="mt-6 max-w-sm text-base leading-8 text-muted-foreground">{item.text}</p>
+          <p className="mt-6 max-w-md text-lg leading-8 text-muted-foreground">{item.text}</p>
           <Button
             type="button"
             variant="editorial"
@@ -295,15 +295,15 @@ function OutdoorScene({
 export function OutdoorVideos() {
   const [active, setActive] = useState<string | null>(null);
   return (
-    <section id="pool" aria-label="החצר והבריכה" className="bg-secondary py-16 md:py-28">
+    <section id="pool" aria-label="החצר והבריכה" className="bg-secondary py-16 md:py-24">
       <div className="container-page">
-        <Reveal className="mb-12 max-w-xl md:mb-20">
+        <Reveal className="mb-10 max-w-2xl md:mb-14">
           <p className="eyebrow mb-4">חצר ובריכה</p>
           <h2 className="font-display text-4xl font-normal leading-[1.1] md:text-6xl">
             מרחב פתוח, שקט ופרטי
           </h2>
         </Reveal>
-        <div className="space-y-16 md:space-y-32">
+        <div className="space-y-12 md:space-y-16">
           {outdoorVideos.map((item, index) => (
             <OutdoorScene
               key={item.title}

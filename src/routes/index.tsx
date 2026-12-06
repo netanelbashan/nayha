@@ -9,6 +9,18 @@ import {
   ArrowLeft,
   MessageCircle,
   Sparkles,
+  Bath,
+  BedDouble,
+  Coffee,
+  CookingPot,
+  Droplets,
+  Flame,
+  Leaf,
+  Mountain,
+  PanelTop,
+  Trees,
+  Users,
+  Waves,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -92,6 +104,40 @@ const suites: Suite[] = [
     gallery: [room2, room1],
   },
 ];
+
+function AmenityIcon({ feature }: { feature: string }) {
+  const Icon = feature.includes("ג׳קוזי")
+    ? Bath
+    : feature.includes("נוף")
+      ? Mountain
+      : feature.includes("מצעי")
+        ? BedDouble
+        : feature.includes("אספרסו")
+          ? Coffee
+          : feature.includes("גינה")
+            ? Leaf
+            : feature.includes("אח")
+              ? Flame
+              : feature.includes("מקלחת")
+                ? Droplets
+                : feature.includes("משפחות")
+                  ? Users
+                  : feature.includes("מטבחון")
+                    ? CookingPot
+                    : feature.includes("בריכה")
+                      ? Waves
+                      : feature.includes("חלונות")
+                        ? PanelTop
+                        : feature.includes("פשתן")
+                          ? BedDouble
+                          : feature.includes("פתוח")
+                            ? Mountain
+                            : feature.includes("ישיבה")
+                              ? Trees
+                              : Sparkles;
+
+  return <Icon aria-hidden="true" className="size-4 shrink-0 text-accent" />;
+}
 
 const areaGalilee = [
   { t: "ים נהריה", d: "חוף ים שקט במרחק נסיעה קצרה.", d2: "25 דקות נסיעה" },
@@ -187,7 +233,7 @@ function Header() {
             </span>
           </span>
         </a>
-        <nav aria-label="תפריט ראשי" className="hidden items-center gap-7 text-sm lg:flex">
+        <nav aria-label="תפריט ראשי" className="hidden items-center gap-7 text-base lg:flex">
           {nav.map((n) => (
             <a
               key={n.href}
@@ -199,7 +245,7 @@ function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-1 sm:gap-2 md:gap-3">
-          <Button asChild variant="whatsapp" className="hidden h-11 px-4 xl:inline-flex">
+          <Button asChild variant="whatsapp" className="hidden h-11 px-4 lg:inline-flex">
             <a href="https://wa.me/972535337409" target="_blank" rel="noopener noreferrer">
               <MessageCircle aria-hidden="true" />
               וואטסאפ
@@ -208,7 +254,7 @@ function Header() {
           <Button
             asChild
             variant="hospitality"
-            className="h-10 gap-1 px-2 text-xs sm:h-11 sm:gap-2 sm:px-5 sm:text-sm"
+            className="h-11 gap-1 px-3 text-sm sm:gap-2 sm:px-5"
           >
             <a href="#contact">
               לתיאום חופשה
@@ -275,7 +321,7 @@ function Header() {
 
 function Hero() {
   return (
-    <section className="hero-section relative isolate flex min-h-[min(640px,calc(100svh-10rem))] items-center overflow-hidden md:min-h-[min(680px,calc(100svh-10rem))]">
+    <section className="hero-section relative isolate flex min-h-[min(720px,calc(100svh-7rem))] items-center overflow-hidden md:min-h-[min(820px,calc(100svh-6rem))]">
       <img
         src={heroImage}
         alt="מרפסת אבן מול נוף גלילי באור שקיעה"
@@ -285,38 +331,42 @@ function Hero() {
         className="hero-photograph"
       />
       <div className="hero-shade absolute inset-0" aria-hidden="true" />
-      <div className="container-page relative z-10 w-full py-12 md:py-16">
-        <div className="hero-copy max-w-xl text-media-foreground">
-          <p className="mb-6 flex items-center gap-2 text-xs text-media-foreground">
+      <div className="container-page relative z-10 w-full py-14 md:py-20">
+        <div className="hero-copy max-w-2xl text-media-foreground">
+          <p className="mb-7 flex items-center gap-2 text-sm text-media-foreground">
             <Sparkles aria-hidden="true" className="size-3.5 text-gold" />
             כפר ורדים <span className="text-gold">/</span> גליל מערבי
           </p>
-          <h1 className="font-display text-7xl font-normal leading-none md:text-8xl lg:text-9xl">
-            נייחא
-          </h1>
-          <p className="mt-6 font-display text-3xl leading-tight md:text-4xl">
+          <h1 className="font-display text-8xl font-normal leading-none md:text-9xl">נייחא</h1>
+          <p className="mt-7 font-display text-4xl leading-tight md:text-5xl">
             שקט של אבן,
             <br />
             <span className="text-media-foreground">אור של גליל.</span>
           </p>
-          <p className="mt-5 max-w-md text-base leading-8 text-media-foreground/90">
+          <p className="mt-6 max-w-lg text-lg leading-9 text-media-foreground/90">
             ארבעה צימרי בוטיק על קצה הכפר, עם בריכה פרטית, ג׳קוזי בכל סוויטה ונוף שנמשך עד הים.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Button asChild variant="hospitality" className="h-12 px-6">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Button asChild variant="hospitality" className="h-14 px-7 text-base">
               <a href="#contact">
                 לתיאום חופשה
                 <ArrowUpLeft aria-hidden="true" />
               </a>
             </Button>
-            <Button asChild variant="media" className="h-12 px-4">
+            <Button asChild variant="media" className="h-14 px-5 text-base">
+              <a href="https://wa.me/972535337409" target="_blank" rel="noopener noreferrer">
+                <MessageCircle aria-hidden="true" />
+                וואטסאפ
+              </a>
+            </Button>
+            <Button asChild variant="media" className="h-14 px-5 text-base">
               <a href="#suites">
                 לגלות את הצימרים
                 <ArrowDown className="size-4" aria-hidden="true" />
               </a>
             </Button>
           </div>
-          <div className="mt-8 flex items-center gap-4 text-xs text-media-foreground/90">
+          <div className="mt-9 flex items-center gap-4 text-sm text-media-foreground/90">
             <span className="hero-rule" aria-hidden="true" />
             מקום להאט, לנשום, ולהיות יחד
           </div>
@@ -344,7 +394,7 @@ function Suites({ onOpen }: { onOpen: (suite: Suite, trigger: HTMLButtonElement)
   return (
     <section id="suites" className="pt-10 pb-16 md:pt-14 md:pb-28">
       <div className="container-page">
-        <ScrollReveal className="suite-intro mb-10 flex flex-col justify-between gap-5 md:mb-16 md:flex-row md:items-end">
+        <ScrollReveal className="suite-intro mb-10 flex flex-col justify-between gap-5 md:mb-14 md:flex-row md:items-end">
           <div>
             <p className="eyebrow">01 / הצימרים</p>
             <h2 className="mt-4 max-w-lg font-display text-4xl leading-[1.15] md:text-6xl">
@@ -353,13 +403,13 @@ function Suites({ onOpen }: { onOpen: (suite: Suite, trigger: HTMLButtonElement)
               <span className="text-accent">ארבעה עולמות.</span>
             </h2>
           </div>
-          <p className="max-w-xs text-sm leading-7 text-muted-foreground">
+          <p className="max-w-sm text-base leading-8 text-muted-foreground">
             לחצו על כל צימר כדי לצפות בסרטון ובגלריית התמונות.
           </p>
         </ScrollReveal>
-        <div className="grid grid-cols-1 gap-x-10 gap-y-12 pb-0 md:grid-cols-2 md:gap-y-16 md:pb-16 lg:gap-x-20">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-14 pb-0 md:grid-cols-2 md:gap-x-14 md:gap-y-16 md:pb-10 lg:gap-x-20">
           {suites.map((suite, i) => (
-            <ScrollReveal key={suite.name} className={i % 2 === 1 ? "md:relative md:top-16" : ""}>
+            <ScrollReveal key={suite.name}>
               <Button
                 key={suite.name}
                 variant="ghost"
@@ -382,14 +432,26 @@ function Suites({ onOpen }: { onOpen: (suite: Suite, trigger: HTMLButtonElement)
                   </span>
                 </div>
                 <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-b border-border/80 pb-4">
-                  <h3 className="font-display text-3xl">{suite.name}</h3>
-                  <span className="text-xs text-muted-foreground">
+                  <h3 className="font-display text-4xl">{suite.name}</h3>
+                  <span className="text-sm text-muted-foreground">
                     0{i + 1} / {suite.tag}
                   </span>
                 </div>
-                <p className="mt-3 max-w-md text-sm leading-7 text-muted-foreground">
+                <p className="mt-4 max-w-lg text-base leading-8 text-muted-foreground">
                   {suite.desc}
                 </p>
+                <span className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-foreground/80">
+                  {suite.features.slice(0, 2).map((feature) => (
+                    <span key={feature} className="inline-flex items-center gap-2">
+                      <AmenityIcon feature={feature} />
+                      {feature}
+                    </span>
+                  ))}
+                </span>
+                <span className="mt-5 flex items-center gap-2 text-sm font-medium text-forest">
+                  לפרטים ולגלריה
+                  <ArrowUpLeft aria-hidden="true" className="size-4" />
+                </span>
               </Button>
             </ScrollReveal>
           ))}
@@ -469,9 +531,12 @@ function SuiteModal({
           ))}
         </div>
         <p className="mt-7 text-sm leading-7 text-muted-foreground">{suite.desc}</p>
-        <ul className="mt-5 grid grid-cols-2 gap-3 border-y border-border py-5 text-sm">
+        <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-border py-5 text-base">
           {suite.features.map((feature) => (
-            <li key={feature}>{feature}</li>
+            <li key={feature} className="flex items-center gap-2">
+              <AmenityIcon feature={feature} />
+              {feature}
+            </li>
           ))}
         </ul>
         {suite.video ? (
@@ -526,15 +591,15 @@ function Area() {
               { title: "בכפר ורדים", places: areaVradim },
             ].map((group) => (
               <div key={group.title}>
-                <h3 className="mb-3 font-display text-2xl text-forest">{group.title}</h3>
+                <h3 className="mb-4 font-display text-3xl text-forest">{group.title}</h3>
                 <div>
                   {group.places.map((place) => (
                     <div key={place.t} className="border-b border-border py-4">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h4 className="font-display text-xl">{place.t}</h4>
-                        <span className="text-[11px] text-accent">{place.d2}</span>
+                        <h4 className="font-display text-2xl">{place.t}</h4>
+                        <span className="text-sm text-accent">{place.d2}</span>
                       </div>
-                      <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{place.d}</p>
+                      <p className="mt-2 text-base leading-7 text-muted-foreground">{place.d}</p>
                     </div>
                   ))}
                 </div>
@@ -581,7 +646,7 @@ function Contact() {
               </a>
             </Button>
           </div>
-          <dl className="contact-details mt-8 space-y-4 text-sm">
+          <dl className="contact-details mt-8 space-y-4 text-base">
             <Info label="מארחים" value="שחר ומעיין" />
             <Info label="טלפון" value="053-533-7409" />
             <Info label="וואטסאפ" value="053-533-7409" />
@@ -644,7 +709,7 @@ function Field({
     "mt-2 min-h-12 w-full rounded-none border-b border-input bg-transparent py-3 text-base text-foreground outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary";
   return (
     <label className="block">
-      <span className="text-xs text-muted-foreground">{label}</span>
+      <span className="text-sm text-muted-foreground">{label}</span>
       {textarea ? (
         <textarea name={name} rows={4} className={`${cls} resize-y`} />
       ) : (
