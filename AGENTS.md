@@ -17,3 +17,4 @@
 - Build contact inquiry WhatsApp links with the browser-safe inquiry helper; hand off to WhatsApp for user-confirmed sending rather than claiming automatic delivery.
 
 - Express the hospitality palette through shared semantic CSS tokens and apply heading fonts by content language; this keeps all sections and controls visually consistent.
+- Render brand images visibly in the initial HTML and preload the shared logo in the root head; logo visibility must not wait for hydration or a load-event fade.

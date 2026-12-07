@@ -234,7 +234,6 @@ function Header({ language, nav }: { language: Language; nav: { href: string; la
       <div className="container-page flex min-h-20 items-center justify-between gap-2 md:min-h-24 md:gap-6">
         <a href="#" aria-label={c.logoLabel} className="flex shrink-0 items-center gap-2 sm:gap-3">
           <BrandMark
-            language={language}
             alt={c.logoAlt}
             className="size-10 shrink-0 rounded-full object-cover ring-1 ring-border sm:size-12 md:size-14"
           />
@@ -295,7 +294,6 @@ function Header({ language, nav }: { language: Language; nav: { href: string; la
         >
           <div className="flex h-full flex-col">
             <BrandMark
-              language={language}
               alt={c.logoAlt}
               className="size-16 shrink-0 rounded-full object-cover ring-1 ring-foreground/25"
             />
@@ -341,34 +339,22 @@ function Header({ language, nav }: { language: Language; nav: { href: string; la
 }
 
 function BrandMark({
-  language,
   alt,
   className,
 }: {
-  language: Language;
   alt: string;
   className: string;
 }) {
-  const [imageLoaded, setImageLoaded] = useState(false);
-  const imageRef = useRef<HTMLImageElement | null>(null);
-
-  useEffect(() => {
-    // The image can finish loading before hydration attaches the load handler.
-    const image = imageRef.current;
-    if (image?.complete && image.naturalWidth > 0) {
-      setImageLoaded(true);
-    }
-  }, []);
-
   return (
-    <span
-      className={`brand-mark ${className}`}
-      role="img"
-      aria-label={alt}
-      data-loaded={imageLoaded}
-    >
-      <span aria-hidden="true">{language === "he" ? "נ" : "N"}</span>
-      <img ref={imageRef} src={logoBadge.url} alt="" onLoad={() => setImageLoaded(true)} />
+    <span className={`brand-mark ${className}`}>
+      <img
+        src={logoBadge.url}
+        alt={alt}
+        width={1600}
+        height={1600}
+        loading="eager"
+        fetchPriority="high"
+      />
     </span>
   );
 }
@@ -849,8 +835,7 @@ function Hosts({ language }: { language: Language }) {
       <div className="container-page">
         <ScrollReveal className="hosts-card grid items-center gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
           <div className="hosts-emblem" aria-hidden="true">
-            <Flower2 className="size-8 text-accent" strokeWidth={1.2} />
-            <span className="font-display text-5xl">{language === "he" ? "נ" : "N"}</span>
+            <BrandMark alt={c.logoAlt} className="size-40 rounded-full sm:size-48" />
             <span className="hosts-emblem-caption">{c.location}</span>
           </div>
           <div>
@@ -1181,7 +1166,6 @@ function Footer({ language, nav }: { language: Language; nav: { href: string; la
         <div className="grid items-start gap-8 pb-10 md:grid-cols-[1.2fr_1fr_1fr] md:gap-12">
           <div>
             <BrandMark
-              language={language}
               alt={c.logoAlt}
               className="size-24 rounded-full object-cover ring-1 ring-gold/50 md:size-28"
             />

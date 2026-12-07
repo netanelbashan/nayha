@@ -234,11 +234,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
-  transition: opacity 250ms ease;
-}
-.brand-mark[data-loaded="true"] img {
-  opacity: 1;
 }
 .hero-section {
   background: var(--forest);

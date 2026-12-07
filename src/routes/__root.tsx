@@ -14,6 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { translations } from "../lib/translations";
+import logoBadge from "../assets/logo-nayha.jpg.asset.json";
 
 function NotFoundComponent() {
   const language = useRouterState({
@@ -97,6 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "preload", as: "image", href: logoBadge.url, fetchPriority: "high" },
     ],
   }),
   shellComponent: RootShell,
