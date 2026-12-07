@@ -93,8 +93,8 @@ export const translations = {
         "בסוויטות 1, 2 ו־4 ניתן לארח עד שני אורחים, ובסוויטה 3 עד ארבעה. בטופס ההזמנה אפשר לבחור את הסוויטה ואת מספר האורחים.",
       ],
       [
-        "האם אתם מארחים שומרי שבת וכשרות?",
-        "בשמחה. זוגות, משפחות קטנות ואורחים שומרי שבת וכשרות מוזמנים לפנות אלינו. נשמח לשוחח מראש על הצרכים והסידורים החשובים לכם.",
+        "האם אתם מארחים רק שומרי שבת וכשרות?",
+        "כן. הצימרים שומרי שבת וכשרות, ואנו מארחים רק אורחים שומרי שבת וכשרות.",
       ],
       [
         "איך מתאמים ומאשרים הזמנה?",
@@ -251,8 +251,8 @@ export const translations = {
         "Suites 1, 2 and 4 accommodate up to two guests; Suite 3 accommodates up to four. Choose your suite and guest count in the inquiry form.",
       ],
       [
-        "Do you welcome Shabbat and kosher-observant guests?",
-        "Absolutely. Couples, small families and guests who observe Shabbat or kosher practices are welcome. Tell us what you need in advance so we can discuss the arrangements with you.",
+        "Do you host only Shabbat and kosher-observant guests?",
+        "Yes. The suites observe Shabbat and kosher practices, and we host only guests who observe both.",
       ],
       [
         "How do I request and confirm a booking?",
