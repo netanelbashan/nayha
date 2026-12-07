@@ -350,6 +350,16 @@ function BrandMark({
   className: string;
 }) {
   const [imageLoaded, setImageLoaded] = useState(false);
+  const imageRef = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    // The image can finish loading before hydration attaches the load handler.
+    const image = imageRef.current;
+    if (image?.complete && image.naturalWidth > 0) {
+      setImageLoaded(true);
+    }
+  }, []);
+
   return (
     <span
       className={`brand-mark ${className}`}
@@ -358,7 +368,7 @@ function BrandMark({
       data-loaded={imageLoaded}
     >
       <span aria-hidden="true">{language === "he" ? "נ" : "N"}</span>
-      <img src={logoBadge.url} alt="" onLoad={() => setImageLoaded(true)} />
+      <img ref={imageRef} src={logoBadge.url} alt="" onLoad={() => setImageLoaded(true)} />
     </span>
   );
 }
