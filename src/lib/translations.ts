@@ -24,8 +24,6 @@ export const translations = {
       "פרטיות, בריכה פרטית, ג׳קוזי מול נופי הגליל, גינה פורחת וקולות ציפורים — מקום להאט, לנשום ולהיות יחד.",
     discoverSuites: "לגלות את הצימרים",
     heroMotto: "פרטיות, רוגע ואירוח אישי בלב הגליל",
-    sealTagline: "בין ההר לרגע",
-    sealCaption: "01 — להתמסר לשקט",
     experienceEyebrow: "חוויית נייחא",
     experienceHeadline: "כל מה שצריך כדי להאט",
     experienceBenefits: [
@@ -178,8 +176,6 @@ export const translations = {
       "Privacy, a private pool, a jacuzzi overlooking the Galilee, a garden in bloom and birdsong — a place to slow down, breathe and be together.",
     discoverSuites: "Discover the suites",
     heroMotto: "Private, peaceful hospitality with a personal touch",
-    sealTagline: "Between mountain and moment",
-    sealCaption: "01 — settle into stillness",
     experienceEyebrow: "THE NAYHA EXPERIENCE",
     experienceHeadline: "Everything you need to slow down",
     experienceBenefits: [

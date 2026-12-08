@@ -259,26 +259,6 @@
   height: 1px;
   background: var(--gold);
 }
-.hero-seal {
-  display: flex;
-  width: 6rem;
-  aspect-ratio: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  color: var(--media-foreground);
-  font-size: 0.65rem;
-}
-.hero-seal span:first-child {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-}
-.hero-seal-dot {
-  color: var(--gold);
-}
 .suite-visual {
   isolation: isolate;
   background: var(--secondary);
@@ -496,9 +476,6 @@
 .breakfast-option {
   color: color-mix(in oklab, var(--forest-foreground) 86%, var(--forest));
 }
-.persistent-whatsapp {
-  border-radius: 9999px;
-}
 .footer-section {
   background: var(--forest-deep);
   color: var(--forest-foreground);
@@ -522,15 +499,6 @@ html[lang="en"] .hero-copy-en {
 
 html[lang="en"] .hero-brand-en {
   letter-spacing: -0.035em;
-}
-
-html[lang="en"] .hero-seal-en {
-  width: 5rem;
-  flex: 0 0 5rem;
-}
-
-html[lang="en"] .hero-seal-en span:first-child {
-  font-size: 1.15rem;
 }
 
 html[lang="en"] .directional-icon {

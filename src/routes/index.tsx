@@ -145,16 +145,6 @@ export function Home({ language }: { language: Language }) {
           </a>
         </Button>
       </div>
-      <a
-        href="https://wa.me/972535337409"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${c.whatsapp} · ${c.hosts}`}
-        className={`persistent-whatsapp fixed ${language === "he" ? "left-6 bottom-32" : "right-6 bottom-6"} z-40 hidden items-center gap-3 border border-gold/70 bg-forest px-5 py-3 text-sm text-forest-foreground shadow-lg transition-colors hover:bg-forest-deep md:inline-flex`}
-      >
-        <MessageCircle aria-hidden="true" className="size-4" />
-        {c.whatsapp}
-      </a>
       <Dialog
         open={openSuite !== null}
         onOpenChange={(open) => {
@@ -338,13 +328,7 @@ function Header({ language, nav }: { language: Language; nav: { href: string; la
   );
 }
 
-function BrandMark({
-  alt,
-  className,
-}: {
-  alt: string;
-  className: string;
-}) {
+function BrandMark({ alt, className }: { alt: string; className: string }) {
   return (
     <span className={`brand-mark ${className}`}>
       <img
@@ -455,12 +439,6 @@ function Hero({ language }: { language: Language }) {
               </a>
             </Button>
             <Button asChild variant="media" className="h-12 px-4 text-base sm:h-14 sm:px-5">
-              <a href="https://wa.me/972535337409" target="_blank" rel="noopener noreferrer">
-                <MessageCircle aria-hidden="true" />
-                {c.whatsapp}
-              </a>
-            </Button>
-            <Button asChild variant="media" className="h-12 px-4 text-base sm:h-14 sm:px-5">
               <a href="#suites">
                 {c.discoverSuites}
                 <ArrowDown className="size-4" aria-hidden="true" />
@@ -471,38 +449,7 @@ function Hero({ language }: { language: Language }) {
             <span className="hero-rule" aria-hidden="true" />
             {c.heroMotto}
           </div>
-          {language === "en" && (
-            <div className="hero-signature-en mt-8 hidden w-fit items-center gap-4 md:flex">
-              <div className="hero-seal hero-seal-en" aria-hidden="true">
-                <span>{c.brandName}</span>
-                <span className="hero-seal-dot">✳</span>
-                <span>{c.region}</span>
-              </div>
-              <div className="min-w-0 text-media-foreground">
-                <p className="font-display text-xl sm:text-2xl">{c.sealTagline}</p>
-                <span className="mt-1 block text-xs">{c.sealCaption}</span>
-              </div>
-            </div>
-          )}
         </div>
-        {language === "he" && (
-          <div className="absolute bottom-10 left-12 hidden items-end gap-6 lg:flex xl:left-16">
-            <div className="hero-seal" aria-hidden="true">
-              <span>{c.brandName}</span>
-              <span className="hero-seal-dot">✳</span>
-              <span>{c.region}</span>
-            </div>
-            <div className="text-media-foreground">
-              <p className="font-display text-2xl">{c.sealTagline}</p>
-              <span className="mt-2 block text-xs">{c.sealCaption}</span>
-            </div>
-          </div>
-        )}
-        {language === "he" && (
-          <p className="mt-4 font-display text-lg text-media-foreground md:mt-6 lg:hidden">
-            {c.sealTagline} <span className="ms-3 font-sans text-xs">{c.sealCaption}</span>
-          </p>
-        )}
       </div>
     </section>
   );
