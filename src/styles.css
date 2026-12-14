@@ -49,6 +49,8 @@
 
 :root {
   --radius: 0.5rem;
+  --ease-out-soft: cubic-bezier(0.2, 0.65, 0.3, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   --pearl-ivory: #f8f5ed;
   --dusty-sky: #b8d3df;
@@ -612,16 +614,45 @@ html[lang="en"] .directional-icon {
     transform: translateY(0);
   }
 }
-.hero-copy {
-  animation: arrive 850ms ease-out both;
+/* Staggered hero entrance: each block of the hero copy arrives in turn. */
+.hero-copy > * {
+  animation: arrive 1000ms var(--ease-out-soft) both;
+}
+.hero-copy > :nth-child(1) {
+  animation-delay: 150ms;
+}
+.hero-copy > :nth-child(2) {
+  animation-delay: 280ms;
+}
+.hero-copy > :nth-child(3) {
+  animation-delay: 460ms;
+}
+.hero-copy > :nth-child(4) {
+  animation-delay: 600ms;
+}
+.hero-copy > :nth-child(5) {
+  animation-delay: 740ms;
+}
+.hero-copy > :nth-child(6) {
+  animation-delay: 880ms;
 }
 
 .scroll-reveal {
   opacity: 0;
   transform: translateY(28px);
   transition:
-    opacity 900ms ease,
-    transform 1000ms cubic-bezier(0.2, 0.65, 0.3, 1);
+    opacity 900ms ease var(--reveal-delay, 0ms),
+    transform 1000ms var(--ease-out-soft) var(--reveal-delay, 0ms);
+}
+.scroll-reveal[data-reveal="fade"] {
+  transform: none;
+}
+.scroll-reveal[data-reveal="scale"] {
+  transform: scale(0.965);
+  transform-origin: center bottom;
+}
+.scroll-reveal[data-reveal="soft"] {
+  transform: translateY(12px);
 }
 .scroll-reveal.is-visible {
   opacity: 1;
@@ -795,5 +826,520 @@ html[lang="en"] .directional-icon {
   .site-header-booking,
   .site-header-brand-subtitle {
     display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion layer: clean, slow, hospitality-paced animations.            */
+/* Everything here is disabled under prefers-reduced-motion below.     */
+/* ------------------------------------------------------------------ */
+
+/* Scroll progress */
+.scroll-progress {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  inset-inline: 0;
+  height: 2px;
+  pointer-events: none;
+}
+.scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--antique-gold), var(--dusty-sky), var(--antique-gold));
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+.scroll-progress-bar:dir(rtl) {
+  transform-origin: right center;
+}
+
+/* Header */
+.site-header {
+  transition:
+    box-shadow 500ms ease,
+    background-color 500ms ease;
+}
+.site-header[data-scrolled="true"] {
+  background-color: color-mix(in oklab, var(--background) 96%, transparent);
+  box-shadow: 0 14px 34px -30px color-mix(in oklab, var(--foreground) 70%, transparent);
+}
+.site-header .brand-mark {
+  transition: transform 700ms var(--ease-out-expo);
+}
+.site-header a:hover .brand-mark {
+  transform: rotate(-8deg) scale(1.04);
+}
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.2rem;
+  height: 1px;
+  background: var(--gold);
+  content: "";
+  transform: scaleX(0);
+  transition: transform 450ms var(--ease-out-expo);
+}
+.nav-link:hover::after,
+.nav-link[aria-current]::after {
+  transform: scaleX(1);
+}
+.nav-link[aria-current] {
+  color: var(--accent);
+}
+
+/* Buttons: soft lift and directional arrow nudge */
+.motion-button {
+  transition:
+    background-color 350ms ease,
+    border-color 350ms ease,
+    color 350ms ease,
+    transform 450ms var(--ease-out-expo),
+    box-shadow 450ms ease;
+}
+.motion-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px -18px color-mix(in oklab, var(--foreground) 80%, transparent);
+}
+.motion-button:active {
+  transform: translateY(0);
+  transition-duration: 120ms;
+}
+.directional-icon {
+  transition: translate 450ms var(--ease-out-expo);
+}
+a:hover > .directional-icon,
+button:hover > .directional-icon,
+.suite-card:hover .directional-icon {
+  translate: -3px -3px;
+}
+:lang(en) a:hover > .directional-icon,
+:lang(en) button:hover > .directional-icon,
+:lang(en) .suite-card:hover .directional-icon {
+  translate: 3px -3px;
+}
+
+/* Hero */
+.hero-photograph {
+  translate: 0 var(--parallax, 0px);
+  scale: 1.04;
+  animation: hero-settle 2600ms var(--ease-out-expo) both;
+  will-change: translate;
+}
+@keyframes hero-settle {
+  from {
+    opacity: 0.35;
+    scale: 1.14;
+    filter: saturate(0.7) blur(2px);
+  }
+  to {
+    opacity: 1;
+    scale: 1.04;
+    filter: none;
+  }
+}
+.hero-section::after {
+  animation: hero-frame 1600ms var(--ease-out-expo) 200ms both;
+}
+@keyframes hero-frame {
+  from {
+    opacity: 0;
+    inset: 2.25rem;
+  }
+  to {
+    opacity: 1;
+    inset: 1rem;
+  }
+}
+.hero-rule {
+  animation: draw-line 1100ms var(--ease-out-expo) 700ms both;
+}
+@keyframes draw-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes slow-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.hero-scroll-cue {
+  position: absolute;
+  z-index: 10;
+  bottom: 2.25rem;
+  left: 50%;
+  display: none;
+  width: 1.5rem;
+  height: 3.25rem;
+  translate: -50% 0;
+  animation: arrive 900ms ease 1500ms both;
+}
+.hero-scroll-cue span {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 1px;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--media-foreground) 30%, transparent);
+}
+.hero-scroll-cue span::after {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 40%;
+  background: var(--gold);
+  content: "";
+  animation: scroll-cue 2200ms var(--ease-out-soft) infinite;
+}
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  70%,
+  100% {
+    transform: translateY(260%);
+  }
+}
+@media (min-width: 768px) and (min-height: 700px) {
+  .hero-scroll-cue {
+    display: block;
+  }
+}
+
+/* Headings: gold rules draw in as their section is revealed */
+.scroll-reveal .ornamental-heading::after,
+.scroll-reveal .eyebrow::before {
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 1100ms var(--ease-out-expo) calc(var(--reveal-delay, 0ms) + 350ms);
+}
+.scroll-reveal .ornamental-heading:dir(ltr)::after,
+.scroll-reveal .eyebrow:dir(ltr)::before {
+  transform-origin: left center;
+}
+.text-center .eyebrow::before {
+  transform-origin: center;
+}
+.scroll-reveal.is-visible .ornamental-heading::after,
+.scroll-reveal.is-visible .eyebrow::before {
+  transform: scaleX(1);
+}
+
+/* Experience cards */
+.experience-card {
+  position: relative;
+  border-top-color: color-mix(in oklab, var(--gold) 30%, transparent);
+  transition:
+    transform 600ms var(--ease-out-expo),
+    background-color 500ms ease,
+    box-shadow 600ms ease;
+}
+.experience-card::before {
+  position: absolute;
+  top: -1px;
+  inset-inline: 0;
+  height: 1px;
+  background: var(--gold);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 1200ms var(--ease-out-expo) calc(var(--reveal-delay, 0ms) + 200ms);
+}
+.experience-card:dir(ltr)::before {
+  transform-origin: left center;
+}
+.is-visible > .experience-card::before {
+  transform: scaleX(1);
+}
+.experience-card:hover {
+  transform: translateY(-4px);
+  background-color: color-mix(in oklab, var(--background) 70%, white);
+  box-shadow: 0 22px 40px -34px color-mix(in oklab, var(--foreground) 75%, transparent);
+}
+.experience-icon {
+  display: inline-flex;
+  transition: transform 700ms var(--ease-out-expo);
+}
+.experience-card:hover .experience-icon {
+  transform: translateY(-2px) rotate(-8deg) scale(1.08);
+}
+
+/* Suites */
+.suite-photo {
+  clip-path: inset(100% 0 0 0);
+  scale: 1.12;
+  transition:
+    clip-path 1300ms var(--ease-out-expo) calc(var(--reveal-delay, 0ms) + 120ms),
+    scale 1600ms var(--ease-out-expo) calc(var(--reveal-delay, 0ms) + 120ms),
+    filter 700ms ease;
+}
+.is-visible .suite-photo {
+  clip-path: inset(0 0 0 0);
+  scale: 1;
+}
+.suite-card:hover .suite-photo {
+  scale: 1.045;
+  transition:
+    clip-path 1300ms var(--ease-out-expo),
+    scale 1100ms var(--ease-out-soft),
+    filter 700ms ease;
+}
+.suite-card .suite-visual {
+  transition: box-shadow 700ms ease;
+}
+.suite-card:hover .suite-visual {
+  box-shadow: 0 30px 50px -40px color-mix(in oklab, var(--foreground) 85%, transparent);
+}
+.suite-open {
+  transition:
+    background-color 400ms ease,
+    color 400ms ease,
+    transform 600ms var(--ease-out-expo) !important;
+}
+.suite-card:hover .suite-open {
+  transform: scale(1.08);
+}
+.suite-index {
+  transition:
+    background-color 400ms ease,
+    color 400ms ease;
+}
+.suite-card:hover .suite-index {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.suite-details-link {
+  width: fit-content;
+  background: linear-gradient(currentColor, currentColor) no-repeat right bottom / 0 1px;
+  transition: background-size 500ms var(--ease-out-expo);
+}
+.suite-details-link:dir(ltr) {
+  background-position: left bottom;
+}
+.suite-card:hover .suite-details-link {
+  background-size: 100% 1px;
+}
+.offer-breakfast-image {
+  transition: transform 1200ms var(--ease-out-soft);
+}
+.property-offer:hover .offer-breakfast-image {
+  transform: scale(1.025);
+}
+
+/* Suite gallery crossfade */
+.suite-gallery-photo {
+  animation: gallery-in 650ms var(--ease-out-soft) both;
+}
+@keyframes gallery-in {
+  from {
+    opacity: 0;
+    scale: 1.035;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* Area */
+.area-image {
+  transition: transform 1400ms var(--ease-out-soft);
+}
+.area-figure:hover .area-image {
+  transform: scale(1.015);
+}
+.area-place {
+  border-bottom: 1px solid transparent;
+  transition: border-color 500ms ease;
+}
+.area-place:hover {
+  border-bottom-color: color-mix(in oklab, var(--gold) 35%, transparent);
+}
+.area-place-icon {
+  transition: transform 600ms var(--ease-out-expo);
+}
+.area-place:hover .area-place-icon {
+  transform: translateY(-3px);
+}
+
+/* Hosts */
+.hosts-emblem {
+  position: relative;
+  animation: gentle-float 7s ease-in-out infinite;
+}
+.hosts-emblem svg {
+  animation: slow-spin 30s linear infinite;
+}
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* FAQ: items rise in sequence once the list is revealed */
+.scroll-reveal .faq-item {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 700ms ease,
+    transform 800ms var(--ease-out-soft),
+    border-color 400ms ease;
+}
+.scroll-reveal.is-visible .faq-item {
+  opacity: 1;
+  transform: none;
+}
+.faq-item:nth-child(2) {
+  transition-delay: 80ms;
+}
+.faq-item:nth-child(3) {
+  transition-delay: 160ms;
+}
+.faq-item:nth-child(4) {
+  transition-delay: 240ms;
+}
+.faq-item:nth-child(5) {
+  transition-delay: 320ms;
+}
+.faq-item:nth-child(n + 6) {
+  transition-delay: 400ms;
+}
+.faq-trigger {
+  transition: color 350ms ease;
+}
+.faq-trigger:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+.faq-item[data-state="open"] {
+  border-color: var(--gold);
+}
+.faq-item[data-state="open"] .faq-trigger {
+  color: var(--accent);
+}
+
+/* Contact form */
+.contact-form .booking-input {
+  transition:
+    border-color 400ms ease,
+    background-color 400ms ease;
+}
+.contact-form .booking-input:focus {
+  background-color: color-mix(in oklab, var(--background) 6%, transparent);
+}
+.contact-field:focus-within .contact-field-label {
+  color: var(--gold);
+}
+.contact-field-label {
+  transition: color 350ms ease;
+}
+
+/* Footer */
+.footer-link {
+  background: linear-gradient(currentColor, currentColor) no-repeat right bottom / 0 1px;
+  transition: background-size 500ms var(--ease-out-expo);
+}
+.footer-link:dir(ltr) {
+  background-position: left bottom;
+}
+.footer-link:hover {
+  background-size: 100% 1px;
+}
+.back-to-top svg {
+  transition: transform 500ms var(--ease-out-expo);
+}
+.back-to-top:hover svg {
+  transform: rotate(180deg) translateY(3px);
+}
+.footer-section .brand-mark {
+  transition: transform 900ms var(--ease-out-expo);
+}
+.footer-section .brand-mark:hover {
+  transform: rotate(-10deg);
+}
+
+/* Mobile action bar */
+.mobile-action-bar {
+  animation: slide-up 700ms var(--ease-out-expo) 900ms both;
+}
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Mobile navigation links cascade in when the menu opens */
+.mobile-navigation nav a {
+  animation: arrive 700ms var(--ease-out-soft) both;
+}
+.mobile-navigation nav a:nth-child(1) {
+  animation-delay: 80ms;
+}
+.mobile-navigation nav a:nth-child(2) {
+  animation-delay: 140ms;
+}
+.mobile-navigation nav a:nth-child(3) {
+  animation-delay: 200ms;
+}
+.mobile-navigation nav a:nth-child(4) {
+  animation-delay: 260ms;
+}
+.mobile-navigation nav a:nth-child(5) {
+  animation-delay: 320ms;
+}
+.mobile-navigation nav a span:first-child {
+  transition: translate 500ms var(--ease-out-expo);
+}
+.mobile-navigation nav a:hover span:first-child {
+  translate: -0.5rem 0;
+}
+.mobile-navigation nav a:dir(ltr):hover span:first-child {
+  translate: 0.5rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+  .hero-photograph {
+    translate: none;
+    scale: 1;
+  }
+  .suite-photo {
+    clip-path: none;
+    scale: 1;
+  }
+  .scroll-reveal .faq-item {
+    opacity: 1;
+    transform: none;
+  }
+  .hosts-emblem,
+  .hosts-emblem svg {
+    animation: none !important;
+  }
+  .motion-button:hover,
+  .experience-card:hover {
+    transform: none;
   }
 }

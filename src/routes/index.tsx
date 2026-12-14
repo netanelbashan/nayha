@@ -43,6 +43,12 @@ import galileeImg from "@/assets/galilee.jpg";
 import logoBadge from "@/assets/logo-nayha.jpg.asset.json";
 import { OutdoorVideos } from "@/components/outdoor-videos";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import {
+  ScrollProgress,
+  useActiveSection,
+  useParallax,
+  useScrolledPast,
+} from "@/components/site-motion";
 import { buildWhatsAppInquiryUrl } from "@/lib/whatsapp-inquiry";
 import { languageDirection, translations, type Language } from "@/lib/translations";
 
@@ -112,6 +118,7 @@ export function Home({ language }: { language: Language }) {
 
   return (
     <div className="min-h-screen bg-background" lang={language} dir={languageDirection(language)}>
+      <ScrollProgress />
       <Header language={language} nav={nav} />
       <main id="main">
         <Hero language={language} />
@@ -131,7 +138,7 @@ export function Home({ language }: { language: Language }) {
         <Contact language={language} suites={suites} />
       </main>
       <Footer language={language} nav={nav} />
-      <div className="fixed bottom-0 inset-x-0 z-40 grid grid-cols-[1.2fr_1fr] gap-3 border-t border-border bg-background/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
+      <div className="mobile-action-bar fixed bottom-0 inset-x-0 z-40 grid grid-cols-[1.2fr_1fr] gap-3 border-t border-border bg-background/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
         <Button asChild variant="hospitality" className="h-12 w-full font-normal">
           <a href="tel:0535337409">
             <Phone aria-hidden="true" />
@@ -213,17 +220,11 @@ function AmenityIcon({ feature }: { feature: string }) {
 function Header({ language, nav }: { language: Language; nav: { href: string; label: string }[] }) {
   const c = translations[language];
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 48);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
+  const scrolled = useScrolledPast(48);
+  const activeSection = useActiveSection(nav.map((item) => item.href.slice(1)));
   const startNav = nav.slice(0, 3);
   const endNav = nav.slice(3);
-  const linkClass =
-    "whitespace-nowrap border-b border-transparent py-2 transition-colors hover:border-accent hover:text-accent";
+  const linkClass = "nav-link whitespace-nowrap py-2 transition-colors hover:text-accent";
   return (
     <header
       data-scrolled={scrolled ? "true" : "false"}
@@ -254,7 +255,12 @@ function Header({ language, nav }: { language: Language; nav: { href: string; la
             className="hidden w-full items-center justify-evenly gap-5 text-base xl:flex"
           >
             {startNav.map((n) => (
-              <a key={n.href} href={n.href} className={linkClass}>
+              <a
+                key={n.href}
+                href={n.href}
+                className={linkClass}
+                aria-current={activeSection === n.href.slice(1) ? "location" : undefined}
+              >
                 {n.label}
               </a>
             ))}
@@ -266,7 +272,12 @@ function Header({ language, nav }: { language: Language; nav: { href: string; la
         <div className="col-start-3 flex min-w-0 items-center justify-end gap-1 sm:gap-2 xl:justify-between xl:gap-4">
           <nav aria-label={c.mainMenu} className="hidden items-center gap-8 text-base xl:flex">
             {endNav.map((n) => (
-              <a key={n.href} href={n.href} className={linkClass}>
+              <a
+                key={n.href}
+                href={n.href}
+                className={linkClass}
+                aria-current={activeSection === n.href.slice(1) ? "location" : undefined}
+              >
                 {n.label}
               </a>
             ))}
@@ -406,8 +417,11 @@ function LanguageSwitcher({
 function Hero({ language }: { language: Language }) {
   const c = translations[language];
   const en = language === "en";
+  const section = useRef<HTMLElement | null>(null);
+  useParallax(section, 0.22);
   return (
     <section
+      ref={section}
       className={`hero-section relative isolate flex min-h-[min(760px,calc(100svh-5rem))] items-center justify-center overflow-hidden md:min-h-[min(860px,calc(100svh-6rem))] ${en ? "hero-section-en" : ""}`}
     >
       <img
@@ -416,7 +430,7 @@ function Hero({ language }: { language: Language }) {
         width={1536}
         height={1024}
         fetchPriority="high"
-        className="hero-photograph hero-zoom"
+        className="hero-photograph"
       />
       <div className="hero-shade absolute inset-0" aria-hidden="true" />
       <div className="container-page relative z-10 w-full pb-14 pt-24 md:pb-20 md:pt-32">
@@ -471,6 +485,9 @@ function Hero({ language }: { language: Language }) {
           </p>
         </div>
       </div>
+      <a href="#suites" className="hero-scroll-cue" aria-label={c.discoverSuites}>
+        <span aria-hidden="true" />
+      </a>
     </section>
   );
 }
@@ -481,21 +498,25 @@ function ExperienceHighlights({ language }: { language: Language }) {
   return (
     <section className="experience-section py-14 md:py-20">
       <div className="container-page">
-        <div className="mb-9 text-center md:mb-12">
+        <ScrollReveal className="mb-9 text-center md:mb-12">
           <p className="eyebrow">{c.experienceEyebrow}</p>
           <h2 className="mt-3 font-display text-4xl leading-tight text-foreground md:text-5xl">
             {c.experienceHeadline}
           </h2>
-        </div>
+        </ScrollReveal>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {c.experienceBenefits.map(([title, description], index) => {
             const Icon = icons[index];
             return (
-              <article key={title} className="experience-card">
-                <Icon aria-hidden="true" className="size-6 text-accent" strokeWidth={1.4} />
-                <h3 className="mt-5 font-display text-2xl leading-tight">{title}</h3>
-                <p className="mt-3 text-sm leading-7 text-muted-foreground">{description}</p>
-              </article>
+              <ScrollReveal key={title} delay={index * 90} className="h-full">
+                <article className="experience-card h-full">
+                  <span className="experience-icon">
+                    <Icon aria-hidden="true" className="size-6 text-accent" strokeWidth={1.4} />
+                  </span>
+                  <h3 className="mt-5 font-display text-2xl leading-tight">{title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-muted-foreground">{description}</p>
+                </article>
+              </ScrollReveal>
             );
           })}
         </div>
@@ -530,9 +551,8 @@ function Suites({
         </ScrollReveal>
         <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2 md:gap-x-14 md:gap-y-16 lg:gap-x-20">
           {suites.map((suite, i) => (
-            <ScrollReveal key={suite.name}>
+            <ScrollReveal key={suite.name} delay={(i % 2) * 140}>
               <Button
-                key={suite.name}
                 variant="ghost"
                 onClick={(event) => onOpen(suite, event.currentTarget)}
                 className="suite-card group block h-auto w-full min-w-0 whitespace-normal rounded-none p-0 text-start font-normal hover:bg-transparent hover:text-foreground"
@@ -546,7 +566,7 @@ function Suites({
                     width={1536}
                     height={1024}
                     loading="lazy"
-                    className="size-full object-cover transition-transform duration-1000 group-hover:scale-[1.045] motion-reduce:transform-none"
+                    className="suite-photo size-full object-cover"
                   />
                   <span className="suite-open absolute bottom-4 start-4 flex size-11 items-center justify-center bg-background text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                     <ArrowUpLeft className="directional-icon !size-5" aria-hidden="true" />
@@ -571,7 +591,7 @@ function Suites({
                     </span>
                   ))}
                 </span>
-                <span className="mt-5 flex items-center gap-2 text-sm font-medium text-forest">
+                <span className="suite-details-link mt-5 flex items-center gap-2 text-sm font-medium text-forest">
                   {c.suiteDetails}
                   <ArrowUpLeft aria-hidden="true" className="directional-icon size-4" />
                 </span>
@@ -579,7 +599,7 @@ function Suites({
             </ScrollReveal>
           ))}
         </div>
-        <div className="property-offers mt-16 grid gap-px border border-gold/45 bg-gold/45 md:mt-24 md:grid-cols-2">
+        <ScrollReveal className="property-offers mt-16 grid gap-px border border-gold/45 bg-gold/45 md:mt-24 md:grid-cols-2">
           <article className="property-offer">
             <Users aria-hidden="true" className="size-7 text-accent" strokeWidth={1.35} />
             <div>
@@ -616,7 +636,7 @@ function Suites({
               </p>
             </div>
           </article>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );
@@ -636,9 +656,19 @@ function SuiteModal({
   const c = translations[language];
   const [photo, setPhoto] = useState(0);
   const currentPhoto = suite.gallery[photo] ?? suite.img;
+  const step = (delta: number) =>
+    setPhoto((value) => (value + delta + suite.gallery.length) % suite.gallery.length);
   return (
     <DialogContent
       dir={languageDirection(language)}
+      onKeyDown={(event) => {
+        if (event.target instanceof HTMLElement && event.target.closest("a, input, textarea"))
+          return;
+        const forward = language === "he" ? "ArrowLeft" : "ArrowRight";
+        const back = language === "he" ? "ArrowRight" : "ArrowLeft";
+        if (event.key === forward) step(1);
+        else if (event.key === back) step(-1);
+      }}
       onCloseAutoFocus={(event) => {
         event.preventDefault();
         onFocusReturn();
@@ -654,30 +684,24 @@ function SuiteModal({
       <div className="p-5 sm:p-7">
         <div className="relative aspect-[4/3] overflow-hidden bg-secondary sm:aspect-[16/10]">
           <img
+            key={photo}
             src={currentPhoto}
             alt={`${suite.name} — ${c.photo} ${photo + 1}`}
-            className="size-full object-cover"
+            className="suite-gallery-photo size-full object-cover"
           />
           <div className="absolute bottom-3 start-3 flex items-center gap-2 bg-background p-1">
             <Button
               variant="ghost"
               size="icon"
               aria-label={c.previousPhoto}
-              onClick={() =>
-                setPhoto((value) => (value - 1 + suite.gallery.length) % suite.gallery.length)
-              }
+              onClick={() => step(-1)}
             >
               <ArrowRight className="directional-icon" />
             </Button>
             <span className="min-w-12 text-center text-xs" dir="ltr">
               {photo + 1} / {suite.gallery.length}
             </span>
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label={c.nextPhoto}
-              onClick={() => setPhoto((value) => (value + 1) % suite.gallery.length)}
-            >
+            <Button variant="ghost" size="icon" aria-label={c.nextPhoto} onClick={() => step(1)}>
               <ArrowLeft className="directional-icon" />
             </Button>
           </div>
@@ -690,7 +714,7 @@ function SuiteModal({
               aria-label={`${c.photo} ${i + 1}`}
               aria-pressed={photo === i}
               onClick={() => setPhoto(i)}
-              className={`h-16 w-20 overflow-hidden rounded-none p-0 ${photo === i ? "ring-2 ring-primary ring-offset-2 ring-offset-background" : "opacity-60"}`}
+              className={`h-16 w-20 overflow-hidden rounded-none p-0 transition-[opacity,box-shadow] duration-300 ${photo === i ? "ring-2 ring-primary ring-offset-2 ring-offset-background" : "opacity-60 hover:opacity-100"}`}
             >
               <img src={image} alt="" className="size-full object-cover" />
             </Button>
@@ -749,27 +773,38 @@ function Area({ language }: { language: Language }) {
           </h2>
         </ScrollReveal>
         <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-          <figure className="area-figure relative self-start lg:sticky lg:top-32">
-            <img
-              src={galileeImg}
-              alt={c.galileeAlt}
-              loading="lazy"
-              width={1600}
-              height={1000}
-              className="area-image aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
-            />
-            <figcaption className="mt-4 flex justify-between gap-4 text-sm text-muted-foreground">
-              <span>{c.galileeCaption}</span>
-              <span>{c.villageCaption}</span>
-            </figcaption>
-          </figure>
+          <ScrollReveal
+            variant="scale"
+            className="area-figure relative self-start lg:sticky lg:top-32"
+          >
+            <figure>
+              <img
+                src={galileeImg}
+                alt={c.galileeAlt}
+                loading="lazy"
+                width={1600}
+                height={1000}
+                className="area-image aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
+              />
+              <figcaption className="mt-4 flex justify-between gap-4 text-sm text-muted-foreground">
+                <span>{c.galileeCaption}</span>
+                <span>{c.villageCaption}</span>
+              </figcaption>
+            </figure>
+          </ScrollReveal>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-1">
             {areaGroups.map((group) => (
               <div key={group.title}>
-                <h3 className="mb-2 font-display text-4xl text-forest">{group.title}</h3>
+                <ScrollReveal>
+                  <h3 className="mb-2 font-display text-4xl text-forest">{group.title}</h3>
+                </ScrollReveal>
                 <div>
-                  {group.places.map(([title, description, distance]) => (
-                    <div key={title} className="flex gap-4 py-5">
+                  {group.places.map(([title, description, distance], placeIndex) => (
+                    <ScrollReveal
+                      key={title}
+                      delay={placeIndex * 80}
+                      className="area-place flex gap-4 py-5"
+                    >
                       <MapPin
                         aria-hidden="true"
                         className="area-place-icon mt-1.5 size-5 shrink-0"
@@ -783,7 +818,7 @@ function Area({ language }: { language: Language }) {
                           {description}
                         </p>
                       </div>
-                    </div>
+                    </ScrollReveal>
                   ))}
                 </div>
               </div>
@@ -1130,7 +1165,10 @@ function Footer({ language, nav }: { language: Language; nav: { href: string; la
   return (
     <footer className="footer-section pt-10 pb-28 md:pt-12 md:pb-8">
       <div className="container-page">
-        <div className="grid items-start gap-8 pb-10 md:grid-cols-[1.2fr_1fr_1fr] md:gap-12">
+        <ScrollReveal
+          variant="fade"
+          className="grid items-start gap-8 pb-10 md:grid-cols-[1.2fr_1fr_1fr] md:gap-12"
+        >
           <div>
             <BrandMark
               alt={c.logoAlt}
@@ -1141,7 +1179,7 @@ function Footer({ language, nav }: { language: Language; nav: { href: string; la
           </div>
           <nav aria-label={c.footerNav} className="grid grid-cols-2 gap-x-7 gap-y-4 pt-2 text-base">
             {nav.map((item) => (
-              <a key={item.href} href={item.href} className="hover:underline underline-offset-4">
+              <a key={item.href} href={item.href} className="footer-link w-fit">
                 {item.label}
               </a>
             ))}
@@ -1153,14 +1191,14 @@ function Footer({ language, nav }: { language: Language; nav: { href: string; la
             </a>
             <p className="text-forest-foreground/70">{c.address}</p>
           </div>
-        </div>
+        </ScrollReveal>
         <div className="flex flex-wrap items-center justify-between gap-5 pt-2 text-xs text-forest-foreground/60">
           <p>
             © {new Date().getFullYear()} NAYHA. {c.copyright}
           </p>
-          <a href="#" className="flex items-center gap-3 hover:text-forest-foreground">
+          <a href="#" className="back-to-top flex items-center gap-3 hover:text-forest-foreground">
             {c.backToTop}
-            <ArrowDown className="size-3 rotate-180" />
+            <ArrowDown className="size-3 rotate-180" aria-hidden="true" />
           </a>
         </div>
       </div>

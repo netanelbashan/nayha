@@ -17,13 +17,13 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         hospitality:
-          "rounded-sm border border-primary bg-primary text-primary-foreground hover:bg-forest hover:border-forest",
+          "motion-button rounded-sm border border-primary bg-primary text-primary-foreground hover:bg-forest hover:border-forest",
         whatsapp:
-          "rounded-sm border border-forest/40 bg-transparent text-forest hover:border-forest hover:bg-secondary",
+          "motion-button rounded-sm border border-forest/40 bg-transparent text-forest hover:border-forest hover:bg-secondary",
         media:
-          "rounded-sm border border-media-foreground/60 bg-transparent text-media-foreground hover:bg-media-foreground hover:text-primary",
+          "motion-button rounded-sm border border-media-foreground/60 bg-transparent text-media-foreground backdrop-blur-[2px] hover:bg-media-foreground hover:text-primary",
         contact:
-          "rounded-sm border border-gold/70 bg-transparent text-forest-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground",
+          "motion-button rounded-sm border border-gold/70 bg-transparent text-forest-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground",
         editorial:
           "rounded-none border-b border-current bg-transparent px-0 text-foreground hover:text-accent",
       },
