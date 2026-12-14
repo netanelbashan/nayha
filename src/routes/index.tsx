@@ -220,15 +220,12 @@ function AmenityIcon({ feature }: { feature: string }) {
 function Header({ language, nav }: { language: Language; nav: { href: string; label: string }[] }) {
   const c = translations[language];
   const [open, setOpen] = useState(false);
-  const scrolled = useScrolledPast(48);
+  const scrolled = useScrolledPast(12);
   const activeSection = useActiveSection(nav.map((item) => item.href.slice(1)));
-  const startNav = nav.slice(0, 3);
-  const endNav = nav.slice(3);
-  const linkClass = "nav-link whitespace-nowrap py-2 transition-colors hover:text-accent";
   return (
     <header
       data-scrolled={scrolled ? "true" : "false"}
-      className="site-header sticky top-0 z-30 border-b border-border/60 bg-background/92 text-foreground backdrop-blur-xl"
+      className="site-header sticky top-0 z-30 border-b border-border/70 bg-background/90 text-foreground backdrop-blur-xl"
     >
       <a
         href="#main"
@@ -236,68 +233,61 @@ function Header({ language, nav }: { language: Language; nav: { href: string; la
       >
         {c.skipToContent}
       </a>
-      <div className="container-page relative grid min-h-20 grid-cols-[minmax(0,1fr)_6.5rem_minmax(0,1fr)] items-center gap-2 md:min-h-24 md:grid-cols-[minmax(0,1fr)_9rem_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_12rem_minmax(0,1fr)]">
-        <div className="flex min-w-0 items-center justify-start gap-2">
+      <div className="container-page flex min-h-20 items-center justify-between gap-2 md:min-h-24 md:gap-6">
+        <a href="#" aria-label={c.logoLabel} className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <BrandMark
+            alt={c.logoAlt}
+            className="size-10 shrink-0 rounded-full object-cover ring-1 ring-border sm:size-12 md:size-14"
+          />
+          <span className="flex flex-col items-center">
+            <span className="font-display text-2xl leading-none md:text-3xl">{c.brandName}</span>
+            <span
+              className={`english-heading mt-1 text-base font-medium leading-none ${language === "en" ? "site-header-brand-subtitle" : ""}`}
+              lang="en"
+            >
+              {language === "en" ? "BOUTIQUE SUITES" : "NAYHA"}
+            </span>
+          </span>
+        </a>
+        <nav aria-label={c.mainMenu} className="hidden items-center gap-7 text-base xl:flex">
+          {nav.map((n) => (
+            <a
+              key={n.href}
+              href={n.href}
+              aria-current={activeSection === n.href.slice(1) ? "location" : undefined}
+              className="nav-link py-2 transition-colors hover:text-accent"
+            >
+              {n.label}
+            </a>
+          ))}
+        </nav>
+        <div className="flex items-center gap-1 sm:gap-2 md:gap-3">
+          <LanguageSwitcher language={language} />
+          <Button asChild variant="whatsapp" className="hidden h-11 px-4 lg:inline-flex">
+            <a href="https://wa.me/972535337409" target="_blank" rel="noopener noreferrer">
+              <MessageCircle aria-hidden="true" />
+              {c.whatsapp}
+            </a>
+          </Button>
+          <Button
+            asChild
+            variant="hospitality"
+            className="site-header-booking h-11 gap-1 px-3 text-sm sm:gap-2 sm:px-5"
+          >
+            <a href="#contact">
+              {c.bookStay}
+              <ArrowUpLeft className="directional-icon" aria-hidden="true" />
+            </a>
+          </Button>
           <Button
             variant="ghost"
             size="icon"
             aria-label={c.openMenu}
             onClick={() => setOpen(true)}
-            className="size-11 shrink-0 text-foreground hover:bg-secondary hover:text-primary xl:hidden"
+            className="size-11 text-foreground hover:bg-secondary hover:text-primary xl:hidden"
           >
             <Menu className="!size-6" />
           </Button>
-          <span className="hidden shrink-0 xl:block">
-            <LanguageSwitcher language={language} />
-          </span>
-          <nav
-            aria-label={c.mainMenu}
-            className="hidden w-full items-center justify-evenly gap-5 text-base xl:flex"
-          >
-            {startNav.map((n) => (
-              <a
-                key={n.href}
-                href={n.href}
-                className={linkClass}
-                aria-current={activeSection === n.href.slice(1) ? "location" : undefined}
-              >
-                {n.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-        <a href="#" aria-label={c.logoLabel} className="header-logo">
-          <BrandMark alt={c.logoAlt} className="header-logo-mark rounded-full" />
-        </a>
-        <div className="col-start-3 flex min-w-0 items-center justify-end gap-1 sm:gap-2 xl:justify-between xl:gap-4">
-          <nav aria-label={c.mainMenu} className="hidden items-center gap-8 text-base xl:flex">
-            {endNav.map((n) => (
-              <a
-                key={n.href}
-                href={n.href}
-                className={linkClass}
-                aria-current={activeSection === n.href.slice(1) ? "location" : undefined}
-              >
-                {n.label}
-              </a>
-            ))}
-          </nav>
-          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-            <span className="xl:hidden">
-              <LanguageSwitcher language={language} />
-            </span>
-
-            <Button
-              asChild
-              variant="hospitality"
-              className="site-header-booking hidden h-11 gap-1 px-4 text-sm md:inline-flex"
-            >
-              <a href="#contact">
-                {c.bookStay}
-                <ArrowUpLeft className="directional-icon" aria-hidden="true" />
-              </a>
-            </Button>
-          </div>
         </div>
       </div>
       <Dialog open={open} onOpenChange={setOpen}>
@@ -416,13 +406,12 @@ function LanguageSwitcher({
 
 function Hero({ language }: { language: Language }) {
   const c = translations[language];
-  const en = language === "en";
   const section = useRef<HTMLElement | null>(null);
   useParallax(section, 0.22);
   return (
     <section
       ref={section}
-      className={`hero-section relative isolate flex min-h-[min(760px,calc(100svh-5rem))] items-center justify-center overflow-hidden md:min-h-[min(860px,calc(100svh-6rem))] ${en ? "hero-section-en" : ""}`}
+      className={`hero-section relative isolate flex min-h-[min(720px,calc(100svh-7rem))] items-center overflow-hidden md:min-h-[min(820px,calc(100svh-6rem))] ${language === "en" ? "hero-section-en" : ""}`}
     >
       <img
         src={heroImage}
@@ -433,56 +422,49 @@ function Hero({ language }: { language: Language }) {
         className="hero-photograph"
       />
       <div className="hero-shade absolute inset-0" aria-hidden="true" />
-      <div className="container-page relative z-10 w-full pb-14 pt-24 md:pb-20 md:pt-32">
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center text-media-foreground">
-          <p className="hero-stagger hero-stagger-1 mb-6 flex items-center gap-2 text-xs tracking-[0.18em] text-media-foreground sm:text-sm">
+      <div className="container-page relative z-10 w-full py-8 md:py-20">
+        <div
+          className={`hero-copy max-w-2xl text-media-foreground ${language === "en" ? "hero-copy-en" : ""}`}
+        >
+          <p className="mb-7 flex items-center gap-2 text-sm text-media-foreground">
             <Sparkles aria-hidden="true" className="size-3.5 text-gold" />
             {c.location} <span className="text-gold">/</span> {c.region}
           </p>
-          <h1 className="font-display font-normal leading-none">
+          <h1
+            className={`font-display font-normal leading-none ${language === "en" ? "hero-brand-en text-7xl sm:text-8xl xl:text-9xl" : "hero-brand-he text-8xl md:text-9xl"}`}
+          >
+            {c.brandName}
             <span
-              className={`hero-stagger hero-stagger-2 block ${en ? "hero-brand-en text-7xl sm:text-8xl xl:text-9xl" : "hero-brand-he text-8xl md:text-9xl"}`}
+              className={`hero-headline mt-7 block font-display leading-tight ${language === "en" ? "text-3xl sm:text-4xl md:text-5xl" : "hero-headline-he text-4xl md:text-5xl"}`}
             >
-              {c.brandName}
-            </span>
-            <span
-              className={`hero-stagger hero-stagger-3 hero-headline mt-6 block font-display leading-tight ${en ? "text-2xl sm:text-4xl" : "hero-headline-he text-3xl sm:text-4xl"}`}
-            >
-              {c.heroHeadline[0].replace(/^[–—]\s*/, "")}{" "}
+              {c.heroHeadline[0]}
+              <br />
               <span className="text-media-foreground">{c.heroHeadline[1]}</span>
             </span>
           </h1>
-          <span className="hero-stagger hero-stagger-3 hero-rule mt-7" aria-hidden="true" />
           <p
-            className={`hero-stagger hero-stagger-4 mt-7 max-w-xl text-media-foreground/90 ${en ? "text-base leading-7 sm:text-lg sm:leading-8" : "hero-description-he text-lg leading-8 sm:leading-9"}`}
+            className={`mt-6 max-w-lg text-media-foreground/90 ${language === "en" ? "text-base leading-6 sm:text-lg sm:leading-8" : "hero-description-he text-lg leading-9"}`}
           >
             {c.heroDescription}
           </p>
-          <div className="hero-stagger hero-stagger-5 mt-9 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
-            <Button
-              asChild
-              variant="hospitality"
-              className="h-12 w-full max-w-72 px-7 text-base sm:h-14 sm:w-auto"
-            >
+          <div className="mt-8 flex flex-wrap items-center gap-2 sm:gap-3">
+            <Button asChild variant="hospitality" className="h-12 px-5 text-base sm:h-14 sm:px-7">
               <a href="#contact">
                 {c.bookStay}
                 <ArrowUpLeft className="directional-icon" aria-hidden="true" />
               </a>
             </Button>
-            <Button
-              asChild
-              variant="media"
-              className="h-12 w-full max-w-72 px-6 text-base sm:h-14 sm:w-auto"
-            >
+            <Button asChild variant="media" className="h-12 px-4 text-base sm:h-14 sm:px-5">
               <a href="#suites">
                 {c.discoverSuites}
                 <ArrowDown className="size-4" aria-hidden="true" />
               </a>
             </Button>
           </div>
-          <p className="hero-stagger hero-stagger-6 mt-8 text-sm text-media-foreground/85">
+          <div className="mt-4 flex items-center gap-4 text-sm text-media-foreground/90 md:mt-9">
+            <span className="hero-rule" aria-hidden="true" />
             {c.heroMotto}
-          </p>
+          </div>
         </div>
       </div>
       <a href="#suites" className="hero-scroll-cue" aria-label={c.discoverSuites}>

@@ -18,4 +18,3 @@
 
 - Express the hospitality palette through shared semantic CSS tokens and apply heading fonts by content language; this keeps all sections and controls visually consistent.
 - Render brand images visibly in the initial HTML and preload the shared logo in the root head; logo visibility must not wait for hydration or a load-event fade.
-- Keep the header logo absolutely centered over a three-column header grid (end cell pinned to col 3) and shrink it on scroll via the header's data-scrolled state; the logo leaves grid flow, so columns must not depend on it.
