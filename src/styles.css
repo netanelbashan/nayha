@@ -98,97 +98,101 @@
   --shadow-stone: 0 1px 0 var(--border);
 }
 
-.outdoor-feather {
-  border-radius: inherit;
-  mask-image:
-    linear-gradient(to right, transparent, #000 1.5%, #000 98.5%, transparent),
-    linear-gradient(to bottom, transparent, #000 1.25%, #000 98.75%, transparent);
-  mask-composite: intersect;
-  -webkit-mask-image:
-    linear-gradient(to right, transparent, #000 1.5%, #000 98.5%, transparent),
-    linear-gradient(to bottom, transparent, #000 1.25%, #000 98.75%, transparent);
-  -webkit-mask-composite: source-in;
+/* Garden and pool: two matching 9:16 films, side by side or swipeable on phones. */
+.outdoor-layout {
+  display: grid;
+  gap: 2.5rem;
 }
-.outdoor-poster {
-  border-radius: inherit;
-  transition:
-    opacity 650ms ease,
-    transform 1400ms cubic-bezier(0.2, 0.65, 0.3, 1),
-    filter 900ms ease;
+.outdoor-intro h2 {
+  text-wrap: balance;
 }
-.outdoor-scene:not([data-ready="true"]):hover .outdoor-poster {
-  filter: brightness(1.04);
+.outdoor-intro .eyebrow {
+  color: var(--forest);
+  font-size: 0.875rem;
 }
-.outdoor-film {
-  transition: opacity 650ms ease;
+.outdoor-films {
+  display: flex;
+  gap: 1.25rem;
+  margin-inline: -1.5rem;
+  padding-inline: 1.5rem;
+  scroll-padding-inline: 1.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.outdoor-films::-webkit-scrollbar,
+.suite-gallery-track::-webkit-scrollbar {
+  display: none;
+}
+.suite-gallery-track {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.outdoor-item {
+  flex: 0 0 min(78%, 20rem);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+@media (min-width: 640px) {
+  .outdoor-films {
+    justify-content: center;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+  /* Sized from the viewport height so a whole film always fits on screen. */
+  .outdoor-item {
+    flex: 0 1 clamp(15rem, 40svh, 23rem);
+  }
+}
+@media (min-width: 1024px) {
+  .outdoor-layout {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(2.5rem, 5vw, 6rem);
+  }
+  .outdoor-item {
+    flex: none;
+    width: clamp(15rem, 40svh, 23rem);
+  }
 }
 .outdoor-scene {
   overflow: hidden;
   border-radius: 48% 48% 1.5rem 1.5rem / 22% 22% 1.5rem 1.5rem;
-  background: transparent;
+  background: color-mix(in oklab, var(--forest) 18%, var(--sky));
 }
-.outdoor-video {
-  border-radius: inherit;
-}
-.outdoor-play {
-  border: 1px solid color-mix(in oklab, var(--background) 30%, transparent);
-  background: color-mix(in oklab, var(--forest) 68%, transparent);
-  animation: outdoor-play-arrive 700ms ease both;
-  transition:
-    transform 700ms ease,
-    background 700ms ease,
-    color 700ms ease;
-}
-@keyframes outdoor-play-arrive {
-  from {
-    opacity: 0;
-    transform: scale(0.94);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-.outdoor-poster {
-  transform: scale(0.975);
-}
-.outdoor-scene:not([data-ready="true"]):hover .outdoor-poster {
-  transform: scale(1);
+.outdoor-poster,
+.outdoor-film {
+  transition: opacity 650ms ease;
 }
 .outdoor-play {
+  background: color-mix(in oklab, var(--forest-deep) 82%, transparent);
   color: var(--media-foreground);
+  transition:
+    transform 450ms var(--ease-out-expo),
+    background-color 300ms ease;
 }
 .outdoor-preview:hover .outdoor-play,
 .outdoor-preview:focus-visible .outdoor-play {
-  transform: scale(1.08);
-  background: color-mix(in oklab, var(--forest) 88%, transparent);
-  color: var(--background);
+  transform: scale(1.05);
+  background: var(--forest-deep);
+}
+.outdoor-preview:active .outdoor-play {
+  transform: scale(0.98);
 }
 .outdoor-controls {
   animation: arrive 450ms ease both;
 }
 .outdoor-scrubber {
-  height: 2rem;
+  height: 2.75rem;
   cursor: pointer;
   accent-color: var(--media-foreground);
 }
-.outdoor-scrubber:focus-visible {
-  outline: 1px solid var(--media-foreground);
-  outline-offset: 3px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .outdoor-poster,
-  .outdoor-film,
-  .outdoor-play {
-    transition: none;
-    transform: none !important;
-  }
-  .outdoor-controls {
-    animation: none;
-  }
-  .outdoor-play {
-    animation: none;
-  }
+.outdoor-controls :focus-visible {
+  outline: 2px solid var(--media-foreground);
+  outline-offset: -2px;
 }
 
 .media-preview-shade {
@@ -263,17 +267,9 @@
 }
 .suite-visual {
   isolation: isolate;
+  border-radius: 50% 50% 0 0 / 18% 18% 0 0;
   background: var(--secondary);
   border: 1px solid color-mix(in oklab, var(--gold) 55%, transparent);
-}
-.suite-visual-1,
-.suite-visual-2,
-.suite-visual-3,
-.suite-visual-4 {
-  border-radius: 50% 50% 0 0 / 18% 18% 0 0;
-}
-.suite-open {
-  z-index: 1;
 }
 .experience-section {
   background: linear-gradient(
@@ -286,25 +282,6 @@
   min-width: 0;
   padding: 1.5rem 1.25rem;
   border-top: 1px solid color-mix(in oklab, var(--gold) 70%, transparent);
-}
-.suite-index {
-  display: inline-flex;
-  width: 2rem;
-  aspect-ratio: 1;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid color-mix(in oklab, var(--gold) 65%, transparent);
-  border-radius: 9999px;
-  color: var(--accent);
-  font-size: 0.7rem;
-}
-.suite-card .suite-visual img {
-  transition:
-    transform 900ms cubic-bezier(0.2, 0.65, 0.3, 1),
-    filter 700ms ease;
-}
-.suite-card:hover .suite-visual img {
-  filter: saturate(0.9);
 }
 .property-offers {
   box-shadow: 0 1.25rem 3rem -3rem color-mix(in oklab, var(--foreground) 45%, transparent);
@@ -463,6 +440,7 @@
 }
 .contact-form {
   min-width: 0;
+  scroll-margin-top: 2.5rem;
 }
 .contact-form select.booking-input option {
   color: var(--foreground);
@@ -679,8 +657,7 @@ html[lang="en"] .directional-icon {
 }
 
 @media (max-width: 767px) {
-  .outdoor-scene,
-  .outdoor-feather {
+  .outdoor-scene {
     border-radius: 46% 46% 1.25rem 1.25rem / 19% 19% 1.25rem 1.25rem;
   }
   .area-image {
@@ -1011,55 +988,37 @@ button:hover > .directional-icon,
 .suite-card:hover .suite-visual {
   box-shadow: 0 30px 50px -40px color-mix(in oklab, var(--foreground) 85%, transparent);
 }
-.suite-open {
-  transition:
-    background-color 400ms ease,
-    color 400ms ease,
-    transform 600ms var(--ease-out-expo) !important;
+/* The details button covers the whole card; the booking button sits above it. */
+.suite-open-details::after {
+  position: absolute;
+  inset: 0;
+  content: "";
 }
-.suite-card:hover .suite-open {
-  transform: scale(1.08);
+.suite-open-details:focus-visible {
+  outline: none;
 }
-.suite-index {
-  transition:
-    background-color 400ms ease,
-    color 400ms ease;
-}
-.suite-card:hover .suite-index {
-  background: var(--primary);
-  color: var(--primary-foreground);
+.suite-open-details:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
 }
 .suite-details-link {
-  width: fit-content;
-  background: linear-gradient(currentColor, currentColor) no-repeat right bottom / 0 1px;
-  transition: background-size 500ms var(--ease-out-expo);
-}
-.suite-details-link:dir(ltr) {
-  background-position: left bottom;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
+  transition:
+    color 300ms ease,
+    text-decoration-color 300ms ease;
 }
 .suite-card:hover .suite-details-link {
-  background-size: 100% 1px;
+  color: var(--accent);
+  text-decoration-color: currentColor;
 }
 .offer-breakfast-image {
   transition: transform 1200ms var(--ease-out-soft);
 }
 .property-offer:hover .offer-breakfast-image {
   transform: scale(1.025);
-}
-
-/* Suite gallery crossfade */
-.suite-gallery-photo {
-  animation: gallery-in 650ms var(--ease-out-soft) both;
-}
-@keyframes gallery-in {
-  from {
-    opacity: 0;
-    scale: 1.035;
-  }
-  to {
-    opacity: 1;
-    scale: 1;
-  }
 }
 
 /* Area */

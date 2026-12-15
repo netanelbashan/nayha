@@ -5,8 +5,6 @@ import {
   Phone,
   ArrowDown,
   ArrowUpLeft,
-  ArrowRight,
-  ArrowLeft,
   MessageCircle,
   Sparkles,
   CalendarDays,
@@ -14,17 +12,7 @@ import {
   HandHeart,
   ShieldCheck,
   Bath,
-  BedDouble,
-  Coffee,
-  CookingPot,
-  Droplets,
-  Flame,
-  Leaf,
   MapPin,
-  Mountain,
-  PanelTop,
-  Trees,
-  Users,
   Waves,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -36,12 +24,12 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import heroImage from "@/assets/hero.jpg";
-import breakfastImage from "@/assets/breakfast.jpg";
 import room1 from "@/assets/room-1.jpg";
 import room2 from "@/assets/room-2.jpg";
 import galileeImg from "@/assets/galilee.jpg";
 import logoBadge from "@/assets/logo-nayha.jpg.asset.json";
 import { OutdoorVideos } from "@/components/outdoor-videos";
+import { Suites, type Suite } from "@/components/suites";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import {
   ScrollProgress,
@@ -84,24 +72,31 @@ export function Home({ language }: { language: Language }) {
   const c = translations[language];
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const [openSuite, setOpenSuite] = useState<Suite | null>(null);
-  const suiteTrigger = useRef<HTMLButtonElement | null>(null);
+  const [accommodation, setAccommodation] = useState("");
+  const bookAccommodation = (name: string) => {
+    setAccommodation(name);
+    // Wait a frame so a closing dialog has released the page scroll.
+    window.requestAnimationFrame(() => {
+      const form = document.getElementById("booking-form");
+      form?.scrollIntoView({ block: "start" });
+      form?.querySelector<HTMLInputElement>('[name="arrivalDate"]')?.focus({ preventScroll: true });
+    });
+  };
   const nav = c.nav.map((label, index) => ({
     href: ["#suites", "#pool", "#area", "#faq", "#contact"][index],
     label,
   }));
-  const suites = [
+  const suites: Suite[] = [
     { image: room1, capacity: 2 },
     { image: room2, capacity: 2 },
     { image: room1, capacity: 4 },
     { image: room2, capacity: 2 },
   ].map(({ image, capacity }, index) => ({
     name: language === "he" ? `צימר ${index + 1}` : `Suite ${index + 1}`,
-    tag: c.suiteTypes[index],
+    type: c.suiteTypes[index],
     scale: c.suiteScales[index],
     capacity,
     desc: c.suiteDescriptions[index],
-    img: image,
     features: c.suiteFeatures[index],
     gallery: index % 2 === 0 ? [room1, room2] : [room2, room1],
   }));
@@ -123,19 +118,17 @@ export function Home({ language }: { language: Language }) {
       <main id="main">
         <Hero language={language} />
         <ExperienceHighlights language={language} />
-        <Suites
-          language={language}
-          suites={suites}
-          onOpen={(suite, trigger) => {
-            suiteTrigger.current = trigger;
-            setOpenSuite(suite);
-          }}
-        />
+        <Suites language={language} suites={suites} onBook={bookAccommodation} />
         <OutdoorVideos language={language} />
         <Area language={language} />
         <Hosts language={language} />
         <FrequentlyAskedQuestions language={language} />
-        <Contact language={language} suites={suites} />
+        <Contact
+          language={language}
+          suites={suites}
+          accommodation={accommodation}
+          onAccommodationChange={setAccommodation}
+        />
       </main>
       <Footer language={language} nav={nav} />
       <div className="mobile-action-bar fixed bottom-0 inset-x-0 z-40 grid grid-cols-[1.2fr_1fr] gap-3 border-t border-border bg-background/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
@@ -152,69 +145,8 @@ export function Home({ language }: { language: Language }) {
           </a>
         </Button>
       </div>
-      <Dialog
-        open={openSuite !== null}
-        onOpenChange={(open) => {
-          if (!open) setOpenSuite(null);
-        }}
-      >
-        {openSuite && (
-          <SuiteModal
-            key={openSuite.name}
-            suite={openSuite}
-            language={language}
-            onClose={() => setOpenSuite(null)}
-            onFocusReturn={() => suiteTrigger.current?.focus({ preventScroll: true })}
-          />
-        )}
-      </Dialog>
     </div>
   );
-}
-
-type Suite = {
-  name: string;
-  tag: string;
-  scale: string;
-  capacity: number;
-  desc: string;
-  img: string;
-  features: readonly string[];
-  video?: string;
-  gallery: string[];
-};
-
-function AmenityIcon({ feature }: { feature: string }) {
-  const Icon =
-    feature.includes("ג׳קוזי") || feature.includes("hot tub")
-      ? Bath
-      : feature.includes("נוף") || feature.includes("view")
-        ? Mountain
-        : feature.includes("מצעי") || feature.includes("bedding")
-          ? BedDouble
-          : feature.includes("אספרסו") || feature.includes("espresso")
-            ? Coffee
-            : feature.includes("גינה") || feature.includes("garden")
-              ? Leaf
-              : feature.includes("אח") || feature.includes("stove")
-                ? Flame
-                : feature.includes("מקלחת") || feature.includes("shower")
-                  ? Droplets
-                  : feature.includes("משפחות") || feature.includes("family")
-                    ? Users
-                    : feature.includes("מטבחון") || feature.includes("kitchenette")
-                      ? CookingPot
-                      : feature.includes("בריכה") || feature.includes("pool")
-                        ? Waves
-                        : feature.includes("חלונות") || feature.includes("windows")
-                          ? PanelTop
-                          : feature.includes("פתוח") || feature.includes("open")
-                            ? Mountain
-                            : feature.includes("ישיבה") || feature.includes("corner")
-                              ? Trees
-                              : Sparkles;
-
-  return <Icon aria-hidden="true" className="size-4 shrink-0 text-accent" />;
 }
 
 function Header({ language, nav }: { language: Language; nav: { href: string; label: string }[] }) {
@@ -507,236 +439,6 @@ function ExperienceHighlights({ language }: { language: Language }) {
   );
 }
 
-function Suites({
-  language,
-  suites,
-  onOpen,
-}: {
-  language: Language;
-  suites: Suite[];
-  onOpen: (suite: Suite, trigger: HTMLButtonElement) => void;
-}) {
-  const c = translations[language];
-  return (
-    <section id="suites" className="suites-section py-16 md:py-24">
-      <div className="container-page">
-        <ScrollReveal className="suite-intro mb-10 flex flex-col justify-between gap-5 md:mb-14 md:flex-row md:items-end">
-          <div>
-            <p className="eyebrow">{c.suitesEyebrow}</p>
-            <h2 className="ornamental-heading mt-4 max-w-lg font-display text-4xl leading-[1.15] md:text-6xl">
-              {c.suitesHeadline[0]}
-              <br />
-              <span className="text-accent">{c.suitesHeadline[1]}</span>
-            </h2>
-          </div>
-          <p className="max-w-sm text-base leading-8 text-muted-foreground">{c.suitesIntro}</p>
-        </ScrollReveal>
-        <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2 md:gap-x-14 md:gap-y-16 lg:gap-x-20">
-          {suites.map((suite, i) => (
-            <ScrollReveal key={suite.name} delay={(i % 2) * 140}>
-              <Button
-                variant="ghost"
-                onClick={(event) => onOpen(suite, event.currentTarget)}
-                className="suite-card group block h-auto w-full min-w-0 whitespace-normal rounded-none p-0 text-start font-normal hover:bg-transparent hover:text-foreground"
-              >
-                <div
-                  className={`suite-visual suite-visual-${i + 1} relative aspect-[5/4] overflow-hidden`}
-                >
-                  <img
-                    src={suite.img}
-                    alt={suite.name}
-                    width={1536}
-                    height={1024}
-                    loading="lazy"
-                    className="suite-photo size-full object-cover"
-                  />
-                  <span className="suite-open absolute bottom-4 start-4 flex size-11 items-center justify-center bg-background text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                    <ArrowUpLeft className="directional-icon !size-5" aria-hidden="true" />
-                  </span>
-                </div>
-                <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-                  <h3 className="font-display text-4xl">{suite.name}</h3>
-                  <span className="suite-index">0{i + 1}</span>
-                </div>
-                <p className="mt-2 text-sm font-medium text-accent">{suite.tag}</p>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {c.suiteSizeLabel}: {suite.scale}
-                </p>
-                <p className="mt-4 max-w-lg text-base leading-8 text-muted-foreground">
-                  {suite.desc}
-                </p>
-                <span className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-foreground/80">
-                  {suite.features.map((feature) => (
-                    <span key={feature} className="inline-flex items-center gap-2">
-                      <AmenityIcon feature={feature} />
-                      {feature}
-                    </span>
-                  ))}
-                </span>
-                <span className="suite-details-link mt-5 flex items-center gap-2 text-sm font-medium text-forest">
-                  {c.suiteDetails}
-                  <ArrowUpLeft aria-hidden="true" className="directional-icon size-4" />
-                </span>
-              </Button>
-            </ScrollReveal>
-          ))}
-        </div>
-        <ScrollReveal className="property-offers mt-16 grid gap-px border border-gold/45 bg-gold/45 md:mt-24 md:grid-cols-2">
-          <article className="property-offer">
-            <Users aria-hidden="true" className="size-7 text-accent" strokeWidth={1.35} />
-            <div>
-              <h3 className="font-display text-3xl">{c.entirePropertyTitle}</h3>
-              <p className="mt-3 max-w-lg text-sm leading-7 text-muted-foreground">
-                {c.entirePropertyDescription}
-              </p>
-              <Button
-                asChild
-                variant="editorial"
-                className="mt-5 w-full max-w-full whitespace-normal border-foreground/30 sm:w-auto"
-              >
-                <a href="#contact">
-                  {c.entireProperty}
-                  <ArrowUpLeft className="directional-icon" aria-hidden="true" />
-                </a>
-              </Button>
-            </div>
-          </article>
-          <article className="property-offer">
-            <img
-              src={breakfastImage}
-              alt={c.breakfastAlt}
-              width={1536}
-              height={1024}
-              loading="lazy"
-              className="offer-breakfast-image"
-            />
-            <div>
-              <Coffee aria-hidden="true" className="size-7 text-accent" strokeWidth={1.35} />
-              <h3 className="font-display text-3xl">{c.breakfastTitle}</h3>
-              <p className="mt-3 max-w-lg text-sm leading-7 text-muted-foreground">
-                {c.breakfastDescription}
-              </p>
-            </div>
-          </article>
-        </ScrollReveal>
-      </div>
-    </section>
-  );
-}
-
-function SuiteModal({
-  suite,
-  language,
-  onClose,
-  onFocusReturn,
-}: {
-  suite: Suite;
-  language: Language;
-  onClose: () => void;
-  onFocusReturn: () => void;
-}) {
-  const c = translations[language];
-  const [photo, setPhoto] = useState(0);
-  const currentPhoto = suite.gallery[photo] ?? suite.img;
-  const step = (delta: number) =>
-    setPhoto((value) => (value + delta + suite.gallery.length) % suite.gallery.length);
-  return (
-    <DialogContent
-      dir={languageDirection(language)}
-      onKeyDown={(event) => {
-        if (event.target instanceof HTMLElement && event.target.closest("a, input, textarea"))
-          return;
-        const forward = language === "he" ? "ArrowLeft" : "ArrowRight";
-        const back = language === "he" ? "ArrowRight" : "ArrowLeft";
-        if (event.key === forward) step(1);
-        else if (event.key === back) step(-1);
-      }}
-      onCloseAutoFocus={(event) => {
-        event.preventDefault();
-        onFocusReturn();
-      }}
-      className="max-h-[92svh] w-[calc(100%-1.5rem)] max-w-4xl gap-0 overflow-y-auto rounded-none p-0 sm:rounded-none"
-    >
-      <div className="sticky top-0 z-10 border-b border-border bg-background p-5 ps-12 sm:p-7 sm:ps-12">
-        <DialogTitle className="font-display text-3xl font-normal">{suite.name}</DialogTitle>
-        <DialogDescription className="mt-2 text-xs">
-          {suite.tag} · {suite.scale}
-        </DialogDescription>
-      </div>
-      <div className="p-5 sm:p-7">
-        <div className="relative aspect-[4/3] overflow-hidden bg-secondary sm:aspect-[16/10]">
-          <img
-            key={photo}
-            src={currentPhoto}
-            alt={`${suite.name} — ${c.photo} ${photo + 1}`}
-            className="suite-gallery-photo size-full object-cover"
-          />
-          <div className="absolute bottom-3 start-3 flex items-center gap-2 bg-background p-1">
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label={c.previousPhoto}
-              onClick={() => step(-1)}
-            >
-              <ArrowRight className="directional-icon" />
-            </Button>
-            <span className="min-w-12 text-center text-xs" dir="ltr">
-              {photo + 1} / {suite.gallery.length}
-            </span>
-            <Button variant="ghost" size="icon" aria-label={c.nextPhoto} onClick={() => step(1)}>
-              <ArrowLeft className="directional-icon" />
-            </Button>
-          </div>
-        </div>
-        <div className="mt-3 flex gap-3">
-          {suite.gallery.map((image, i) => (
-            <Button
-              key={i}
-              variant="ghost"
-              aria-label={`${c.photo} ${i + 1}`}
-              aria-pressed={photo === i}
-              onClick={() => setPhoto(i)}
-              className={`h-16 w-20 overflow-hidden rounded-none p-0 transition-[opacity,box-shadow] duration-300 ${photo === i ? "ring-2 ring-primary ring-offset-2 ring-offset-background" : "opacity-60 hover:opacity-100"}`}
-            >
-              <img src={image} alt="" className="size-full object-cover" />
-            </Button>
-          ))}
-        </div>
-        <p className="mt-7 text-sm leading-7 text-muted-foreground">{suite.desc}</p>
-        <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-border py-5 text-base">
-          {suite.features.map((feature) => (
-            <li key={feature} className="flex items-center gap-2">
-              <AmenityIcon feature={feature} />
-              {feature}
-            </li>
-          ))}
-        </ul>
-        {suite.video ? (
-          <video src={suite.video} controls playsInline className="mt-6 w-full" />
-        ) : (
-          <p className="mt-6 text-xs text-muted-foreground">{c.videoComingSoon}</p>
-        )}
-        <Button asChild variant="hospitality" className="mt-6 h-12 w-full sm:w-auto">
-          <a href="#contact" onClick={onClose}>
-            {c.checkAvailability}
-            <ArrowUpLeft className="directional-icon" />
-          </a>
-        </Button>
-        <Button asChild variant="whatsapp" className="mt-3 h-12 w-full sm:w-auto">
-          <a
-            href={buildWhatsAppInquiryUrl({ accommodation: suite.name }, language)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <MessageCircle aria-hidden="true" />
-            {c.askAboutSuite}
-          </a>
-        </Button>
-      </div>
-    </DialogContent>
-  );
-}
-
 function Area({ language }: { language: Language }) {
   const c = translations[language];
   const areaGroups = [
@@ -879,9 +581,18 @@ function FrequentlyAskedQuestions({ language }: { language: Language }) {
   );
 }
 
-function Contact({ language, suites }: { language: Language; suites: Suite[] }) {
+function Contact({
+  language,
+  suites,
+  accommodation,
+  onAccommodationChange,
+}: {
+  language: Language;
+  suites: Suite[];
+  accommodation: string;
+  onAccommodationChange: (accommodation: string) => void;
+}) {
   const c = translations[language];
-  const [accommodation, setAccommodation] = useState("");
   const [guestCount, setGuestCount] = useState(2);
   const [arrivalDate, setArrivalDate] = useState("");
   const [departureDate, setDepartureDate] = useState("");
@@ -929,6 +640,7 @@ function Contact({ language, suites }: { language: Language; suites: Suite[] }) 
           </dl>
         </div>
         <form
+          id="booking-form"
           className="contact-form self-center space-y-6"
           noValidate
           onInputCapture={(event) => {
@@ -1004,21 +716,13 @@ function Contact({ language, suites }: { language: Language; suites: Suite[] }) 
                 name="accommodation"
                 required
                 value={accommodation}
-                onChange={(event) => {
-                  const nextAccommodation = event.target.value;
-                  const nextSuite = suites.find((suite) => suite.name === nextAccommodation);
-                  const nextGuestLimit =
-                    nextSuite?.capacity ??
-                    suites.reduce((total, suite) => total + suite.capacity, 0);
-                  setAccommodation(nextAccommodation);
-                  setGuestCount((current) => Math.min(current, nextGuestLimit));
-                }}
+                onChange={(event) => onAccommodationChange(event.target.value)}
                 className="booking-input"
               >
                 <option value="">{c.chooseSuite}</option>
                 {suites.map((suite) => (
                   <option key={suite.name} value={suite.name}>
-                    {suite.name} · {suite.tag}
+                    {suite.name} · {suite.type}
                   </option>
                 ))}
                 <option value={c.entireProperty}>{c.entireProperty}</option>
@@ -1028,7 +732,7 @@ function Contact({ language, suites }: { language: Language; suites: Suite[] }) 
               <select
                 name="guests"
                 required
-                value={guestCount}
+                value={Math.min(guestCount, maxGuests)}
                 onChange={(event) => setGuestCount(Number(event.target.value))}
                 className="booking-input"
               >
