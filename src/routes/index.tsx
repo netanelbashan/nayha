@@ -6,7 +6,6 @@ import {
   ArrowDown,
   ArrowUpLeft,
   MessageCircle,
-  Sparkles,
   CalendarDays,
   Flower2,
   HandHeart,
@@ -23,21 +22,17 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import heroImage from "@/assets/hero.jpg";
 import room1 from "@/assets/room-1.jpg";
 import room2 from "@/assets/room-2.jpg";
 import galileeImg from "@/assets/galilee.jpg";
 import logoBadge from "@/assets/logo-nayha.jpg.asset.json";
+import { Hero } from "@/components/hero";
 import { OutdoorVideos } from "@/components/outdoor-videos";
 import { Suites, type Suite } from "@/components/suites";
 import { ScrollReveal } from "@/components/scroll-reveal";
-import {
-  ScrollProgress,
-  useActiveSection,
-  useParallax,
-  useScrolledPast,
-} from "@/components/site-motion";
+import { ScrollProgress, useActiveSection, useScrolledPast } from "@/components/site-motion";
 import { buildWhatsAppInquiryUrl } from "@/lib/whatsapp-inquiry";
+import { localToday, offsetDate, updateStay, type Stay } from "@/lib/stay";
 import { languageDirection, translations, type Language } from "@/lib/translations";
 
 export const Route = createFileRoute("/")({
@@ -73,14 +68,35 @@ export function Home({ language }: { language: Language }) {
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [accommodation, setAccommodation] = useState("");
-  const bookAccommodation = (name: string) => {
-    setAccommodation(name);
-    // Wait a frame so a closing dialog has released the page scroll.
+  const [stay, setStay] = useState<Stay>({ arrivalDate: "", departureDate: "", guests: 2 });
+  const changeStay = (change: Partial<Stay>) => setStay((current) => updateStay(current, change));
+  // Set after hydration: the server's date may differ from the visitor's.
+  const [today, setToday] = useState("");
+  useEffect(() => setToday(localToday()), []);
+  /** Moves the guest to the inquiry form, at the first detail still missing. */
+  const goToBooking = () => {
+    // Wait a frame so state is rendered and a closing dialog has released the page scroll.
     window.requestAnimationFrame(() => {
       const form = document.getElementById("booking-form");
-      form?.scrollIntoView({ block: "start" });
-      form?.querySelector<HTMLInputElement>('[name="arrivalDate"]')?.focus({ preventScroll: true });
+      if (!(form instanceof HTMLFormElement)) return;
+      form.scrollIntoView({ block: "start" });
+      const fields = ["accommodation", "arrivalDate", "departureDate", "name"].map((name) =>
+        form.elements.namedItem(name),
+      );
+      for (const field of fields) {
+        if (
+          (field instanceof HTMLInputElement || field instanceof HTMLSelectElement) &&
+          !field.value
+        ) {
+          field.focus({ preventScroll: true });
+          return;
+        }
+      }
     });
+  };
+  const bookAccommodation = (name: string) => {
+    setAccommodation(name);
+    goToBooking();
   };
   const nav = c.nav.map((label, index) => ({
     href: ["#suites", "#pool", "#area", "#faq", "#contact"][index],
@@ -116,7 +132,14 @@ export function Home({ language }: { language: Language }) {
       <ScrollProgress />
       <Header language={language} nav={nav} />
       <main id="main">
-        <Hero language={language} />
+        <Hero
+          language={language}
+          stay={stay}
+          today={today}
+          maxGuests={suites.reduce((total, suite) => total + suite.capacity, 0)}
+          onStayChange={changeStay}
+          onCheckAvailability={goToBooking}
+        />
         <ExperienceHighlights language={language} />
         <Suites language={language} suites={suites} onBook={bookAccommodation} />
         <OutdoorVideos language={language} />
@@ -128,6 +151,9 @@ export function Home({ language }: { language: Language }) {
           suites={suites}
           accommodation={accommodation}
           onAccommodationChange={setAccommodation}
+          stay={stay}
+          today={today}
+          onStayChange={changeStay}
         />
       </main>
       <Footer language={language} nav={nav} />
@@ -336,76 +362,6 @@ function LanguageSwitcher({
   );
 }
 
-function Hero({ language }: { language: Language }) {
-  const c = translations[language];
-  const section = useRef<HTMLElement | null>(null);
-  useParallax(section, 0.22);
-  return (
-    <section
-      ref={section}
-      className={`hero-section relative isolate flex min-h-[min(720px,calc(100svh-7rem))] items-center overflow-hidden md:min-h-[min(820px,calc(100svh-6rem))] ${language === "en" ? "hero-section-en" : ""}`}
-    >
-      <img
-        src={heroImage}
-        alt={c.heroAlt}
-        width={1536}
-        height={1024}
-        fetchPriority="high"
-        className="hero-photograph"
-      />
-      <div className="hero-shade absolute inset-0" aria-hidden="true" />
-      <div className="container-page relative z-10 w-full py-8 md:py-20">
-        <div
-          className={`hero-copy max-w-2xl text-media-foreground ${language === "en" ? "hero-copy-en" : ""}`}
-        >
-          <p className="mb-7 flex items-center gap-2 text-sm text-media-foreground">
-            <Sparkles aria-hidden="true" className="size-3.5 text-gold" />
-            {c.location} <span className="text-gold">/</span> {c.region}
-          </p>
-          <h1
-            className={`font-display font-normal leading-none ${language === "en" ? "hero-brand-en text-7xl sm:text-8xl xl:text-9xl" : "hero-brand-he text-8xl md:text-9xl"}`}
-          >
-            {c.brandName}
-            <span
-              className={`hero-headline mt-7 block font-display leading-tight ${language === "en" ? "text-3xl sm:text-4xl md:text-5xl" : "hero-headline-he text-4xl md:text-5xl"}`}
-            >
-              {c.heroHeadline[0]}
-              <br />
-              <span className="text-media-foreground">{c.heroHeadline[1]}</span>
-            </span>
-          </h1>
-          <p
-            className={`mt-6 max-w-lg text-media-foreground/90 ${language === "en" ? "text-base leading-6 sm:text-lg sm:leading-8" : "hero-description-he text-lg leading-9"}`}
-          >
-            {c.heroDescription}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-2 sm:gap-3">
-            <Button asChild variant="hospitality" className="h-12 px-5 text-base sm:h-14 sm:px-7">
-              <a href="#contact">
-                {c.bookStay}
-                <ArrowUpLeft className="directional-icon" aria-hidden="true" />
-              </a>
-            </Button>
-            <Button asChild variant="media" className="h-12 px-4 text-base sm:h-14 sm:px-5">
-              <a href="#suites">
-                {c.discoverSuites}
-                <ArrowDown className="size-4" aria-hidden="true" />
-              </a>
-            </Button>
-          </div>
-          <div className="mt-4 flex items-center gap-4 text-sm text-media-foreground/90 md:mt-9">
-            <span className="hero-rule" aria-hidden="true" />
-            {c.heroMotto}
-          </div>
-        </div>
-      </div>
-      <a href="#suites" className="hero-scroll-cue" aria-label={c.discoverSuites}>
-        <span aria-hidden="true" />
-      </a>
-    </section>
-  );
-}
-
 function ExperienceHighlights({ language }: { language: Language }) {
   const c = translations[language];
   const icons = [ShieldCheck, Waves, Bath, Flower2, HandHeart] as const;
@@ -586,16 +542,20 @@ function Contact({
   suites,
   accommodation,
   onAccommodationChange,
+  stay,
+  today,
+  onStayChange,
 }: {
   language: Language;
   suites: Suite[];
   accommodation: string;
   onAccommodationChange: (accommodation: string) => void;
+  stay: Stay;
+  today: string;
+  onStayChange: (change: Partial<Stay>) => void;
 }) {
   const c = translations[language];
-  const [guestCount, setGuestCount] = useState(2);
-  const [arrivalDate, setArrivalDate] = useState("");
-  const [departureDate, setDepartureDate] = useState("");
+  const { arrivalDate, departureDate, guests: guestCount } = stay;
   const selectedSuite = suites.find((suite) => suite.name === accommodation);
   const maxGuests =
     selectedSuite?.capacity ?? suites.reduce((total, suite) => total + suite.capacity, 0);
@@ -679,7 +639,9 @@ function Contact({
               if (field.validity.valueMissing) {
                 field.setCustomValidity(c.requiredFieldMessage);
               } else if (field.validity.rangeUnderflow || field.validity.rangeOverflow) {
-                field.setCustomValidity(c.datesMustBeOrdered);
+                field.setCustomValidity(
+                  field.name === "arrivalDate" ? c.arrivalInPast : c.datesMustBeOrdered,
+                );
               }
             }
             const invalidField = fields.find((field) => !field.validity.valid);
@@ -733,7 +695,7 @@ function Contact({
                 name="guests"
                 required
                 value={Math.min(guestCount, maxGuests)}
-                onChange={(event) => setGuestCount(Number(event.target.value))}
+                onChange={(event) => onStayChange({ guests: Number(event.target.value) })}
                 className="booking-input"
               >
                 {Array.from({ length: maxGuests }, (_, index) => index + 1).map((count) => (
@@ -749,8 +711,8 @@ function Contact({
                 name="arrivalDate"
                 required
                 value={arrivalDate}
-                max={departureDate ? offsetDate(departureDate, -1) : undefined}
-                onChange={(event) => setArrivalDate(event.target.value)}
+                min={today || undefined}
+                onChange={(event) => onStayChange({ arrivalDate: event.target.value })}
                 className="booking-input"
                 dir="ltr"
               />
@@ -761,8 +723,8 @@ function Contact({
                 name="departureDate"
                 required
                 value={departureDate}
-                min={arrivalDate ? offsetDate(arrivalDate, 1) : undefined}
-                onChange={(event) => setDepartureDate(event.target.value)}
+                min={arrivalDate ? offsetDate(arrivalDate, 1) : today || undefined}
+                onChange={(event) => onStayChange({ departureDate: event.target.value })}
                 className="booking-input"
                 dir="ltr"
               />
@@ -803,11 +765,6 @@ function Info({ label, value }: { label: string; value: string }) {
       <dd className="text-foreground">{value}</dd>
     </div>
   );
-}
-
-function offsetDate(value: string, days: number) {
-  const [year, month, day] = value.split("-").map(Number);
-  return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10);
 }
 
 function Field({

@@ -84,11 +84,6 @@
   --media-backdrop: var(--foreground);
   --media-foreground: var(--background);
   --hero-shade: var(--foreground);
-  --gradient-hero: linear-gradient(
-    to left,
-    color-mix(in oklab, var(--heritage-blue) 82%, transparent),
-    color-mix(in oklab, var(--heritage-blue) 22%, transparent)
-  );
   --gradient-media: linear-gradient(
     to top,
     color-mix(in oklab, var(--foreground) 80%, transparent),
@@ -199,10 +194,6 @@
   background: var(--gradient-media);
 }
 
-.hero-shade {
-  background: var(--gradient-hero);
-}
-
 .outdoor-section {
   background: linear-gradient(
     to bottom,
@@ -240,30 +231,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.hero-section {
-  background: var(--forest);
-}
-.hero-section::after {
-  position: absolute;
-  z-index: 1;
-  inset: 1rem;
-  border: 1px solid color-mix(in oklab, var(--gold) 55%, transparent);
-  content: "";
-  pointer-events: none;
-}
-.hero-photograph {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-.hero-rule {
-  width: 3rem;
-  height: 1px;
-  background: var(--gold);
 }
 .suite-visual {
   isolation: isolate;
@@ -473,14 +440,6 @@ html[lang="en"] .font-display {
   font-family: var(--font-english);
 }
 
-html[lang="en"] .hero-copy-en {
-  max-width: 42rem;
-}
-
-html[lang="en"] .hero-brand-en {
-  letter-spacing: -0.035em;
-}
-
 html[lang="en"] .directional-icon {
   transform: scaleX(-1);
 }
@@ -501,29 +460,6 @@ html[lang="en"] .directional-icon {
     transform: translateY(0);
   }
 }
-/* Staggered hero entrance: each block of the hero copy arrives in turn. */
-.hero-copy > * {
-  animation: arrive 1000ms var(--ease-out-soft) both;
-}
-.hero-copy > :nth-child(1) {
-  animation-delay: 150ms;
-}
-.hero-copy > :nth-child(2) {
-  animation-delay: 280ms;
-}
-.hero-copy > :nth-child(3) {
-  animation-delay: 460ms;
-}
-.hero-copy > :nth-child(4) {
-  animation-delay: 600ms;
-}
-.hero-copy > :nth-child(5) {
-  animation-delay: 740ms;
-}
-.hero-copy > :nth-child(6) {
-  animation-delay: 880ms;
-}
-
 .scroll-reveal {
   opacity: 0;
   transform: translateY(28px);
@@ -547,15 +483,6 @@ html[lang="en"] .directional-icon {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-copy,
-  .hero-image-frame img,
-  .hero-orbit-one,
-  .hero-orbit-two {
-    animation: none;
-  }
-  .hero-image-frame img {
-    transform: none;
-  }
   .brand-mark img {
     transition: none;
   }
@@ -590,14 +517,6 @@ html[lang="en"] .directional-icon {
     font-family: var(--font-sans);
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
-  }
-
-  html[lang="en"] .hero-shade {
-    background: linear-gradient(
-      to right,
-      color-mix(in oklab, var(--forest) 78%, transparent),
-      color-mix(in oklab, var(--foreground) 28%, transparent)
-    );
   }
 
   a,
@@ -666,22 +585,6 @@ html[lang="en"] .directional-icon {
   .contact-section::before {
     height: 2rem;
     clip-path: ellipse(85% 100% at 50% 0%);
-  }
-  .hero-photograph {
-    object-position: 60% center;
-  }
-}
-
-@media (max-width: 374px) {
-  .hero-brand-he {
-    font-size: 4.5rem;
-  }
-  .hero-headline-he {
-    font-size: 1.875rem;
-  }
-  .hero-description-he {
-    font-size: 1rem;
-    line-height: 1.75rem;
   }
 }
 
@@ -809,98 +712,259 @@ button:hover > .directional-icon,
   translate: 3px -3px;
 }
 
-/* Hero */
+/* Hero: an arched window, the site's recurring shape, opens onto the terrace at sunset. */
+.hero-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--forest-deep);
+}
+.hero-window {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  animation: hero-open 1700ms var(--ease-out-expo) both;
+}
+@keyframes hero-open {
+  from {
+    clip-path: inset(9% 30% 0% 30% round 24rem 24rem 0rem 0rem);
+  }
+  to {
+    clip-path: inset(0% 0% 0% 0% round 0rem 0rem 0rem 0rem);
+  }
+}
 .hero-photograph {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 42% 40%;
   translate: 0 var(--parallax, 0px);
-  scale: 1.04;
   animation: hero-settle 2600ms var(--ease-out-expo) both;
-  will-change: translate;
 }
 @keyframes hero-settle {
   from {
-    opacity: 0.35;
-    scale: 1.14;
-    filter: saturate(0.7) blur(2px);
+    scale: 1.12;
   }
   to {
-    opacity: 1;
-    scale: 1.04;
-    filter: none;
+    scale: 1;
   }
 }
-.hero-section::after {
-  animation: hero-frame 1600ms var(--ease-out-expo) 200ms both;
+/* Darkens only the side the text sits on, so the sunset keeps its colour. */
+.hero-shade {
+  --shade: var(--forest-deep);
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, color-mix(in oklab, var(--shade) 70%, transparent), transparent 38%),
+    linear-gradient(
+      to left,
+      color-mix(in oklab, var(--shade) 92%, transparent) 8%,
+      color-mix(in oklab, var(--shade) 74%, transparent) 36%,
+      transparent 68%
+    );
 }
-@keyframes hero-frame {
-  from {
-    opacity: 0;
-    inset: 2.25rem;
+/* English reads from the left: mirror the scene so text still sits on the wall side. */
+.hero-window:dir(ltr) {
+  transform: scaleX(-1);
+}
+.hero-content {
+  display: flex;
+  min-height: clamp(34rem, calc(100svh - 6rem), 60rem);
+  flex-direction: column;
+  padding-block: clamp(2rem, 6svh, 4.5rem) clamp(1.5rem, 4svh, 2.75rem);
+}
+.hero-copy {
+  max-width: 44rem;
+  margin-block: auto;
+}
+.hero-copy > *,
+.hero-kicker,
+.hero-headline > * {
+  animation: arrive 1100ms var(--ease-out-soft) 500ms both;
+}
+.hero-copy > h1 {
+  animation: none;
+}
+.hero-headline > :nth-child(1) {
+  animation-delay: 620ms;
+}
+.hero-headline > :nth-child(2) {
+  animation-delay: 740ms;
+}
+.hero-copy > :nth-child(2) {
+  animation-delay: 900ms;
+}
+.hero-copy > :nth-child(3) {
+  animation-delay: 1020ms;
+}
+.hero-kicker {
+  display: block;
+  font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+  line-height: 1.4;
+}
+.hero-headline {
+  display: block;
+  margin-top: 1rem;
+  font-size: clamp(2.75rem, min(6.2vw, 11.5svh), 6rem);
+  line-height: 1.06;
+}
+html[lang="en"] .hero-headline {
+  letter-spacing: -0.025em;
+}
+.hero-description {
+  max-width: 31rem;
+  margin-top: 1.5rem;
+  font-size: clamp(1.125rem, 1.4vw, 1.25rem);
+  line-height: 1.7;
+}
+.hero-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  font-size: 1.125rem;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+  transition: text-decoration-color 300ms ease;
+}
+.hero-link:hover {
+  text-decoration-color: currentColor;
+}
+.hero-section :is(.hero-link, .hero-copy button):focus-visible {
+  outline-color: var(--media-foreground);
+}
+
+/* Availability row: dates and guests carry over to the inquiry form. */
+.hero-booking {
+  display: none;
+  margin-top: clamp(1.5rem, 4svh, 3rem);
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 1.5rem 3.5rem -1.75rem var(--forest-deep);
+  animation: arrive 1100ms var(--ease-out-soft) 1150ms both;
+}
+@media (min-width: 768px) {
+  .hero-booking {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
   }
-  to {
-    opacity: 1;
-    inset: 1rem;
+}
+.hero-booking-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 0.25rem;
+  transition: background-color 250ms ease;
+}
+.hero-booking-field:hover {
+  background: color-mix(in oklab, var(--sky) 28%, transparent);
+}
+.hero-booking-field + .hero-booking-field::before {
+  position: absolute;
+  inset-block: 0.9rem;
+  inset-inline-start: 0;
+  width: 1px;
+  background: var(--border);
+  content: "";
+}
+.hero-booking-field > span {
+  padding: 0.7rem 1.25rem 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.hero-booking-field > :is(input, select) {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 1.25rem 0.35rem;
+  border-radius: inherit;
+  background: transparent;
+  font-size: 1.0625rem;
+  cursor: pointer;
+}
+.hero-booking-field > select {
+  appearance: none;
+}
+.hero-booking-chevron {
+  position: absolute;
+  inset-inline-end: 1.25rem;
+  bottom: 1.05rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  pointer-events: none;
+}
+/* Dates read left to right; in Hebrew they align under their label, with the icon opposite. */
+[dir="rtl"] .hero-booking-field > input::-webkit-datetime-edit {
+  flex: none;
+  width: fit-content;
+  margin-left: auto;
+  direction: ltr;
+}
+[dir="rtl"] .hero-booking-field > input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  left: 1.25rem;
+  margin: 0;
+}
+[dir="rtl"] .hero-booking-field > input {
+  padding-right: 0;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-booking-field > span {
+    padding-inline: 0.875rem;
+    white-space: nowrap;
+  }
+  .hero-booking-field > :is(input, select) {
+    padding-inline: 0.875rem;
+    font-size: 1rem;
+  }
+  .hero-booking-chevron {
+    inset-inline-end: 0.875rem;
+  }
+  .hero-booking > button {
+    padding-inline: 1.25rem;
+    font-size: 1rem;
+  }
+  [dir="rtl"] .hero-booking-field > input::-webkit-calendar-picker-indicator {
+    left: 0.875rem;
   }
 }
-.hero-rule {
-  transform-origin: right center;
-  animation: draw-line 1100ms var(--ease-out-expo) 900ms both;
-}
-.hero-rule:dir(ltr) {
-  transform-origin: left center;
-}
-@keyframes draw-line {
-  from {
-    transform: scaleX(0);
+
+@media (max-width: 767px) {
+  /* Phones: the view stays open above, the text rests on the shaded lower half. */
+  .hero-content {
+    min-height: calc(100svh - 5rem - 4.6rem - env(safe-area-inset-bottom));
+    padding-bottom: 2rem;
   }
-  to {
-    transform: scaleX(1);
+  .hero-copy {
+    margin-bottom: 0;
+  }
+  .hero-photograph {
+    object-position: 27% center;
+  }
+  .hero-shade {
+    background: linear-gradient(
+      to top,
+      color-mix(in oklab, var(--shade) 96%, transparent) 12%,
+      color-mix(in oklab, var(--shade) 80%, transparent) 44%,
+      transparent 68%
+    );
+  }
+  @keyframes hero-open {
+    from {
+      clip-path: inset(10% 12% 0% 12% round 12rem 12rem 0rem 0rem);
+    }
+    to {
+      clip-path: inset(0% 0% 0% 0% round 0rem 0rem 0rem 0rem);
+    }
   }
 }
+
 @keyframes slow-spin {
   to {
     rotate: 360deg;
-  }
-}
-.hero-scroll-cue {
-  position: absolute;
-  z-index: 10;
-  bottom: 2.25rem;
-  left: 50%;
-  display: none;
-  width: 1.5rem;
-  height: 3.25rem;
-  translate: -50% 0;
-  animation: arrive 900ms ease 1500ms both;
-}
-.hero-scroll-cue span {
-  position: absolute;
-  inset-block: 0;
-  left: 50%;
-  width: 1px;
-  overflow: hidden;
-  background: color-mix(in oklab, var(--media-foreground) 30%, transparent);
-}
-.hero-scroll-cue span::after {
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 40%;
-  background: var(--gold);
-  content: "";
-  animation: scroll-cue 2200ms var(--ease-out-soft) infinite;
-}
-@keyframes scroll-cue {
-  0% {
-    transform: translateY(-100%);
-  }
-  70%,
-  100% {
-    transform: translateY(260%);
-  }
-}
-@media (min-width: 768px) and (min-height: 700px) {
-  .hero-scroll-cue {
-    display: block;
   }
 }
 
@@ -1194,9 +1258,10 @@ button:hover > .directional-icon,
     transition-duration: 1ms !important;
     transition-delay: 0ms !important;
   }
+  .hero-window,
   .hero-photograph {
     translate: none;
-    scale: 1;
+    animation: none !important;
   }
   .suite-photo {
     clip-path: none;
